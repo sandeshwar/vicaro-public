@@ -397,6 +397,16 @@ section[id], .legal [id] { scroll-margin-top: calc(var(--header) + 24px); }
 .works .w-name { color: var(--ink-2); font: 600 13px/1 var(--mono); letter-spacing: .02em; white-space: nowrap; }
 .works .w-sep { width: 4px; height: 4px; border-radius: 50%; background: var(--line-2); }
 
+/* ---------- ecosystem ---------- */
+.eco-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.eco-card { display: flex; flex-direction: column; min-width: 0; padding: 22px 20px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); box-shadow: var(--shadow-sm); }
+.eco-card.eco-next { border-style: dashed; background: transparent; box-shadow: none; }
+.eco-tag { align-self: flex-start; margin-bottom: 14px; padding: 3px 8px; border-radius: var(--r-pill); font: 600 9px/1.6 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.eco-tag.live { background: var(--ok-bg); color: var(--ok); }
+.eco-tag.next { background: var(--signal-soft); color: var(--signal); }
+.eco-card h3 { margin: 0 0 8px; font-size: 16px; font-weight: 650; letter-spacing: -.015em; }
+.eco-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+
 /* ---------- autonomy dial ---------- */
 .mode-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(36px, 5vw, 70px); align-items: start; }
 .dial { display: flex; flex-direction: column; gap: 6px; margin: 0 0 18px; padding: 0; border: 0; }
@@ -758,7 +768,7 @@ section[id], .legal [id] { scroll-margin-top: calc(var(--header) + 24px); }
 /* ---------- responsive ---------- */
 @media (max-width: 1050px) {
   .nav { gap: 20px; }
-  .jobs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .eco-grid, .jobs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 999px) {
   .faq-layout { grid-template-columns: 1fr; }
@@ -814,7 +824,7 @@ section[id], .legal [id] { scroll-margin-top: calc(var(--header) + 24px); }
   .section-head > div { display: block; }
   .section-head h2 { margin-bottom: 13px; }
   .section-head h2, .safety h2, .beyond-copy h2 { font-size: clamp(30px, 8.4vw, 40px); }
-  .jobs-grid { grid-template-columns: 1fr; }
+  .eco-grid, .jobs-grid { grid-template-columns: 1fr; }
   .stronger ul { grid-template-columns: 1fr; }
   .a-counts { grid-template-columns: repeat(3, 1fr); }
   .a-row { grid-template-columns: minmax(0, 1.6fr) .6fr .65fr; }

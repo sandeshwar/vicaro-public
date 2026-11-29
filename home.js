@@ -1,5 +1,5 @@
 /* Vicaro homepage: run replay, autonomy dial, model data-flow, site tabs.
-   Progressive enhancement — without this file the page shows final states. */
+   Progressive enhancement: without this file the page shows final states. */
 (() => {
   "use strict";
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -123,7 +123,7 @@
         <ul class="pm-rows">
           ${row("Maya from Ops", "Re: Thursday deploy window")}
           ${row("The Product Weekly", "Issue 88: onboarding that sticks", true)}
-          ${row("Jordan Lee", "Contract draft — second pass")}
+          ${row("Jordan Lee", "Contract draft - second pass")}
           ${row("DevTools Digest", "What's new in Chrome 132", true)}
           ${row("Bank alerts", "Your statement is ready")}
           ${row("Founders' Roundup", "October: pricing experiments", true)}
@@ -148,7 +148,7 @@
       fill() {
         const field = (label, ph, wide) =>
           `<div class="pm-field${wide ? " wide" : ""}"><label>${label}</label><div class="pm-input" data-ph="${ph}"></div></div>`;
-        return `<div class="pm-head"><h3 class="pm-title">Job application — Platform Engineer</h3><span class="pm-sub">12 fields · 3 required</span></div>
+        return `<div class="pm-head"><h3 class="pm-title">Job application - Platform Engineer</h3><span class="pm-sub">12 fields · 3 required</span></div>
         <div class="pm-form">
           ${field("Full name *", "Your name")}
           ${field("Email *", "you@example.com")}
@@ -166,7 +166,7 @@
     /* ---- scenarios ------------------------------------------------- */
     const SCENARIOS = [
       {
-        key: "inbox", title: "Inbox — 214 conversations", mode: "Ask first",
+        key: "inbox", title: "Inbox - 214 conversations", mode: "Ask first",
         page: PAGES.inbox,
         beats: [
           (ctx) => { push(bubble("Archive newsletters older than 30 days.")); setStatus("run"); setStats("52 tok/s · prefill 388 tok/s · ctx 4%", true); },
@@ -188,14 +188,14 @@
             } else {
               $$(".pm-row.news", pageBox).forEach((r) => r.classList.remove("sel"));
               push(`<p class="vp-note">You declined. Nothing changed.</p>`);
-              push(`<div class="vp-answer"><p>Understood — I left the inbox as it was. Nothing was archived.</p></div>`);
+              push(`<div class="vp-answer"><p>Understood. I left the inbox as it was and archived nothing.</p></div>`);
             }
             setStatus("done"); setStats("48 tok/s · prefill 410 tok/s · ctx 6%", false);
           }
         ]
       },
       {
-        key: "collect", title: "Apartments for rent — search", mode: "Read only",
+        key: "collect", title: "Apartments for rent - search", mode: "Read only",
         page: PAGES.collect,
         beats: [
           (ctx) => { push(bubble("Collect every 2-bedroom under $3,000 into a table.")); setStatus("run"); setStats("44 tok/s · prefill 402 tok/s · ctx 3%", true); },
@@ -224,7 +224,7 @@
         ]
       },
       {
-        key: "fill", title: "Job application — Platform Engineer", mode: "Full auto",
+        key: "fill", title: "Job application - Platform Engineer", mode: "Full auto",
         page: PAGES.fill,
         beats: [
           (ctx) => { push(bubble("Fill this application from ~/Documents/resume.md.")); setStatus("run"); setStats("57 tok/s · prefill 396 tok/s · ctx 8%", true); },
@@ -233,7 +233,7 @@
           (ctx) => push(toolChip("inspect_form", "12 fields · 3 required")),
           (ctx) => {
             push(toolChip("fill_form", "12 of 12 filled · preflight ok"));
-            const values = ["Maya Reyes", "maya.reyes@example.com", "(415) 555-0119", "linkedin.com/in/mayareyes", "Platform Engineer, Brightline", "6", "I build internal platforms that make other engineers faster — your posting is close to what I do now."];
+            const values = ["Maya Reyes", "maya.reyes@example.com", "(415) 555-0119", "linkedin.com/in/mayareyes", "Platform Engineer, Brightline", "6", "I build internal platforms that make other engineers faster, and your posting is close to what I do now."];
             $$(".pm-field", pageBox).forEach((f, i) => { f.classList.add("filled"); const inp = $(".pm-input", f); if (inp) inp.textContent = values[i] || ""; });
             setStats("63 tok/s · ctx 9%", true);
           },
@@ -251,7 +251,7 @@
               push(`<div class="vp-answer"><p>Submitted. All 12 fields were filled from <b>~/Documents/resume.md</b> and the confirmation page appeared.</p></div>`);
             } else {
               push(`<p class="vp-note">You declined. The form is filled but not submitted.</p>`);
-              push(`<div class="vp-answer"><p>Stopped before submit — the filled form is still open for you to review.</p></div>`);
+              push(`<div class="vp-answer"><p>Stopped before submit. The filled form is still open for you to review.</p></div>`);
             }
             setStatus("done"); setStats("57 tok/s · prefill 396 tok/s · ctx 9%", false);
           }
@@ -393,7 +393,7 @@
     const OUT = { run: "Runs", ask: "Asks", block: "Blocked" };
     const MODES = {
       readonly: { hint: "I can read and search pages, but every action that changes one is denied.", out: ["run", "block", "block", "block"], note: "" },
-      askfirst: { hint: "I pause before anything that changes a page — clicks, typing, navigation.", out: ["run", "ask", "ask", "ask"], note: "" },
+      askfirst: { hint: "I pause before anything that changes a page: clicks, typing, or navigation.", out: ["run", "ask", "ask", "ask"], note: "" },
       light: { hint: "Filling, selecting and scrolling run without a prompt. Clicks and navigation still ask.", out: ["run", "run", "ask", "ask"], note: "" },
       full: { hint: "Page actions in scope run without a prompt. Code execution, coordinate clicks and uploads still ask. Use Super to remove those stops.", out: ["run", "run", "run", "ask"], note: "Pay, Delete, Send and Submit buttons get an extra check." },
       super: { hint: "Everything in scope runs, and wider scope is permitted. Save this for unattended work you trust.", out: ["run", "run", "run", "run"], note: "", warn: true }
@@ -430,8 +430,8 @@
     const xOut = $("#fl-x-out");
     const slots = { local: $("#ep-local"), lan: $("#ep-lan"), out: $("#ep-out") };
     const EP = {
-      ollama: { scope: "local", name: "Ollama", sub: "localhost · OpenAI-compatible", line: "A local model keeps page content and chat on this Mac." },
-      lmstudio: { scope: "local", name: "LM Studio", sub: "localhost · OpenAI-compatible", line: "A local model keeps page content and chat on this Mac." },
+      ollama: { scope: "local", name: "Ollama", sub: "localhost · OpenAI-compatible", line: "A local model keeps page content and chat on your computer." },
+      lmstudio: { scope: "local", name: "LM Studio", sub: "localhost · OpenAI-compatible", line: "A local model keeps page content and chat on your computer." },
       lan: { scope: "lan", name: "mlx / vLLM", sub: "another machine on your network", line: "Page content stays on your network." },
       openai: { scope: "hosted", name: "OpenAI", sub: "api.openai.com · your key", x: "HTTPS · your key", line: "Page content goes to OpenAI only, under your key. No Vicaro relay." },
       opencode: { scope: "hosted", name: "OpenCode", sub: "opencode.ai · your key", x: "HTTPS · your key", line: "Page content goes to OpenCode only, under your key. No Vicaro relay." },
