@@ -69,7 +69,7 @@ case "$OS_RAW" in
     BIN_DIR="$HOME/.local/bin"
     ;;
   *)
-    echo "unsupported OS: $OS_RAW (supported: macOS, Linux; Windows support is coming soon)" >&2
+    echo "unsupported OS: $OS_RAW (on Windows, run in PowerShell: irm https://vicaro.creativeducks.com/install.ps1 | iex)" >&2
     exit 1
     ;;
 esac
@@ -444,7 +444,8 @@ echo "  $STORE_URL"
 echo
 echo "Open the setup tab or side panel and sign in with Google or an email magic link."
 if [ "$OS" = "macos" ]; then
-  echo "Data and logs: $HOME/Library/Application Support/Vicaro"
+  echo "Data: $HOME/Library/Application Support/Vicaro/helper"
+  echo "Logs: $HOME/Library/Logs/Vicaro/helper.log"
   echo "Uninstall (keeps chats, memories and settings):"
   echo "  launchctl bootout gui/$(id -u)/com.vicaro.helper.app 2>/dev/null;"
   echo "  rm -rf \"$APP\" \"$AGENT\""

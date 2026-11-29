@@ -7,7 +7,7 @@
 <meta name="description" content="Setup and troubleshooting for Vicaro Beta: helper connection, model endpoint, page access, account sign-in, and the beta safety warning.">
 <link rel="canonical" href="https://vicaro.creativeducks.com/support.html">
 <meta property="og:title" content="Support: Vicaro Beta">
-<meta property="og:description" content="Setup and troubleshooting for the Vicaro Beta helper, model connection, page access and Google sign-in.">
+<meta property="og:description" content="Setup and troubleshooting for the Vicaro Beta helper, model connection, page access, and account sign-in.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vicaro.creativeducks.com/support.html">
 <meta property="og:image" content="https://vicaro.creativeducks.com/og.png">
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Support: Vicaro Beta">
-<meta name="twitter:description" content="Setup and troubleshooting for the Vicaro Beta helper, model connection, page access and Google sign-in.">
+<meta name="twitter:description" content="Setup and troubleshooting for the Vicaro Beta helper, model connection, page access, and account sign-in.">
 <meta name="twitter:image" content="https://vicaro.creativeducks.com/og.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -38,9 +38,9 @@
       "@id": "https://vicaro.creativeducks.com/support.html#webpage",
       "url": "https://vicaro.creativeducks.com/support.html",
       "name": "Support",
-      "description": "Setup and troubleshooting for the Vicaro Beta helper, model connection, page access and Google sign-in.",
+      "description": "Setup and troubleshooting for the Vicaro Beta helper, model connection, page access, and account sign-in.",
       "inLanguage": "en",
-      "dateModified": "2026-11-24",
+      "dateModified": "2026-11-29",
       "isPartOf": {
         "@type": "WebSite",
         "name": "Vicaro Beta",
@@ -137,17 +137,17 @@
 
       <section id="install">
         <h2>Install &amp; updates</h2>
-        <p>Vicaro Beta needs macOS 13.5 or later (Apple Silicon or Intel), Linux (x86_64 or arm64), or Windows 10/11 (x86_64 or arm64), plus Chrome 116 or later. Add the extension first; its setup tab opens automatically and shows the command for your OS.</p>
+        <p>Vicaro Beta needs macOS 13.5 or later (Apple Silicon or Intel) or Windows 10/11 (x86_64 or arm64), plus Chrome 116 or later. Linux release tarballs are coming soon. Add the extension first; its setup tab opens automatically and shows the command for your OS.</p>
         <p><a class="btn arrow" href="https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok">Add Vicaro to Chrome</a></p>
-        <p style="margin-top:18px"><strong>macOS &amp; Linux</strong> — open Terminal and run:</p>
+        <p style="margin-top:18px"><strong>macOS</strong> — open Terminal and run:</p>
         <div class="code"><div class="code-bar"><button class="copy" type="button" aria-live="polite" data-copy="support-install">COPY</button></div><code id="support-install" class="multiline">curl -fsSL \
 https://vicaro.creativeducks.com/install.sh \
 | sh</code></div>
         <p style="margin-top:14px"><strong>Windows</strong> — open PowerShell (<span class="mono">Win+X</span> → Terminal / PowerShell) and run:</p>
         <div class="code"><div class="code-bar"><button class="copy" type="button" aria-live="polite" data-copy="support-install-win">COPY</button></div><code id="support-install-win">irm https://vicaro.creativeducks.com/install.ps1 | iex</code></div>
-        <p style="margin-top:14px">On macOS it installs into <span class="mono">~/Applications</span>; on Linux into <span class="mono">~/.local/share/vicaro/app</span> with a <span class="mono">systemd --user</span> service; on Windows into <span class="mono">%LOCALAPPDATA%\Vicaro\app</span> with a system tray icon and startup entry. None require <span class="mono">sudo</span> or admin privileges. Next, sign in with Google or an email magic link in the setup tab to connect your browser automatically.</p>
-        <p>From version 1.5.0 onward, Vicaro Helper checks GitHub Releases automatically, verifies the SHA-256 checksum, and installs helper updates in place without touching your chats or settings. Open the menu bar globe to <strong>Check for updates…</strong> or toggle <strong>Auto-update: On (Pause)</strong> / <strong>Auto-update: Paused (Resume)</strong> anytime.</p>
-        <div class="callout">Why Terminal? The helper is ad-hoc signed and not notarized. A browser download would trigger macOS Gatekeeper; <span class="mono">curl</span> does not set quarantine, so the app starts normally. This is temporary until notarization.</div>
+        <p style="margin-top:14px">On macOS it installs into <span class="mono">~/Applications</span>; on Windows into <span class="mono">%LOCALAPPDATA%\Vicaro\app</span> with a system tray icon, Start Menu shortcut, and login startup entry. Neither requires <span class="mono">sudo</span> or admin privileges. Next, sign in with Google or an email magic link in the setup tab to connect your browser automatically.</p>
+        <p>From version 1.5.0 onward (1.5.1+ on Windows), Vicaro Helper checks GitHub Releases automatically, verifies the SHA-256 checksum, and installs helper updates in place without touching your chats or settings. Open the menu bar or system tray icon to <strong>Check for updates…</strong> or toggle <strong>Auto-update: On (Pause)</strong> / <strong>Auto-update: Paused (Resume)</strong> anytime.</p>
+        <div class="callout">Why Terminal / PowerShell? The helper is not yet notarized on macOS or Authenticode-signed on Windows. On macOS, a browser download triggers Gatekeeper whereas <span class="mono">curl</span> does not set quarantine; on Windows, <span class="mono">install.ps1</span> verifies the zip's SHA-256 and sets up the tray and <span class="mono">vicaro://</span> handler with no admin prompt.</div>
         <p>If the setup tab is closed, open <span class="mono">chrome://extensions</span>, choose <strong>Details</strong> for Vicaro Beta, then <strong>Extension options</strong>.</p>
         <p style="margin-top:18px"><strong>Want the newest extension build?</strong> The Chrome Web Store can trail the latest release while a new version is in review. For the newest extension:</p>
         <ol>
@@ -164,13 +164,13 @@ https://vicaro.creativeducks.com/install.sh \
         <h2>Helper connection</h2>
         <p>The panel talks to the helper over loopback, by default at <span class="mono">ws://127.0.0.1:8792/chrome</span>. If the panel says it cannot reach the helper:</p>
         <ul>
-          <li>Check that the Vicaro Helper globe is in the menu bar. If it is not, open Vicaro Helper from Applications.</li>
+          <li>Check that the Vicaro Helper icon is running in the menu bar (macOS) or system tray (Windows). If it is not, open Vicaro Helper from Applications or the Start Menu.</li>
           <li>Open Settings, Helper in the panel and confirm the address. Use Save &amp; reconnect after the helper starts.</li>
           <li>If the panel asks you to sign in, sign in with Google or an email magic link using the same account linked to Vicaro Helper.</li>
-          <li>If this is the first time claiming this Mac's helper from Chrome, click <strong>Allow</strong> on the one-time Vicaro Helper confirmation prompt. Any additional browser signed into the same account connects automatically with no pairing code.</li>
+          <li>If this is the first time claiming this computer's helper from Chrome, click <strong>Allow</strong> on the one-time Vicaro Helper confirmation prompt. Any additional browser signed into the same account connects automatically with no pairing code.</li>
         </ul>
         <div class="callout">If Chrome's console shows <span class="mono">WebSocket connection to 'ws://127.0.0.1:8792/chrome' failed: HTTP Authentication failed</span> on a new browser, the helper is refusing an unauthenticated socket - not failing to start. Sign in from the side panel or setup tab and the message stops once the browser enrolls.</div>
-        <p>The helper binds to loopback only in this build. It is not reachable from another machine; keep the panel on the same Mac as the helper.</p>
+        <p>The helper binds to loopback only in this build. It is not reachable from another machine; keep the panel on the same computer as the helper.</p>
       </section>
 
       <section id="model">
@@ -195,7 +195,7 @@ https://vicaro.creativeducks.com/install.sh \
           <li>The compacted checkpoint survives a helper restart, so a long task can resume after the helper is reopened.</li>
           <li>If a model call fails before producing output, Vicaro retries it twice. An unknown tool or malformed arguments are returned to the model so it can correct itself instead of ending the turn.</li>
         </ul>
-        <p>The model window and the 2 MB transport body are physical limits; Vicaro compacts before it reaches them. A very large single prompt or screenshot can still be rejected by the model provider.</p>
+        <p>The model window and the 64 MB model request body limit (plus the 2 MB WebSocket frame cap) are physical limits; Vicaro compacts before it reaches them. A very large single prompt or screenshot can still be rejected by the model provider.</p>
       </section>
 
       <section id="access">
@@ -213,16 +213,16 @@ https://vicaro.creativeducks.com/install.sh \
         <h2>Account sign-in</h2>
         <p>Signing in with Google or an email magic link connects your Chrome profiles, local web workspace, and future devices to your helper automatically without pairing codes. It does not upload chats, pages, or memories.</p>
         <ul>
-          <li><strong>Two ways to link a new Mac:</strong> choose <strong>Sign in to Vicaro…</strong> in the menu bar app (or the local web UI), or sign in from Chrome first and approve the one-time confirmation dialog on your Mac.</li>
-          <li><strong>Email magic link:</strong> open the emailed sign-in link on the Mac where Vicaro Helper is running. If it opens in Safari instead of Chrome, confirm your email address if prompted — the helper still completes sign-in and connects Chrome automatically.</li>
-          <li><strong>Wrong account or mismatch:</strong> only one account owns a helper at a time. Sign in with the matching account, or choose <strong>Sign out…</strong> in the menu bar app (or <strong>Switch helper account</strong> in Settings, General, Account) to switch.</li>
-          <li><strong>Revoking a browser:</strong> open the menu bar app or the web UI Connections page and click <strong>Revoke</strong> next to any device to disconnect it immediately.</li>
+          <li><strong>Two ways to link a new computer:</strong> choose <strong>Sign in to Vicaro…</strong> in the menu bar / system tray (or the local web UI), or sign in from Chrome first and approve the one-time confirmation dialog on your computer.</li>
+          <li><strong>Email magic link:</strong> open the emailed sign-in link on the computer where Vicaro Helper is running. If it opens in another browser instead of Chrome, confirm your email address if prompted — the helper still completes sign-in and connects Chrome automatically.</li>
+          <li><strong>Wrong account or mismatch:</strong> only one account owns a helper at a time. Sign in with the matching account, or choose <strong>Sign out…</strong> in the menu bar / system tray (or <strong>Switch helper account</strong> in Settings, General, Account) to switch.</li>
+          <li><strong>Revoking a browser:</strong> open the menu bar / system tray or the web UI Connections page and click <strong>Revoke</strong> next to any device to disconnect it immediately.</li>
         </ul>
       </section>
 
       <section id="uninstall">
         <h2>Uninstall</h2>
-        <p>On macOS, choose <strong>Uninstall Vicaro Helper</strong> from the menu bar; on Linux or Windows, choose <strong>Uninstall</strong> from the tray menu or run <span class="mono">vicaro-helper uninstall</span>. Your chats, memories, settings, model configuration and account link stay in <span class="mono">~/Library/Application Support/Vicaro</span> (macOS), <span class="mono">~/.local/share/vicaro/helper</span> (Linux), or <span class="mono">%LOCALAPPDATA%\Vicaro\helper</span> (Windows), so a reinstall finds them intact.</p>
+        <p>On macOS, choose <strong>Uninstall Vicaro Helper</strong> from the menu bar; on Windows, choose <strong>Uninstall</strong> from the system tray menu or run <span class="mono">vicaro-helper uninstall</span> in PowerShell. Your chats, memories, settings, model configuration and account link stay in <span class="mono">~/Library/Application Support/Vicaro</span> (macOS) or <span class="mono">%LOCALAPPDATA%\Vicaro\helper</span> (Windows), so a reinstall finds them intact.</p>
         <p>To remove the extension too, open <span class="mono">chrome://extensions</span> and remove Vicaro Beta there. The helper never deletes your data folder during uninstall.</p>
       </section>
 
@@ -289,7 +289,7 @@ https://vicaro.creativeducks.com/install.sh \
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Vicaro. Built by Creative Ducks.</span>
-      <span class="fine">Vicaro Beta 1.5.1 &middot; macOS 13.5+, Linux &amp; Windows &middot; Chrome 116+</span>
+      <span class="fine">Vicaro Beta 1.5.1 &middot; macOS 13.5+ &amp; Windows 10/11 &middot; Chrome 116+</span>
     </div>
   </div>
 </footer>

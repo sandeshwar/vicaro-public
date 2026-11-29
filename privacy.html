@@ -40,7 +40,7 @@
       "name": "Privacy",
       "description": "How Vicaro Beta handles page content, tabs, accounts and local data.",
       "inLanguage": "en",
-      "dateModified": "2026-11-24",
+      "dateModified": "2026-11-29",
       "isPartOf": {
         "@type": "WebSite",
         "name": "Vicaro Beta",
@@ -112,7 +112,7 @@
       <p class="eyebrow">Legal <span class="sep">/</span> Privacy</p>
       <h1>Privacy, in plain language.</h1>
       <p class="lede">Vicaro is a self-hosted personal assistant. There is no Vicaro backend server for your chats or pages, and no telemetry. Signing in with Google or an email magic link connects your browsers and devices automatically; the only remote service that sees your pages is the model endpoint you choose.</p>
-      <p class="meta">Last updated 24 November 2026</p>
+      <p class="meta">Last updated 29 November 2026</p>
     </div>
   </section>
 
@@ -180,14 +180,14 @@
       </ul>
 
       <h2 id="site">This website &amp; automatic updates</h2>
-      <p>This site is a static site served by GitHub Pages. Marketing, support and privacy pages do not set cookies, run analytics, or load third-party scripts. The <span class="mono">/auth</span> sign-in page loads the Firebase Authentication SDK solely to complete Google or email magic link sign-in and hand your verified token to your local helper. GitHub may keep standard web-server logs under its own privacy policy. The helper installer and release archive are served by GitHub Releases; the extension is distributed by the Chrome Web Store. When installed in Applications, Vicaro Helper checks GitHub Releases periodically for newer versions and verifies each download's SHA-256 checksum before installing (you can pause auto-updates from the menu bar at any time); update checks carry no personal data, page content, or account identifiers.</p>
+      <p>This site is a static site served by GitHub Pages. Marketing, support and privacy pages do not set cookies, run analytics, or load third-party scripts. The <span class="mono">/auth</span> sign-in page loads the Firebase Authentication SDK solely to complete Google or email magic link sign-in and hand your verified token to your local helper. GitHub may keep standard web-server logs under its own privacy policy. The helper installers and release archives are served by GitHub Releases; the extension is distributed by the Chrome Web Store. Once installed (<span class="mono">~/Applications</span> on macOS, <span class="mono">%LOCALAPPDATA%\Vicaro\app</span> on Windows), Vicaro Helper checks GitHub Releases periodically for newer versions and verifies each download's SHA-256 checksum before installing (you can pause auto-updates from the menu bar or system tray at any time); update checks carry no personal data, page content, or account identifiers.</p>
 
       <h2 id="controls">Your controls</h2>
       <ul>
         <li>Revoke page access or the optional permissions in <span class="mono">chrome://extensions</span>, or in Settings, Access.</li>
-        <li>Revoke an individual browser or device from the Vicaro Helper menu bar or the local web UI Connections page.</li>
-        <li>Delete the helper's data directory to erase history, tasks and memories. The menu bar uninstall keeps it on purpose.</li>
-        <li>Sign out in the Vicaro Helper menu bar, the web UI, or Settings, General, Account to disconnect your account.</li>
+        <li>Revoke an individual browser or device from the Vicaro Helper menu bar / system tray or the local web UI Connections page.</li>
+        <li>Delete the helper's data directory to erase history, tasks and memories. The built-in uninstall (menu bar on macOS, system tray or <span class="mono">vicaro-helper uninstall</span> on Windows) keeps it on purpose.</li>
+        <li>Sign out in the Vicaro Helper menu bar / system tray, the web UI, or Settings, General, Account to disconnect your account.</li>
         <li>Uninstall the extension and the helper to remove everything.</li>
       </ul>
 
@@ -238,7 +238,7 @@
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Vicaro. Built by Creative Ducks.</span>
-      <span class="fine">Vicaro Beta 1.5.1 &middot; macOS 13.5+ &middot; Chrome 116+</span>
+      <span class="fine">Vicaro Beta 1.5.1 &middot; macOS 13.5+ &amp; Windows 10/11 &middot; Chrome 116+</span>
     </div>
   </div>
 </footer>

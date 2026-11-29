@@ -1,39 +1,39 @@
 # Vicaro Beta
 
-> Vicaro is a self-hosted browser agent for Chrome. It runs in the side panel, reads open tabs, clicks and types when asked, with approval modes that can require confirmation before purchases, deletes, sends or uploads. The helper runs on the user's Mac and connects to a model endpoint the user chooses.
+> Vicaro is a self-hosted browser agent for Chrome. It runs in the side panel, reads open tabs, clicks and types when asked, with approval modes that can require confirmation before purchases, deletes, sends or uploads. The helper runs locally on your computer (macOS or Windows) and connects to a model endpoint you choose.
 
 ## Key facts
 
 - Category: browser agent and AI assistant for Chrome.
-- Platform: macOS 13.5+ (Apple Silicon and Intel), Linux (x86_64 and arm64), and Windows 10/11 (x86_64 and arm64); Chrome 116 or newer.
+- Platform: macOS 13.5+ (Apple Silicon and Intel) and Windows 10/11 (x86_64 and arm64); Chrome 116 or newer. Linux tarballs coming soon.
 - Model: any local OpenAI-compatible server (Ollama, LM Studio, mlx, vLLM) or a hosted endpoint. No default provider and no fallback.
 - Pricing: free while in beta.
 - Account: sign-in with Google or an email magic link (via Firebase Authentication) is required so browsers, the local web UI and devices connect automatically without pairing codes. No chats, pages or memories are sent to Google or Firebase.
 - Data: page content and tool results go to the model endpoint the user configures. Chat, tasks and memories stay in the helper's local data directory. No analytics or telemetry.
 - Access: page access is granted per site. In Ask first and Light touch, purchases, deletes, sends and uploads stop for approval; Full auto and Super can run scoped writes without a prompt.
 - Source: closed source. The helper is self-hosted.
-- Updates: Vicaro Helper 1.5.0+ checks GitHub Releases and installs SHA-256 verified updates automatically (pause/resume anytime from the menu bar). Chrome Web Store updates the extension automatically.
-- Web console: the helper includes a web console on the Mac (Open web UI in the menu bar, or from the side panel) with an approvals inbox, delegated tasks and schedules, chats, the activity audit with JSONL export, tools, skills, connections, models and autonomy settings.
-- MCP: helper 1.5+ ships vicaro-mcp and can be installed as an MCP server into Cursor, Claude Code, Claude Desktop, Codex, VS Code, Windsurf, Grok Build or opencode from the web console's Connections page.
+- Updates: Vicaro Helper 1.5.0+ (1.5.1+ on Windows) checks GitHub Releases and installs SHA-256 verified updates automatically (pause/resume anytime from the menu bar or system tray). Chrome Web Store updates the extension automatically.
+- Web console: the helper includes a local web console (Open web UI from the menu bar, system tray, or side panel) with an approvals inbox, delegated tasks and schedules, chats, the activity audit with JSONL export, tools, skills, MCP servers/marketplace, connections, models and autonomy settings.
+- MCP: helper 1.5+ ships vicaro-mcp and can be installed as an MCP server into Antigravity, Claude Code, Claude Desktop, Cursor, Codex CLI, Grok Build, VS Code, Devin, or opencode from the web console's Connections page.
 - Version: helper 1.5.1; Chrome extension 1.5.0.
 - Chrome Web Store: live at https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok.
 
 ## Pages
 
 - [Home](https://vicaro.creativeducks.com/): product overview, screenshots and install steps.
-- [Support](https://vicaro.creativeducks.com/support.html): helper connection, model errors, page access, Google sign-in and beta safety.
+- [Support](https://vicaro.creativeducks.com/support.html): helper connection, model errors, page access, account sign-in and beta safety.
 - [Privacy](https://vicaro.creativeducks.com/privacy.html): what the extension can see, where data goes and what is stored.
-- [GitHub releases](https://github.com/sandeshwar/vicaro-public/releases): macOS tarballs, checksums and the development extension zip.
+- [GitHub releases](https://github.com/sandeshwar/vicaro-public/releases): macOS tarballs, Windows zips, SHA-256 checksums, and the development extension zip.
 
 ## Install
 
 1. Add Vicaro Beta from the Chrome Web Store: https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok (the store can trail a release in review; for the newest build, download Vicaro-extension.zip from https://github.com/sandeshwar/vicaro-public/releases/latest and load it unpacked - unpacked builds do not auto-update).
 2. Install the helper:
-   - macOS & Linux: `curl -fsSL https://vicaro.creativeducks.com/install.sh | sh`
+   - macOS (Terminal): `curl -fsSL https://vicaro.creativeducks.com/install.sh | sh`
    - Windows (PowerShell): `irm https://vicaro.creativeducks.com/install.ps1 | iex`
-3. Sign in with Google or an email magic link in the setup tab (or from Vicaro Helper in the menu bar), then configure the model in Settings.
+3. Sign in with Google or an email magic link in the setup tab (or from Vicaro Helper in the menu bar / system tray), then configure the model in Settings.
 
-The helper installs from Terminal because the app is ad-hoc signed and not notarized; a browser download would trigger macOS Gatekeeper. The supported install path uses no disk image.
+On macOS, the helper installs from Terminal because the app is ad-hoc signed and not notarized; a browser download would trigger macOS Gatekeeper. The supported install path uses no disk image.
 
 ## Safety
 

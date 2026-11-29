@@ -31,23 +31,23 @@ your LAN, or an endpoint you choose.
   link (via Firebase Authentication) so your browsers, local web workspace, and
   devices connect automatically without pairing codes. No chats or pages are sent
   to Google or Firebase.
-- **Automatic helper updates.** From 1.5.0 onward, `Vicaro Helper.app` checks GitHub
-  Releases automatically, verifies SHA-256 checksums, and updates itself in place —
-  with a menu bar toggle to pause or resume auto-updates anytime.
+- **Automatic helper updates.** From 1.5.0 onward (1.5.1+ on Windows), Vicaro Helper
+  checks GitHub Releases automatically, verifies SHA-256 checksums, and updates itself
+  in place — with a menu bar / system tray toggle to pause or resume auto-updates anytime.
 
 The beta is panel-first. Helper 1.5+ also ships `vicaro-mcp`, an MCP server that
 exposes Vicaro's browser tools to other apps: open the web console, go to
-**Connections**, and under **MCP hosts** install Vicaro into Cursor, Claude Code,
-Claude Desktop, Codex, VS Code, Windsurf, Grok Build or opencode. The helper can
-also consume MCP servers you configure.
+**Connections**, and under **MCP hosts** install Vicaro into Antigravity, Claude Code,
+Claude Desktop, Cursor, Codex CLI, Grok Build, VS Code, Devin, or opencode. The helper
+can also consume external stdio and Streamable HTTP MCP servers you configure.
 
 ## Requirements
 
 | | |
 |---|---|
-| OS | macOS 13.5+, Linux (x86_64 / arm64), or Windows 10/11 (x86_64 / arm64) |
+| OS | macOS 13.5+ (Apple Silicon or Intel) or Windows 10/11 (`x86_64` or `arm64`); Linux tarballs coming soon |
 | Browser | Chrome 116 or newer |
-| Hardware | Apple Silicon, Intel, or x86_64 / arm64 |
+| Hardware | Apple Silicon, Intel, or `x86_64` / `arm64` |
 | Model | A local OpenAI-compatible server, or a hosted endpoint with an API key |
 
 The extension is live on the Chrome Web Store.
@@ -71,7 +71,7 @@ or the zip, not both.
 
 ### 2. Install the helper
 
-**macOS & Linux** — open Terminal and run:
+**macOS** — open Terminal and run:
 
 ```sh
 curl -fsSL https://vicaro.creativeducks.com/install.sh | sh
@@ -83,22 +83,24 @@ curl -fsSL https://vicaro.creativeducks.com/install.sh | sh
 irm https://vicaro.creativeducks.com/install.ps1 | iex
 ```
 
-The installer downloads the latest release tarball, verifies its SHA-256, installs
-`Vicaro Helper.app` into `~/Applications`, registers the login agent, and starts the
-helper on `ws://127.0.0.1:8792/chrome`. It asks for no password and does not use
-`sudo`. It does not modify the extension.
+*(Linux packaging is in progress — `install.sh` already supports Linux, and Linux release tarballs are coming soon.)*
 
-The supported path uses no disk image. While the helper is ad-hoc signed and not
-notarized, a browser download would trigger macOS Gatekeeper; `curl` does not set the
-quarantine flag. The setup tab watches for the helper and prompts you to sign in as
-soon as it starts.
+The installer downloads the matching architecture archive, verifies its SHA-256 checksum,
+installs the helper (`~/Applications/Vicaro Helper.app` on macOS, `%LOCALAPPDATA%\Vicaro\app`
+on Windows), registers login startup, and starts the helper on `ws://127.0.0.1:8792/chrome`.
+It asks for no password, `sudo`, or Administrator privileges, and does not modify the extension.
+
+On macOS, the supported path uses no disk image: while the helper is ad-hoc signed and
+not notarized, a browser download would trigger macOS Gatekeeper, whereas `curl` does
+not set the quarantine flag. The setup tab watches for the helper and prompts you to
+sign in as soon as it starts.
 
 ### 3. Sign in to connect
 
 Sign in with Google or an email magic link in the setup tab (or choose **Sign in to
-Vicaro…** in the helper menu bar app). If you sign in from Chrome first, click **Allow**
-on the one-time confirmation dialog on your Mac. Any additional browser or device
-signed into the same account connects automatically with no pairing code.
+Vicaro…** in the helper menu bar / system tray). If you sign in from Chrome first, click
+**Allow** on the one-time confirmation dialog on your computer. Any additional browser or
+device signed into the same account connects automatically with no pairing code.
 
 ### 4. Pick a model
 
@@ -136,18 +138,6 @@ and the compacted checkpoint survives a helper restart.
 | `~/Library/LaunchAgents/com.vicaro.helper.app.plist` | Login agent |
 | `~/Library/Logs/Vicaro/helper.log` | Helper log |
 
-**Linux:**
-
-| Path | What |
-|---|---|
-| `~/.local/share/vicaro/app` | Helper binaries (`vicaro-helper`, `vicaro-mcp`), runtime wrapper, and tray/CLI controller |
-| `~/.local/bin/vicaro-helper` | CLI (`status`, `start`, `stop`, `open-ui`, `sign-in`, `approve`, `update`, `uninstall`) |
-| `~/.local/share/vicaro/helper` | Local data, history and encrypted stores |
-| `~/.config/systemd/user/vicaro-helper.service` | User login service |
-| `~/.config/autostart/vicaro-helper-tray.desktop` | Tray / desktop notification & claim-prompt agent |
-| `~/.local/share/applications/vicaro-helper.desktop` | `vicaro://` deep-link handler |
-| `~/.local/state/vicaro/helper.log` | Helper log |
-
 **Windows:**
 
 | Path | What |
@@ -159,24 +149,31 @@ and the compacted checkpoint survives a helper restart.
 | `HKCU\Software\Classes\vicaro` | `vicaro://` deep-link handler |
 | `%LOCALAPPDATA%\Vicaro\Logs\helper.log` | Helper log |
 
+*(Linux paths — `~/.local/share/vicaro/app`, `~/.local/bin/vicaro-helper`, `~/.local/share/vicaro/helper`, `~/.config/systemd/user/vicaro-helper.service`, `~/.local/state/vicaro/helper.log` — will apply once Linux release tarballs are published.)*
+
 The macOS installer removes the retired TypeScript `Vicaro Orchestrator.app` and its login
 agent when it upgrades an older install.
 
 ### Uninstall
 
-On macOS, use **Uninstall Vicaro Helper** in the menu bar. On Linux or Windows, use
-**Uninstall** from the tray menu or run `vicaro-helper uninstall`. All remove the app
-and its login service while keeping chats, memories, settings, model configuration and
-the account link in `~/Library/Application Support/Vicaro` (macOS),
-`~/.local/share/vicaro/helper` (Linux), or `%LOCALAPPDATA%\Vicaro\helper` (Windows).
-Reinstalling finds them intact. Remove the extension separately from `chrome://extensions`
-if you want it gone too.
+On macOS, use **Uninstall Vicaro Helper** in the menu bar. On Windows, use
+**Uninstall** from the system tray menu or run `vicaro-helper uninstall` in PowerShell.
+Both remove the app and its login startup entry while keeping chats, memories, settings,
+model configuration and the account link in `~/Library/Application Support/Vicaro` (macOS)
+or `%LOCALAPPDATA%\Vicaro\helper` (Windows). Reinstalling finds them intact. Remove the
+extension separately from `chrome://extensions` if you want it gone too.
 
-From a terminal, the equivalent is:
+Manual CLI equivalents:
 
 ```sh
+# macOS
 launchctl bootout "gui/$(id -u)/com.vicaro.helper.app" 2>/dev/null
 rm -rf "$HOME/Applications/Vicaro Helper.app" "$HOME/Library/LaunchAgents/com.vicaro.helper.app.plist"
+```
+
+```powershell
+# Windows
+vicaro-helper uninstall
 ```
 
 ## Safety and privacy
@@ -196,26 +193,26 @@ actions.
 
 | Symptom | Try |
 |---|---|
-| Panel cannot reach the helper | Check the menu bar globe, confirm `ws://127.0.0.1:8792/chrome`, press **Save & reconnect**. |
-| Email magic link opened in Safari | Confirm your email if prompted — the helper completes sign-in locally and Chrome connects automatically. |
+| Panel cannot reach the helper | Check the menu bar / system tray icon, confirm `ws://127.0.0.1:8792/chrome`, press **Save & reconnect**. |
+| Email magic link opened in another browser | Confirm your email if prompted — the helper completes sign-in locally and Chrome connects automatically. |
 | Console: `WebSocket ... HTTP Authentication failed` | The helper is refusing an unauthenticated browser. Sign in from the side panel or setup tab; the message stops once connected. |
 | Model errors | Check the base URL, `/v1` suffix and API key in **Settings, Model**. |
 | Page access is missing | Grant the site when prompted, or check **Settings, Access**. |
-| "Apple could not verify Vicaro Helper" | You used an older disk image. Delete it and run the install command above. |
-| "Vicaro Helper is damaged" | Re-run the install command. Your chats and settings are kept. |
+| "Apple could not verify Vicaro Helper" (macOS) | You used an older disk image. Delete it and run the install command above. |
+| "Vicaro Helper is damaged" (macOS) | Re-run the install command. Your chats and settings are kept. |
 
 More detail is in [Support](https://vicaro.creativeducks.com/support.html). The helper
-log is at `~/Library/Logs/Vicaro/helper.log`.
+log is at `~/Library/Logs/Vicaro/helper.log` (macOS) or `%LOCALAPPDATA%\Vicaro\Logs\helper.log` (Windows).
 
 ## Report a bug or request a feature
 
 Use [GitHub Issues](https://github.com/sandeshwar/vicaro-public/issues/new/choose).
 Please include:
 
-- macOS version and Chrome version.
+- OS version (macOS or Windows + architecture) and Chrome version.
 - Helper version and extension version from `chrome://extensions`.
 - What you expected, what happened, and the steps to reproduce it.
-- The panel message and the last relevant lines from `~/Library/Logs/Vicaro/helper.log`.
+- The panel message and the last relevant lines from the helper log (`~/Library/Logs/Vicaro/helper.log` on macOS, `%LOCALAPPDATA%\Vicaro\Logs\helper.log` on Windows).
 
 Remove page content, tokens, API keys, account names, and anything else personal
 before posting. Do not open a public issue for a security problem. Email
@@ -265,27 +262,30 @@ the command, and the mobile menu is a native `<details>` element.
 
 ### Publish a release
 
-1. In the private app repo, run
-   `VICARO_RELEASE_CHANNEL=store ./deploy/rust/release.sh`. It builds the Rust helper
-   for arm64 and x86_64, configures both the development and store extension IDs,
-   bundles the pinned development extension, signs the apps ad-hoc, and writes the
-   tarballs, checksums and `Vicaro-extension.zip` to `dist/release/`. The Chrome Web
-   Store package is built separately with `npm run pack:extension`.
-2. Create a GitHub Release tagged `v<version>` with all assets:
-   `Vicaro-macos-arm64.tar.gz`, `Vicaro-macos-x86_64.tar.gz`, both `.sha256`
-   files, and `Vicaro-extension.zip`. Do not publish a disk image while the helper
-   is ad-hoc signed; `install.sh` is the supported path.
+See `browser-agent/docs/RELEASE.md` in the private repo for the full macOS, Windows
+(`arm64` + `x86_64`), Linux, and Chrome Web Store release runbook. Summary:
 
-   Transition note: the `v1.4.12` release keeps its legacy `Vicaro-Helper.dmg`
-   asset for users still upgrading from older 1.4.7 store installs. Starting with
-   `v1.5.0`, the extension uses `install.sh` directly and detects older helpers,
-   and `Vicaro Helper.app` handles future updates automatically from the tarball
-   assets.
-3. Update `install.sh` here if the app name, launch agent or paths changed.
+1. In the private app repo, build:
+   - **macOS:** `VICARO_RELEASE_CHANNEL=store ./deploy/rust/release.sh` →
+     `Vicaro-macos-arm64.tar.gz`, `Vicaro-macos-x86_64.tar.gz`, `.sha256` files, and
+     `Vicaro-extension.zip`.
+   - **Windows:** `deploy/rust/release-windows.ps1` (with `VICARO_RELEASE_CHANNEL=store`
+     and canonical `extension/keys/key.pem`) for `arm64` and `x86_64` →
+     `Vicaro-windows-arm64.zip`, `Vicaro-windows-x86_64.zip`, and LF-normalized `.sha256`
+     files.
+   - **Chrome Web Store:** `npm run pack:extension` (strips the dev `key`).
+2. Create a GitHub Release tagged `v<version>` carrying all platform archives, `.sha256`
+   checksums, and `Vicaro-extension.zip`. Do not publish a macOS DMG while the helper is
+   ad-hoc signed; `install.sh` and `install.ps1` are the supported paths.
+3. Update `install.sh` or `install.ps1` here if install paths or startup entries changed.
 4. Verify:
 
    ```sh
    curl -fsSL https://vicaro.creativeducks.com/install.sh | sh -s -- --dry-run
+   ```
+
+   ```powershell
+   $env:VICARO_DRY_RUN="1"; irm https://vicaro.creativeducks.com/install.ps1 | iex
    ```
 
 ### Web UI bundle rules
