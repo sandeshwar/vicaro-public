@@ -15,7 +15,7 @@
 - Updates: Vicaro Helper checks GitHub Releases and installs SHA-256 verified updates automatically (pause/resume anytime from the menu bar or system tray). Chrome Web Store updates the extension automatically.
 - Web console: the helper includes a local web console (Open web UI from the menu bar, system tray, onboarding page, or side panel) with an approvals inbox, delegated tasks and recurring schedules, saved chats, the activity audit with JSONL export, tools, skills, Official MCP Registry / external stdio and Streamable HTTP MCP servers, connections, models and autonomy settings.
 - MCP: two-way MCP support. Helper ships vicaro-mcp for Antigravity, Claude Code, Claude Desktop, Cursor, Codex CLI, Grok Build, VS Code, Devin, and opencode, and connects external stdio or Streamable HTTP MCP servers straight into Vicaro.
-- Version: helper 1.5.3.1; Chrome extension 1.5.3.1.
+- Version: helper 1.5.4; Chrome extension 1.5.4.
 - Chrome Web Store: live at https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok.
 
 ## Pages
