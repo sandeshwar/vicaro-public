@@ -13,7 +13,7 @@
   if (!panel || !thread || !input || !allWrap) return;
 
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const CWS = "https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok";
+  const CWS = "https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok?utm_source=website&utm_medium=faq";
   const TOPICS = { safety: "Safety", privacy: "Privacy", models: "Models", setup: "Setup", pricing: "Pricing & license" };
   const LINK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>';
 

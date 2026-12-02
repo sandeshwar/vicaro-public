@@ -5,7 +5,7 @@ the tabs you already have open, clicks and types when you ask it to, and offers
 five autonomy modes that control when it must ask first. Models run on your machine,
 your LAN, or an endpoint you choose.
 
-[Website](https://vicaro.creativeducks.com) · [Add to Chrome](https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok) · [Support](https://vicaro.creativeducks.com/support.html) · [Privacy](https://vicaro.creativeducks.com/privacy.html)
+[Website](https://vicaro.creativeducks.com) · [Add to Chrome](https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok?utm_source=github&utm_medium=readme) · [Support](https://vicaro.creativeducks.com/support.html) · [Privacy](https://vicaro.creativeducks.com/privacy.html)
 
 ![Vicaro Beta side panel](assets/shots/01-ask-any-tab.png)
 
@@ -56,7 +56,7 @@ The extension is live on the Chrome Web Store.
 
 ### 1. Add the extension
 
-Install **[Vicaro Beta](https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok)**
+Install **[Vicaro](https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok?utm_source=github&utm_medium=readme)**
 from the Chrome Web Store. Its setup tab opens automatically and shows the Terminal
 command below (and prompts you to run it if an older pre-1.5.0 helper is detected).
 
