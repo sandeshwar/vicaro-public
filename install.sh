@@ -10,7 +10,7 @@
 #          the systemd --user service, XDG autostart tray agent and vicaro://
 #          desktop handler, and start the helper.
 #
-# It does not install the Chrome extension: Vicaro Beta comes from the Chrome Web
+# It does not install the Chrome extension: Vicaro comes from the Chrome Web
 # Store. MCP host wiring is done later from the helper web console, not by this installer.
 #
 #   --no-agent       do not register the login agent / systemd user service
@@ -439,7 +439,7 @@ fi
 echo
 echo "Vicaro Helper is installed."
 echo
-echo "Add Vicaro Beta to Chrome:"
+echo "Add Vicaro to Chrome:"
 echo "  $STORE_URL"
 echo
 echo "Open the setup tab or side panel and sign in with Google or an email magic link."

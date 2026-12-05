@@ -1,5 +1,5 @@
 {
-  "name": "Vicaro Beta",
+  "name": "Vicaro",
   "short_name": "Vicaro",
   "description": "A self-hosted browser agent for Chrome. Your model, your machine, your tabs.",
   "start_url": "/",

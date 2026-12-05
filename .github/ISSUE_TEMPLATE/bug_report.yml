@@ -1,12 +1,12 @@
 name: Bug report
-description: Something in the Vicaro Beta helper or Chrome extension is broken.
+description: Something in the Vicaro helper or Chrome extension is broken.
 title: "[Bug]: "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for testing the beta. Remove page content, tokens, API keys, email addresses and anything else personal before posting.
+        Remove page content, tokens, API keys, email addresses and anything else personal before posting.
   - type: textarea
     id: summary
     attributes:

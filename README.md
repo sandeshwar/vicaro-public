@@ -1,4 +1,4 @@
-# Vicaro Beta
+# Vicaro
 
 **A self-hosted browser assistant for Chrome.** Vicaro lives in the side panel, reads
 the tabs you already have open, clicks and types when you ask it to, and offers
@@ -7,12 +7,11 @@ your LAN, or an endpoint you choose.
 
 [Website](https://vicaro.tech) · [Add to Chrome](https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok?utm_source=github&utm_medium=readme) · [Support](https://vicaro.tech/support.html) · [Privacy](https://vicaro.tech/privacy.html)
 
-![Vicaro Beta side panel](assets/shots/01-ask-any-tab.png)
+![Vicaro side panel](assets/shots/01-ask-any-tab.png)
 
-> **Beta software.** Vicaro can click, type, submit forms, make purchases, delete data,
-> and change account settings. Actions you approve can lead to loss of money, data,
-> access, or account state. Keep backups, use a Chrome profile you can afford to lose,
-> and start with **Read only** or **Ask first**.
+> **Best practices.** Start new workflows in **Read only** or **Ask first**, review
+> the exact action on approval cards before allowing writes, and keep **Ask first**
+> enabled on billing or account settings pages.
 
 ## What it does
 
@@ -35,7 +34,7 @@ your LAN, or an endpoint you choose.
   checks GitHub Releases automatically, verifies SHA-256 checksums, and updates itself
   in place — with a menu bar / system tray toggle to pause or resume auto-updates anytime.
 
-The beta is panel-first. Helper 1.5+ also ships `vicaro-mcp`, an MCP server that
+Vicaro is panel-first. Helper 1.5+ also ships `vicaro-mcp`, an MCP server that
 exposes Vicaro's browser tools to other apps: open the web console, go to
 **Connections**, and under **MCP hosts** install Vicaro into Antigravity, Claude Code,
 Claude Desktop, Cursor, Codex CLI, Grok Build, VS Code, Devin, or opencode. The helper
@@ -176,12 +175,10 @@ rm -rf "$HOME/Applications/Vicaro Helper.app" "$HOME/Library/LaunchAgents/com.vi
 vicaro-helper uninstall
 ```
 
-## Safety and privacy
+## Best practices and privacy
 
-Vicaro is early beta software with real browser access. Read the
-[beta safety notes](https://vicaro.tech/support.html#safety) and the
-[privacy policy](https://vicaro.tech/privacy.html) before approving
-actions.
+Read the [best practices](https://vicaro.tech/support.html#safety) and the
+[privacy policy](https://vicaro.tech/privacy.html) for recommended defaults.
 
 - Page access is granted per site.
 - Approval is mode-dependent: Ask first and Light touch stop for writes; Full auto

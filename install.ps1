@@ -190,7 +190,7 @@ try {
     Write-Host ""
     Write-Host "Vicaro Helper is installed."
     Write-Host ""
-    Write-Host "Add Vicaro Beta to Chrome:"
+    Write-Host "Add Vicaro to Chrome:"
     Write-Host "  $StoreUrl"
     Write-Host ""
     Write-Host "Open the setup tab or side panel and sign in with Google or an email magic link."

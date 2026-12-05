@@ -216,7 +216,6 @@ h1 em, h2 em, .page-hero h1 em { font-family: var(--serif); font-style: italic; 
 .brand .mark { width: 32px; height: 32px; flex: none; }
 .brand .mark svg { display: block; width: 100%; height: 100%; }
 .brand .word { font-size: 21px; }
-.brand .beta { margin-left: 3px; padding: 4px 7px; border: 1px solid var(--line-2); border-radius: var(--r-xs); color: var(--muted); font: 600 9px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
 .nav { display: flex; align-items: center; gap: 29px; margin-left: auto; }
 .nav a { position: relative; color: var(--muted); font-size: 13px; font-weight: 600; transition: color .2s ease; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--ink); text-decoration: none; }

@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Support: Vicaro Beta</title>
-<meta name="description" content="Setup and troubleshooting for Vicaro Beta: helper connection, model endpoint, page access, account sign-in, and the beta safety warning.">
+<title>Support: Vicaro</title>
+<meta name="description" content="Setup and troubleshooting for Vicaro: helper connection, model endpoint, page access, account sign-in, and best practices.">
 <link rel="canonical" href="https://vicaro.tech/support.html">
-<meta property="og:title" content="Support: Vicaro Beta">
-<meta property="og:description" content="Setup and troubleshooting for the Vicaro Beta helper, model connection, page access, and account sign-in.">
+<meta property="og:title" content="Support: Vicaro">
+<meta property="og:description" content="Setup and troubleshooting for the Vicaro helper, model connection, page access, and account sign-in.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vicaro.tech/support.html">
 <meta property="og:image" content="https://vicaro.tech/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Vicaro Beta support and troubleshooting">
+<meta property="og:image:alt" content="Vicaro support and troubleshooting">
 <meta property="og:site_name" content="Vicaro">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Support: Vicaro Beta">
-<meta name="twitter:description" content="Setup and troubleshooting for the Vicaro Beta helper, model connection, page access, and account sign-in.">
+<meta name="twitter:title" content="Support: Vicaro">
+<meta name="twitter:description" content="Setup and troubleshooting for the Vicaro helper, model connection, page access, and account sign-in.">
 <meta name="twitter:image" content="https://vicaro.tech/og.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -38,12 +38,12 @@
       "@id": "https://vicaro.tech/support.html#webpage",
       "url": "https://vicaro.tech/support.html",
       "name": "Support",
-      "description": "Setup and troubleshooting for the Vicaro Beta helper, model connection, page access, and account sign-in.",
+      "description": "Setup and troubleshooting for the Vicaro helper, model connection, page access, and account sign-in.",
       "inLanguage": "en",
       "dateModified": "2026-11-29",
       "isPartOf": {
         "@type": "WebSite",
-        "name": "Vicaro Beta",
+        "name": "Vicaro",
         "url": "https://vicaro.tech/"
       },
       "breadcrumb": {
@@ -57,7 +57,7 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Vicaro Beta",
+          "name": "Vicaro",
           "item": "https://vicaro.tech/"
         },
         {
@@ -79,7 +79,7 @@
   <div class="wrap header-inner">
     <a class="brand" href="index.html">
       <span class="mark"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14.4" fill="#2F6FD6"/><path d="M19.2 21.12 L32 42.24 L44.8 21.12" fill="none" stroke="#fff" stroke-width="10.24" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <span class="word">Vicaro</span><span class="beta">Beta</span>
+      <span class="word">Vicaro</span>
     </a>
     <nav class="nav" aria-label="Primary">
       <a href="index.html#ecosystem">Ecosystem</a>
@@ -110,7 +110,7 @@
 <main id="main">
   <section class="page-hero">
     <div class="wrap">
-      <p class="eyebrow">Support <span class="sep">/</span> Vicaro Beta</p>
+      <p class="eyebrow">Support <span class="sep">/</span> Vicaro</p>
       <h1>Get unstuck.</h1>
       <p class="lede">The helper, the extension, the model and the permissions. Start with the symptom you have. If the answer is not here, the issue tracker is open.</p>
     </div>
@@ -126,7 +126,7 @@
       <a href="#access">Page access</a>
       <a href="#google">Account sign-in</a>
       <a href="#uninstall">Uninstall</a>
-      <a href="#safety">Beta safety</a>
+      <a href="#safety">Best practices</a>
       <a href="#contact">Contact</a>
     </aside>
 
@@ -137,7 +137,7 @@
 
       <section id="install">
         <h2>Install &amp; updates</h2>
-        <p>Vicaro Beta needs macOS 13.5 or later (Apple Silicon or Intel) or Windows 10/11 (x86_64 or arm64), plus Chrome 116 or later. Linux release tarballs are coming soon. Add the extension first; its setup tab opens automatically and shows the command for your OS.</p>
+        <p>Vicaro needs macOS 13.5 or later (Apple Silicon or Intel) or Windows 10/11 (x86_64 or arm64), plus Chrome 116 or later. Linux release tarballs are coming soon. Add the extension first; its setup tab opens automatically and shows the command for your OS.</p>
         <p><a class="btn arrow" href="https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok?utm_source=website&utm_medium=support">Add Vicaro to Chrome</a></p>
         <p style="margin-top:18px"><strong>macOS:</strong> open Terminal and run:</p>
         <div class="code"><div class="code-bar"><button class="copy" type="button" aria-live="polite" data-copy="support-install">COPY</button></div><code id="support-install" class="multiline">curl -fsSL \
@@ -148,7 +148,7 @@ https://vicaro.tech/install.sh \
         <p style="margin-top:14px">On macOS it installs into <span class="mono">~/Applications</span>; on Windows into <span class="mono">%LOCALAPPDATA%\Vicaro\app</span> with a system tray icon, Start Menu shortcut, and login startup entry. Neither requires <span class="mono">sudo</span> or admin privileges. Next, sign in with Google or an email magic link in the setup tab to connect your browser automatically.</p>
         <p>From version 1.5.0 onward (1.5.1+ on Windows), Vicaro Helper checks GitHub Releases automatically, verifies the SHA-256 checksum, and installs helper updates in place without touching your chats or settings. Open the menu bar or system tray icon to <strong>Check for updates…</strong> or toggle <strong>Auto-update: On (Pause)</strong> / <strong>Auto-update: Paused (Resume)</strong> anytime.</p>
         <div class="callout">Why Terminal / PowerShell? The helper is not yet notarized on macOS or Authenticode-signed on Windows. On macOS, a browser download triggers Gatekeeper whereas <span class="mono">curl</span> does not set quarantine; on Windows, <span class="mono">install.ps1</span> verifies the zip's SHA-256 and sets up the tray and <span class="mono">vicaro://</span> handler with no admin prompt.</div>
-        <p>If the setup tab is closed, open <span class="mono">chrome://extensions</span>, choose <strong>Details</strong> for Vicaro Beta, then <strong>Extension options</strong>.</p>
+        <p>If the setup tab is closed, open <span class="mono">chrome://extensions</span>, choose <strong>Details</strong> for Vicaro, then <strong>Extension options</strong>.</p>
         <p style="margin-top:18px"><strong>Want the newest extension build?</strong> The Chrome Web Store can trail the latest release while a new version is in review. For the newest extension:</p>
         <ol>
           <li>Download <a href="https://github.com/sandeshwar/vicaro-public/releases/latest/download/Vicaro-extension.zip"><span class="mono">Vicaro-extension.zip</span></a> from the latest GitHub release (<a href="https://github.com/sandeshwar/vicaro-public/releases/latest">release notes</a>).</li>
@@ -203,7 +203,7 @@ https://vicaro.tech/install.sh \
         <p>Vicaro has no broad host permission at install. It asks for a site the first time a task needs it, and the grant is visible in Chrome.</p>
         <ul>
           <li>If the panel says the page is not available, grant access for that site when prompted, or check Settings, Access.</li>
-          <li>To revoke access, open <span class="mono">chrome://extensions</span>, open Vicaro Beta, and change Site access. You can also remove the optional permissions there.</li>
+          <li>To revoke access, open <span class="mono">chrome://extensions</span>, open Vicaro, and change Site access. You can also remove the optional permissions there.</li>
           <li>Chrome blocks extensions on <span class="mono">chrome://</span> pages and on the Chrome Web Store itself. That is a Chrome rule, not a Vicaro setting.</li>
           <li>Deep control (debugger) is declared at install because Chrome does not allow it to be optional. It attaches only while a task needs it.</li>
         </ul>
@@ -224,17 +224,17 @@ https://vicaro.tech/install.sh \
       <section id="uninstall">
         <h2>Uninstall</h2>
         <p>On macOS, choose <strong>Uninstall Vicaro Helper</strong> from the menu bar; on Windows, choose <strong>Uninstall</strong> from the system tray menu or run <span class="mono">vicaro-helper uninstall</span> in PowerShell. Your chats, memories, settings, model configuration and account link stay in <span class="mono">~/Library/Application Support/Vicaro</span> (macOS) or <span class="mono">%LOCALAPPDATA%\Vicaro\helper</span> (Windows), so a reinstall finds them intact.</p>
-        <p>To remove the extension too, open <span class="mono">chrome://extensions</span> and remove Vicaro Beta there. The helper never deletes your data folder during uninstall.</p>
+        <p>To remove the extension too, open <span class="mono">chrome://extensions</span> and remove Vicaro there. The helper never deletes your data folder during uninstall.</p>
       </section>
 
       <section id="safety">
-        <h2>Beta safety</h2>
-        <div class="callout"><strong>Vicaro can click, type, submit forms, make purchases, delete data, and change account settings.</strong> Actions you approve can lead to loss of money, data, access, or account state.</div>
+        <h2>Best practices</h2>
+        <p>Vicaro runs directly in your browser and local tools. A few simple habits keep your workflows predictable and easy to verify:</p>
         <ul>
-          <li>Keep backups and use a Chrome profile you can afford to lose.</li>
-          <li>Start in Read only or Ask first. Change it in Settings, Access, Autonomy.</li>
-          <li>Do not use it for payments, legal, medical, or irreversible account changes without checking the result.</li>
-          <li>The software is provided as is, without warranty. You are responsible for the actions you approve.</li>
+          <li>Start new workflows in Read only or Ask first. You can switch modes anytime in Settings, Access, Autonomy.</li>
+          <li>Review the exact click target, form value, file path, or shell command on approval cards before allowing a write.</li>
+          <li>Keep Ask first enabled on billing, account settings, or other irreversible pages.</li>
+          <li>Grant page access per site and keep separate workspaces for personal, client, and production work.</li>
         </ul>
       </section>
 
@@ -261,7 +261,7 @@ https://vicaro.tech/install.sh \
       <div class="footer-brand">
         <a class="brand" href="index.html">
           <span class="mark"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14.4" fill="#2F6FD6"/><path d="M19.2 21.12 L32 42.24 L44.8 21.12" fill="none" stroke="#fff" stroke-width="10.24" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span class="word">Vicaro</span><span class="beta">Beta</span>
+          <span class="word">Vicaro</span>
         </a>
         <p>One self-hosted personal assistant running on your own machine, with the model you choose.</p>
       </div>
@@ -283,14 +283,14 @@ https://vicaro.tech/install.sh \
       </div>
       <div class="footer-col">
         <h3>Notes</h3>
-        <a href="index.html#safety">Beta safety</a>
+        <a href="index.html#safety">Best practices</a>
         <a href="index.html#faq">FAQ</a>
         <a href="privacy.html">Data handling</a>
       </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Vicaro. Built by Creative Ducks.</span>
-      <span class="fine">Vicaro Beta 1.5.4.1 &middot; macOS 13.5+ &amp; Windows 10/11 &middot; Chrome 116+</span>
+      <span class="fine">Vicaro 1.5.4.1 &middot; macOS 13.5+ &amp; Windows 10/11 &middot; Chrome 116+</span>
     </div>
   </div>
 </footer>

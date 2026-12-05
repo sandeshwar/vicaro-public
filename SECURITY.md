@@ -1,6 +1,6 @@
 # Security policy
 
-Vicaro is beta software. Please do not open a public issue for a security problem.
+Please do not open a public issue for a security problem.
 
 Email [hello@creativeducks.com](mailto:hello@creativeducks.com) with:
 
@@ -9,5 +9,5 @@ Email [hello@creativeducks.com](mailto:hello@creativeducks.com) with:
 - Steps to reproduce, with secrets and personal data removed.
 - Any suggested fix or mitigation.
 
-You will get an acknowledgement as soon as possible. The latest beta is the supported
+You will get an acknowledgement as soon as possible. The latest release is the supported
 version. There is no bug bounty at this stage.

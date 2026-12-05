@@ -1,4 +1,4 @@
-# Vicaro Beta
+# Vicaro
 
 > Vicaro is one self-hosted personal assistant running on your own machine (macOS or Windows), powered by the model you choose. Today it spans Chrome's side panel, a local web console (approvals inbox, delegated tasks, background schedules, audit log, skills), opt-in local file and shell tools, and two-way MCP integration, with dedicated desktop, mobile, and plugin experiences on the roadmap.
 
@@ -7,7 +7,7 @@
 - Category: self-hosted personal AI assistant and browser agent ecosystem.
 - Platform: macOS 13.5+ (Apple Silicon and Intel) and Windows 10/11 (x86_64 and arm64); Chrome 116 or newer. Linux tarballs coming soon.
 - Model: any local OpenAI-compatible server (Ollama, LM Studio, mlx, vLLM) or a hosted endpoint. No default provider and no fallback.
-- Pricing: free while in beta.
+- Pricing: free (bring your own model).
 - Account: sign-in with Google or an email magic link (via Firebase Authentication) connects your browsers and local web console automatically without pairing codes; extra browser profiles on an already signed-in computer can also use one-click approval in Vicaro Helper. No chats, pages or memories are sent to Google or Firebase.
 - Data: page content and tool results go to the model endpoint the user configures. Chat, tasks and memories stay encrypted locally on the user's machine. No analytics or telemetry.
 - Access: page access is granted per site. Five autonomy modes (Read only, Ask first, Light touch, Full auto, Super) with exact-argument approval cards that cancel automatically if the page changes during review.
@@ -21,13 +21,13 @@
 ## Pages
 
 - [Home](https://vicaro.tech/): product overview, screenshots and install steps.
-- [Support](https://vicaro.tech/support.html): helper connection, model errors, page access, account sign-in and beta safety.
+- [Support](https://vicaro.tech/support.html): helper connection, model errors, page access, account sign-in and best practices.
 - [Privacy](https://vicaro.tech/privacy.html): what the extension can see, where data goes and what is stored.
 - [GitHub releases](https://github.com/sandeshwar/vicaro-public/releases): macOS tarballs, Windows zips, SHA-256 checksums, and the development extension zip.
 
 ## Install
 
-1. Add Vicaro Beta from the Chrome Web Store: https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok (the store can trail a release in review; for the newest build, download Vicaro-extension.zip from https://github.com/sandeshwar/vicaro-public/releases/latest and load it unpacked - unpacked builds do not auto-update).
+1. Add Vicaro from the Chrome Web Store: https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok (the store can trail a release in review; for the newest build, download Vicaro-extension.zip from https://github.com/sandeshwar/vicaro-public/releases/latest and load it unpacked - unpacked builds do not auto-update).
 2. Install the helper:
    - macOS (Terminal): `curl -fsSL https://vicaro.tech/install.sh | sh`
    - Windows (PowerShell): `irm https://vicaro.tech/install.ps1 | iex`
@@ -35,9 +35,9 @@
 
 On macOS, the helper installs from Terminal because the app is ad-hoc signed and not notarized; a browser download would trigger macOS Gatekeeper. The supported install path uses no disk image.
 
-## Safety
+## Best practices
 
-Vicaro is beta software. It can click, type, submit forms, make purchases, delete data and change account settings. Start with Read only or Ask first, keep backups, and use a Chrome profile you can afford to lose. See the support safety section for the full warning.
+Start new workflows in Read only or Ask first, review the exact action shown on approval cards before allowing writes, and keep Ask first enabled on billing or account settings pages. See the support best practices section for details.
 
 ## Contact
 
