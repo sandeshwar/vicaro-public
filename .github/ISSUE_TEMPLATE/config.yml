@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Support and troubleshooting
-    url: https://vicaro.creativeducks.com/support.html
+    url: https://vicaro.tech/support.html
     about: Setup, model, pairing and page-access help.
   - name: Security report
     url: mailto:hello@creativeducks.com

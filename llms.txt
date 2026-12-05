@@ -20,17 +20,17 @@
 
 ## Pages
 
-- [Home](https://vicaro.creativeducks.com/): product overview, screenshots and install steps.
-- [Support](https://vicaro.creativeducks.com/support.html): helper connection, model errors, page access, account sign-in and beta safety.
-- [Privacy](https://vicaro.creativeducks.com/privacy.html): what the extension can see, where data goes and what is stored.
+- [Home](https://vicaro.tech/): product overview, screenshots and install steps.
+- [Support](https://vicaro.tech/support.html): helper connection, model errors, page access, account sign-in and beta safety.
+- [Privacy](https://vicaro.tech/privacy.html): what the extension can see, where data goes and what is stored.
 - [GitHub releases](https://github.com/sandeshwar/vicaro-public/releases): macOS tarballs, Windows zips, SHA-256 checksums, and the development extension zip.
 
 ## Install
 
 1. Add Vicaro Beta from the Chrome Web Store: https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok (the store can trail a release in review; for the newest build, download Vicaro-extension.zip from https://github.com/sandeshwar/vicaro-public/releases/latest and load it unpacked - unpacked builds do not auto-update).
 2. Install the helper:
-   - macOS (Terminal): `curl -fsSL https://vicaro.creativeducks.com/install.sh | sh`
-   - Windows (PowerShell): `irm https://vicaro.creativeducks.com/install.ps1 | iex`
+   - macOS (Terminal): `curl -fsSL https://vicaro.tech/install.sh | sh`
+   - Windows (PowerShell): `irm https://vicaro.tech/install.ps1 | iex`
 3. Sign in with Google or an email magic link in the setup tab (or from Vicaro Helper in the menu bar / system tray), then configure the model in Settings.
 
 On macOS, the helper installs from Terminal because the app is ad-hoc signed and not notarized; a browser download would trigger macOS Gatekeeper. The supported install path uses no disk image.
@@ -41,7 +41,7 @@ Vicaro is beta software. It can click, type, submit forms, make purchases, delet
 
 ## Contact
 
-- Support: https://vicaro.creativeducks.com/support.html
+- Support: https://vicaro.tech/support.html
 - Issues: https://github.com/sandeshwar/vicaro-public/issues
 - Email: hello@creativeducks.com
 - Security reports: email hello@creativeducks.com privately. Do not open a public issue.

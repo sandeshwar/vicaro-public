@@ -1,5 +1,5 @@
 # Vicaro helper installer (Windows). Reads like a script, because you should read it:
-#   irm https://vicaro.creativeducks.com/install.ps1 | iex
+#   irm https://vicaro.tech/install.ps1 | iex
 #
 # What it does, in order: download the Windows zip, verify its SHA-256, install
 # into %LOCALAPPDATA%\Vicaro\app, add vicaro-helper to your user PATH, register

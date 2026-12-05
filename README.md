@@ -5,7 +5,7 @@ the tabs you already have open, clicks and types when you ask it to, and offers
 five autonomy modes that control when it must ask first. Models run on your machine,
 your LAN, or an endpoint you choose.
 
-[Website](https://vicaro.creativeducks.com) · [Add to Chrome](https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok?utm_source=github&utm_medium=readme) · [Support](https://vicaro.creativeducks.com/support.html) · [Privacy](https://vicaro.creativeducks.com/privacy.html)
+[Website](https://vicaro.tech) · [Add to Chrome](https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok?utm_source=github&utm_medium=readme) · [Support](https://vicaro.tech/support.html) · [Privacy](https://vicaro.tech/privacy.html)
 
 ![Vicaro Beta side panel](assets/shots/01-ask-any-tab.png)
 
@@ -74,13 +74,13 @@ or the zip, not both.
 **macOS** — open Terminal and run:
 
 ```sh
-curl -fsSL https://vicaro.creativeducks.com/install.sh | sh
+curl -fsSL https://vicaro.tech/install.sh | sh
 ```
 
 **Windows** — open PowerShell (`Win+X` → Terminal / Windows PowerShell) and run:
 
 ```powershell
-irm https://vicaro.creativeducks.com/install.ps1 | iex
+irm https://vicaro.tech/install.ps1 | iex
 ```
 
 *(Linux packaging is in progress — `install.sh` already supports Linux, and Linux release tarballs are coming soon.)*
@@ -179,8 +179,8 @@ vicaro-helper uninstall
 ## Safety and privacy
 
 Vicaro is early beta software with real browser access. Read the
-[beta safety notes](https://vicaro.creativeducks.com/support.html#safety) and the
-[privacy policy](https://vicaro.creativeducks.com/privacy.html) before approving
+[beta safety notes](https://vicaro.tech/support.html#safety) and the
+[privacy policy](https://vicaro.tech/privacy.html) before approving
 actions.
 
 - Page access is granted per site.
@@ -201,7 +201,7 @@ actions.
 | "Apple could not verify Vicaro Helper" (macOS) | You used an older disk image. Delete it and run the install command above. |
 | "Vicaro Helper is damaged" (macOS) | Re-run the install command. Your chats and settings are kept. |
 
-More detail is in [Support](https://vicaro.creativeducks.com/support.html). The helper
+More detail is in [Support](https://vicaro.tech/support.html). The helper
 log is at `~/Library/Logs/Vicaro/helper.log` (macOS) or `%LOCALAPPDATA%\Vicaro\Logs\helper.log` (Windows).
 
 ## Report a bug or request a feature
@@ -247,7 +247,7 @@ zip live on [GitHub Releases](https://github.com/sandeshwar/vicaro-public/releas
 ### Deploy the site
 
 GitHub Pages builds this repository on every push to `main`. The custom domain is
-`vicaro.creativeducks.com`; `CNAME` holds the name and `install.sh` is served from
+`vicaro.tech`; `CNAME` holds the name and `install.sh` is served from
 the same root.
 
 ### Preview locally
@@ -281,11 +281,11 @@ See `browser-agent/docs/RELEASE.md` in the private repo for the full macOS, Wind
 4. Verify:
 
    ```sh
-   curl -fsSL https://vicaro.creativeducks.com/install.sh | sh -s -- --dry-run
+   curl -fsSL https://vicaro.tech/install.sh | sh -s -- --dry-run
    ```
 
    ```powershell
-   $env:VICARO_DRY_RUN="1"; irm https://vicaro.creativeducks.com/install.ps1 | iex
+   $env:VICARO_DRY_RUN="1"; irm https://vicaro.tech/install.ps1 | iex
    ```
 
 ### Web UI bundle rules

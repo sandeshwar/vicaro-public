@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Support: Vicaro Beta</title>
 <meta name="description" content="Setup and troubleshooting for Vicaro Beta: helper connection, model endpoint, page access, account sign-in, and the beta safety warning.">
-<link rel="canonical" href="https://vicaro.creativeducks.com/support.html">
+<link rel="canonical" href="https://vicaro.tech/support.html">
 <meta property="og:title" content="Support: Vicaro Beta">
 <meta property="og:description" content="Setup and troubleshooting for the Vicaro Beta helper, model connection, page access, and account sign-in.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://vicaro.creativeducks.com/support.html">
-<meta property="og:image" content="https://vicaro.creativeducks.com/og.png">
+<meta property="og:url" content="https://vicaro.tech/support.html">
+<meta property="og:image" content="https://vicaro.tech/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Vicaro Beta support and troubleshooting">
@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Support: Vicaro Beta">
 <meta name="twitter:description" content="Setup and troubleshooting for the Vicaro Beta helper, model connection, page access, and account sign-in.">
-<meta name="twitter:image" content="https://vicaro.creativeducks.com/og.png">
+<meta name="twitter:image" content="https://vicaro.tech/og.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -35,8 +35,8 @@
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://vicaro.creativeducks.com/support.html#webpage",
-      "url": "https://vicaro.creativeducks.com/support.html",
+      "@id": "https://vicaro.tech/support.html#webpage",
+      "url": "https://vicaro.tech/support.html",
       "name": "Support",
       "description": "Setup and troubleshooting for the Vicaro Beta helper, model connection, page access, and account sign-in.",
       "inLanguage": "en",
@@ -44,27 +44,27 @@
       "isPartOf": {
         "@type": "WebSite",
         "name": "Vicaro Beta",
-        "url": "https://vicaro.creativeducks.com/"
+        "url": "https://vicaro.tech/"
       },
       "breadcrumb": {
-        "@id": "https://vicaro.creativeducks.com/support.html#breadcrumb"
+        "@id": "https://vicaro.tech/support.html#breadcrumb"
       }
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://vicaro.creativeducks.com/support.html#breadcrumb",
+      "@id": "https://vicaro.tech/support.html#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
           "name": "Vicaro Beta",
-          "item": "https://vicaro.creativeducks.com/"
+          "item": "https://vicaro.tech/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Support",
-          "item": "https://vicaro.creativeducks.com/support.html"
+          "item": "https://vicaro.tech/support.html"
         }
       ]
     }
@@ -141,10 +141,10 @@
         <p><a class="btn arrow" href="https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok?utm_source=website&utm_medium=support">Add Vicaro to Chrome</a></p>
         <p style="margin-top:18px"><strong>macOS:</strong> open Terminal and run:</p>
         <div class="code"><div class="code-bar"><button class="copy" type="button" aria-live="polite" data-copy="support-install">COPY</button></div><code id="support-install" class="multiline">curl -fsSL \
-https://vicaro.creativeducks.com/install.sh \
+https://vicaro.tech/install.sh \
 | sh</code></div>
         <p style="margin-top:14px"><strong>Windows:</strong> open PowerShell (<span class="mono">Win+X</span> → Terminal / PowerShell) and run:</p>
-        <div class="code"><div class="code-bar"><button class="copy" type="button" aria-live="polite" data-copy="support-install-win">COPY</button></div><code id="support-install-win">irm https://vicaro.creativeducks.com/install.ps1 | iex</code></div>
+        <div class="code"><div class="code-bar"><button class="copy" type="button" aria-live="polite" data-copy="support-install-win">COPY</button></div><code id="support-install-win">irm https://vicaro.tech/install.ps1 | iex</code></div>
         <p style="margin-top:14px">On macOS it installs into <span class="mono">~/Applications</span>; on Windows into <span class="mono">%LOCALAPPDATA%\Vicaro\app</span> with a system tray icon, Start Menu shortcut, and login startup entry. Neither requires <span class="mono">sudo</span> or admin privileges. Next, sign in with Google or an email magic link in the setup tab to connect your browser automatically.</p>
         <p>From version 1.5.0 onward (1.5.1+ on Windows), Vicaro Helper checks GitHub Releases automatically, verifies the SHA-256 checksum, and installs helper updates in place without touching your chats or settings. Open the menu bar or system tray icon to <strong>Check for updates…</strong> or toggle <strong>Auto-update: On (Pause)</strong> / <strong>Auto-update: Paused (Resume)</strong> anytime.</p>
         <div class="callout">Why Terminal / PowerShell? The helper is not yet notarized on macOS or Authenticode-signed on Windows. On macOS, a browser download triggers Gatekeeper whereas <span class="mono">curl</span> does not set quarantine; on Windows, <span class="mono">install.ps1</span> verifies the zip's SHA-256 and sets up the tray and <span class="mono">vicaro://</span> handler with no admin prompt.</div>

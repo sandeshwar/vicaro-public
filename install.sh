@@ -1,6 +1,6 @@
 #!/bin/sh
 # Vicaro helper installer (macOS & Linux). Reads like a script, because you should read it:
-#   curl -fsSL https://vicaro.creativeducks.com/install.sh | sh
+#   curl -fsSL https://vicaro.tech/install.sh | sh
 #
 # What it does, in order:
 #   macOS: download the app tarball, verify its SHA-256, replace
@@ -69,7 +69,7 @@ case "$OS_RAW" in
     BIN_DIR="$HOME/.local/bin"
     ;;
   *)
-    echo "unsupported OS: $OS_RAW (on Windows, run in PowerShell: irm https://vicaro.creativeducks.com/install.ps1 | iex)" >&2
+    echo "unsupported OS: $OS_RAW (on Windows, run in PowerShell: irm https://vicaro.tech/install.ps1 | iex)" >&2
     exit 1
     ;;
 esac
