@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f4efe2">
+<title>Vicaro</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="concept.css">
+</head>
+<body>
+
+<div id="boot" role="status" aria-live="polite">
+  <div class="boot-card">
+    <svg class="boot-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14.4" fill="#2F6FD6"/><path d="M19.2 21.12 L32 42.24 L44.8 21.12" fill="none" stroke="#fff" stroke-width="10.24" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1>Vicaro</h1>
+    <p>Starting the local workspace…</p>
+  </div>
+</div>
+
+<div class="os" id="os">
+  <header class="menubar">
+    <button id="menuBtn" class="icon-btn" type="button" aria-label="Ask Vicaro (Ctrl+K)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <button id="brandMenuBtn" class="menu-btn" type="button" aria-haspopup="true" aria-expanded="false">
+      <span class="brandmark">
+        <svg class="brand-mascot" viewBox="0 0 48 40" aria-hidden="true"><path d="M10 32 L4 24 L11 21 L8 13 L15 14 L15 6 L21 10 L24 3 L29 9 L35 5 L36 13 L43 14 L39 20 L45 24 L38 28 L40 34 L31 33 L28 38 L22 33 L14 36 Z" fill="#a97c50" stroke="#211d16" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="37" cy="25" rx="9" ry="7.5" fill="#f2dcbb" stroke="#211d16" stroke-width="2"/><circle cx="39" cy="23" r="1.8" fill="#211d16"/><ellipse cx="45.5" cy="27" rx="2.6" ry="1.9" fill="#211d16"/></svg>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14.4" fill="#2F6FD6"/><path d="M19.2 21.12 L32 42.24 L44.8 21.12" fill="none" stroke="#fff" stroke-width="10.24" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Vicaro
+      </span>
+    </button>
+    <div id="menuPop" class="menu-pop" hidden></div>
+    <span class="spacer"></span>
+    <button id="wsBtn" class="icon-btn ws-btn" type="button" aria-haspopup="true" aria-expanded="false" title="Active workspace">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+      <span id="wsName">Executive (All)</span>
+    </button>
+    <div id="wsPop" class="menu-pop ws-pop" hidden role="menu"></div>
+    <button id="searchBtn" class="icon-btn" type="button" aria-label="Ask Vicaro (Ctrl+K)">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+      <span id="searchBtnLabel">Ask</span>
+    </button>
+    <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle theme" aria-pressed="false"></button>
+    <a id="tradLink" class="trad-link" href="../index.html">Classic site</a>
+  </header>
+
+  <nav id="railLeft" class="rail rail-left" aria-label="Primary"></nav>
+
+  <div id="launcher" class="launcher" hidden role="dialog" aria-modal="true" aria-label="Open a window">
+    <div class="launcher-panel">
+      <div class="launcher-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+        <input id="launcherInput" type="text" placeholder="Ask about Vicaro…" aria-label="Ask about Vicaro…" autocomplete="off">
+      </div>
+      <div id="launcherResults" class="launcher-results"></div>
+      <div id="launcherFoot" class="launcher-foot mono"></div>
+    </div>
+  </div>
+
+  <main id="desktop" class="desktop" aria-label="Desktop">
+    <div class="desktop-empty" aria-hidden="true">
+      <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14.4" fill="#2F6FD6"/><path d="M19.2 21.12 L32 42.24 L44.8 21.12" fill="none" stroke="#fff" stroke-width="10.24" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </main>
+
+  <footer class="taskbar">
+    <span id="taskStatus" class="task-status mono" aria-live="polite"></span>
+    <span class="spacer"></span>
+    <span class="task-status mono" aria-hidden="true">Vicaro 1.5.4.1 · macOS 13.5+ &amp; Windows 10/11 · Chrome 116+</span>
+  </footer>
+</div>
+
+<script src="os.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

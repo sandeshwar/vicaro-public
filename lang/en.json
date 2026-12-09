@@ -1,0 +1,2542 @@
+{
+  "_meta": {
+    "locale": "en",
+    "version": "1.5.4.1",
+    "extractedFrom": [
+      "index.html",
+      "privacy.html",
+      "support.html",
+      "uninstall.html",
+      "auth/index.html",
+      "home.js",
+      "faq.js",
+      "site.js",
+      "llms.txt"
+    ],
+    "purpose": "Single source of truth for user-visible wording, shared by the current (traditional) website and the new concept design so both stay word-for-word consistent.",
+    "conventions": [
+      "Values are verbatim copy from the live site at extraction time. Do not paraphrase here; edit here first, then re-render both designs.",
+      "Keys ending in Html contain minimal inline markup only (<strong>, <em>, <code>, <a href>). Render with innerHTML; designs style the tags themselves. <code> replaces the old presentational <span class=\"mono\">.",
+      "{placeholder} tokens are substituted at render time (e.g. {seconds}, {email}, {version}, {page}, {words}).",
+      "URLs in links/ and href fields are canonical. Per-placement utm_* parameters are NOT stored here; each design appends its own utm_medium at render time.",
+      "ids, anchors, topics and scopes are structural keys, not display text, but are kept alongside their labels so both designs wire the same interactions.",
+      "The live HTML was NOT refactored to consume this file (it stays static/SEO-friendly with no build step). This file is the source to mirror when either design changes copy; keep them in sync via lang/check_lang.py."
+    ]
+  },
+  "brand": {
+    "name": "Vicaro",
+    "shortDescription": "One self-hosted personal assistant running on your own machine, with the model you choose.",
+    "version": "Vicaro 1.5.4.1 · macOS 13.5+ & Windows 10/11 · Chrome 116+",
+    "versionLineNote": "Footer fine-print line. The · separators and version string are part of the label."
+  },
+  "meta": {
+    "home": {
+      "title": "Vicaro: Your private personal assistant. Your model. Your rules.",
+      "description": "One self-hosted personal assistant running on your computer (macOS & Windows) with the model you choose. Chrome side panel, local web console, opt-in local files and shell, scheduled runs, and two-way MCP.",
+      "ogTitle": "Vicaro: Your assistant. Your model. Your rules.",
+      "ogDescription": "One self-hosted personal assistant running on your computer (macOS & Windows) with the model you choose. Chrome side panel, local web console, opt-in local files and shell, scheduled runs, and two-way MCP.",
+      "ogImageAlt": "Vicaro: Your assistant. Your model. Your rules. A private personal assistant running on your own machine.",
+      "twitterTitle": "Vicaro: Your assistant. Your model. Your rules.",
+      "twitterDescription": "One self-hosted personal assistant running on your computer (macOS & Windows) with the model you choose. Chrome side panel, local web console, opt-in local files and shell, scheduled runs, and two-way MCP.",
+      "twitterImageAlt": "Vicaro: Your assistant. Your model. Your rules. A private personal assistant running on your own machine."
+    },
+    "privacy": {
+      "title": "Privacy: Vicaro",
+      "description": "Vicaro privacy policy. Self-hosted, no telemetry, Google or email sign-in via Firebase Authentication, and all chats stay local.",
+      "ogTitle": "Privacy: Vicaro",
+      "ogDescription": "How Vicaro handles page content, tabs, accounts and local data.",
+      "ogImageAlt": "Vicaro privacy policy",
+      "twitterTitle": "Privacy: Vicaro",
+      "twitterDescription": "How Vicaro handles page content, tabs, accounts and local data.",
+      "pageName": "Privacy"
+    },
+    "support": {
+      "title": "Support: Vicaro",
+      "description": "Setup and troubleshooting for Vicaro: helper connection, model endpoint, page access, account sign-in, and best practices.",
+      "ogTitle": "Support: Vicaro",
+      "ogDescription": "Setup and troubleshooting for the Vicaro helper, model connection, page access, and account sign-in.",
+      "ogImageAlt": "Vicaro support and troubleshooting",
+      "twitterTitle": "Support: Vicaro",
+      "twitterDescription": "Setup and troubleshooting for the Vicaro helper, model connection, page access, and account sign-in.",
+      "pageName": "Support"
+    },
+    "uninstall": {
+      "title": "Uninstalled: Vicaro",
+      "description": "Tell us why you uninstalled Vicaro so we can fix setup friction or bugs. Zero tracking, optional 1-click feedback."
+    },
+    "auth": {
+      "title": "Sign in: Vicaro"
+    }
+  },
+  "links": {
+    "chromeWebStore": "https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok",
+    "githubRepo": "https://github.com/sandeshwar/vicaro-public",
+    "githubReleasesLatest": "https://github.com/sandeshwar/vicaro-public/releases/latest",
+    "githubIssues": "https://github.com/sandeshwar/vicaro-public/issues",
+    "email": "mailto:hello@creativeducks.com",
+    "emailAddress": "hello@creativeducks.com",
+    "installMacShell": "https://vicaro.tech/install.sh",
+    "installWindowsPowerShell": "https://vicaro.tech/install.ps1",
+    "windowsInstallerX64": "https://github.com/sandeshwar/vicaro-public/releases/latest/download/Vicaro-Setup-x86_64.exe",
+    "windowsInstallerArm64": "https://github.com/sandeshwar/vicaro-public/releases/latest/download/Vicaro-Setup-arm64.exe",
+    "extensionZip": "https://github.com/sandeshwar/vicaro-public/releases/latest/download/Vicaro-extension.zip",
+    "privacyPage": "https://vicaro.tech/privacy.html",
+    "homePage": "https://vicaro.tech/"
+  },
+  "global": {
+    "skipToContent": "Skip to content",
+    "primaryNavLabel": "Primary",
+    "menuLabel": "Menu",
+    "nav": [
+      {
+        "id": "ecosystem",
+        "label": "Ecosystem",
+        "href": "#ecosystem"
+      },
+      {
+        "id": "autonomy",
+        "label": "Autonomy",
+        "href": "#autonomy"
+      },
+      {
+        "id": "models",
+        "label": "Your model",
+        "href": "#models"
+      },
+      {
+        "id": "console",
+        "label": "Console",
+        "href": "#console"
+      },
+      {
+        "id": "compare",
+        "label": "Compare",
+        "href": "#compare"
+      },
+      {
+        "id": "support",
+        "label": "Support",
+        "href": "support.html"
+      }
+    ],
+    "mobileMenuExtra": [
+      {
+        "id": "install",
+        "label": "Install",
+        "href": "#install"
+      },
+      {
+        "id": "privacy",
+        "label": "Privacy",
+        "href": "privacy.html"
+      }
+    ],
+    "headerCta": "Add to Chrome",
+    "onThisPage": "On this page",
+    "copyButton": "COPY",
+    "copiedButton": "COPIED",
+    "selectedButton": "SELECTED",
+    "footer": {
+      "productHeading": "Product",
+      "resourcesHeading": "Resources",
+      "notesHeading": "Notes",
+      "resourcesLinks": [
+        {
+          "label": "Releases",
+          "href": "https://github.com/sandeshwar/vicaro-public/releases/latest"
+        },
+        {
+          "label": "Report an issue",
+          "href": "https://github.com/sandeshwar/vicaro-public/issues"
+        },
+        {
+          "label": "Privacy",
+          "href": "privacy.html"
+        },
+        {
+          "label": "Email",
+          "href": "mailto:hello@creativeducks.com"
+        }
+      ],
+      "notesLinksHome": [
+        {
+          "label": "Best practices",
+          "href": "#safety"
+        },
+        {
+          "label": "FAQ",
+          "href": "#faq"
+        },
+        {
+          "label": "Install",
+          "href": "#install"
+        },
+        {
+          "label": "Data handling",
+          "href": "privacy.html"
+        }
+      ],
+      "notesLinksOtherPages": [
+        {
+          "label": "Best practices",
+          "href": "index.html#safety"
+        },
+        {
+          "label": "FAQ",
+          "href": "index.html#faq"
+        },
+        {
+          "label": "Data handling",
+          "href": "privacy.html"
+        }
+      ],
+      "copyright": "© 2026 Vicaro. Built by Creative Ducks."
+    },
+    "status": {
+      "working": "Working",
+      "needsYou": "Needs you",
+      "done": "Done",
+      "ready": "Ready"
+    },
+    "approval": {
+      "allow": "Allow",
+      "deny": "Deny",
+      "writeRisk": "WRITE",
+      "autoAllowIn": "auto-Allow in {seconds}s"
+    },
+    "illustrative": "Illustrative."
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Self-hosted personal assistant / macOS & Windows",
+      "headingHtml": "Your assistant. Your model. <em>Your rules.</em>",
+      "lede": "Vicaro is one private personal assistant running on your own machine, built to handle real work across your browser, your local files, and your tools. Start in Chrome's side panel and local web console today, with native desktop, mobile, and plugin experiences on the way.",
+      "primaryCta": "Add to Chrome, it's free",
+      "secondaryCta": "Explore the ecosystem",
+      "requirements": "macOS 13.5+ & Windows 10/11 · Chrome 116+ · one command installs the local helper",
+      "meta": [
+        "Local models or any OpenAI-compatible API",
+        "Two-way MCP & scheduled runs",
+        "Encrypted locally · zero telemetry"
+      ],
+      "honestNoteHtml": "Acts directly in your browser. <a href=\"#safety\">See best practices</a>"
+    },
+    "replay": {
+      "ariaLabel": "Demo scenarios",
+      "caption": "Illustrative replay. Tool names are real.",
+      "stepButton": "Step",
+      "pauseButton": "Pause",
+      "playButton": "Play",
+      "composerPlaceholder": "Steer or interrupt…",
+      "initialModelLabel": "qwen3 · Ollama · local",
+      "thoughtsLabel": "THOUGHTS · {words} WORDS",
+      "traceLabel": "TRACE · {actions} ACTIONS · {duration}",
+      "assistantLabel": "VICARO · NOW",
+      "tabs": [
+        {
+          "id": "inbox",
+          "label": "Inbox cleanup"
+        },
+        {
+          "id": "collect",
+          "label": "Collect listings"
+        },
+        {
+          "id": "fill",
+          "label": "Fill from a file"
+        }
+      ],
+      "scenarios": {
+        "inbox": {
+          "title": "Inbox - 214 conversations",
+          "mode": "Ask first",
+          "page": {
+            "heading": "Inbox",
+            "subtitle": "214 conversations",
+            "rows": [
+              {
+                "who": "Maya from Ops",
+                "subject": "Re: Thursday deploy window"
+              },
+              {
+                "who": "The Product Weekly",
+                "subject": "Issue 88: onboarding that sticks",
+                "newsletter": true
+              },
+              {
+                "who": "Jordan Lee",
+                "subject": "Contract draft - second pass"
+              },
+              {
+                "who": "DevTools Digest",
+                "subject": "What's new in Chrome 132",
+                "newsletter": true
+              },
+              {
+                "who": "Bank alerts",
+                "subject": "Your statement is ready"
+              },
+              {
+                "who": "Founders' Roundup",
+                "subject": "October: pricing experiments",
+                "newsletter": true
+              },
+              {
+                "who": "Priya Nair",
+                "subject": "Lunch next week?"
+              },
+              {
+                "who": "Cloud Status",
+                "subject": "Daily digest: all systems normal",
+                "newsletter": true
+              },
+              {
+                "who": "Calendar",
+                "subject": "Invite: design review, Tue 2pm"
+              }
+            ],
+            "newsletterTag": "Newsletter",
+            "archivedToast": "37 conversations archived"
+          },
+          "userPrompt": "Archive newsletters older than 30 days.",
+          "thoughts": "Newsletters older than 30 days: select them, then archive. The Archive control is in the toolbar.",
+          "thoughtWords": 21,
+          "traceActions": 4,
+          "traceDuration": "2.1S",
+          "traceDetail": "rows_list · rows_select · click_named · read_state",
+          "tools": [
+            {
+              "name": "rows_list",
+              "result": "214 rows"
+            },
+            {
+              "name": "rows_select",
+              "result": "37 newsletters selected"
+            },
+            {
+              "name": "click_named",
+              "result": "Archive"
+            }
+          ],
+          "confirm": {
+            "title": "Archive 37 conversations?",
+            "risk": "WRITE",
+            "command": "click_named { name: \"Archive\" }",
+            "target": "Toolbar button · Archive"
+          },
+          "allowOutcome": {
+            "receipt": "Archived 37 · verified · 4 actions · 2.1s",
+            "answerHtml": "Done. I archived <strong>37 newsletter threads</strong> older than 30 days. Everything else in the inbox is untouched."
+          },
+          "denyOutcome": {
+            "note": "You declined. Nothing changed.",
+            "answerHtml": "Understood. I left the inbox as it was and archived nothing."
+          },
+          "stats": [
+            "52 tok/s · prefill 388 tok/s · ctx 4%",
+            "61 tok/s · ctx 5%",
+            "48 tok/s · prefill 410 tok/s · ctx 6%"
+          ]
+        },
+        "collect": {
+          "title": "Apartments for rent - search",
+          "mode": "Read only",
+          "page": {
+            "heading": "Apartments for rent",
+            "subtitle": "46 results",
+            "cards": [
+              {
+                "name": "Maple Court 4B",
+                "spec": "2 bd · 1 ba · 820 sqft",
+                "price": "$2,650/mo"
+              },
+              {
+                "name": "The Rowan, Unit 12",
+                "spec": "2 bd · 2 ba · 940 sqft",
+                "price": "$2,980/mo"
+              },
+              {
+                "name": "Cedar Lofts 2J",
+                "spec": "2 bd · 1 ba · loft",
+                "price": "$3,400/mo"
+              },
+              {
+                "name": "8th & Pine Studio",
+                "spec": "Studio · 480 sqft",
+                "price": "$1,875/mo"
+              }
+            ],
+            "pageOf": "Page {page} of 4",
+            "initialPager": "Page 1 of 4 ‹ 1 2 3 4 ›"
+          },
+          "userPrompt": "Collect every 2-bedroom under $3,000 into a table.",
+          "note": "Read only is enough for this one.",
+          "thoughts": "Walk all four pages, keep 2-bedrooms under $3,000, return a table. No page changes needed.",
+          "thoughtWords": 18,
+          "traceActions": 6,
+          "traceDuration": "3.8S",
+          "traceDetail": "collect_records ×4 · read_state",
+          "tools": [
+            {
+              "name": "collect_records",
+              "busyResult": "walking pages",
+              "result": "4 pages · 46 records · coverage complete"
+            }
+          ],
+          "table": {
+            "headers": [
+              "Listing",
+              "Beds",
+              "Rent"
+            ],
+            "rows": [
+              [
+                "Maple Court 4B",
+                "2",
+                "$2,650"
+              ],
+              [
+                "The Rowan, Unit 12",
+                "2",
+                "$2,980"
+              ],
+              [
+                "Juniper House 7A",
+                "2",
+                "$2,790"
+              ]
+            ],
+            "moreRow": "+43 more"
+          },
+          "receipt": "Collected 46 · 0 page changes · read only",
+          "answerHtml": "Collected <strong>46 two-bedroom listings under $3,000</strong> across 4 pages. 12 match exactly; the table is above.",
+          "stats": [
+            "44 tok/s · prefill 402 tok/s · ctx 3%",
+            "44 tok/s · prefill 402 tok/s · ctx 7%"
+          ]
+        },
+        "fill": {
+          "title": "Job application - Platform Engineer",
+          "mode": "Full auto",
+          "page": {
+            "heading": "Job application - Platform Engineer",
+            "subtitle": "12 fields · 3 required",
+            "fields": [
+              {
+                "label": "Full name *",
+                "placeholder": "Your name",
+                "value": "Maya Reyes"
+              },
+              {
+                "label": "Email *",
+                "placeholder": "you@example.com",
+                "value": "maya.reyes@example.com"
+              },
+              {
+                "label": "Phone",
+                "placeholder": "(555) 000-0000",
+                "value": "(415) 555-0119"
+              },
+              {
+                "label": "LinkedIn",
+                "placeholder": "linkedin.com/in/…",
+                "value": "linkedin.com/in/mayareyes"
+              },
+              {
+                "label": "Most recent role *",
+                "placeholder": "Job title",
+                "value": "Platform Engineer, Brightline"
+              },
+              {
+                "label": "Years of experience",
+                "placeholder": "e.g. 6",
+                "value": "6"
+              },
+              {
+                "label": "Cover note",
+                "placeholder": "Why this role?",
+                "value": "I build internal platforms that make other engineers faster, and your posting is close to what I do now.",
+                "wide": true
+              }
+            ],
+            "submitButton": "Submit application",
+            "submitSub": "autofill from file",
+            "submittedToast": "Application submitted"
+          },
+          "userPrompt": "Fill this application from ~/Documents/resume.md.",
+          "thoughts": "Read the resume, map it onto the form, fill everything, then stop before submit.",
+          "thoughtWords": 16,
+          "traceActions": 4,
+          "traceDuration": "3.4S",
+          "traceDetail": "fs_read · inspect_form · fill_form",
+          "tools": [
+            {
+              "name": "fs_read",
+              "result": "~/Documents/resume.md · 4.2 KB",
+              "tag": "Local files · opt-in"
+            },
+            {
+              "name": "inspect_form",
+              "result": "12 fields · 3 required"
+            },
+            {
+              "name": "fill_form",
+              "result": "12 of 12 filled · preflight ok"
+            }
+          ],
+          "confirm": {
+            "title": "Submit application?",
+            "risk": "WRITE",
+            "command": "click_named { name: \"Submit application\" }",
+            "target": "Form footer · Submit application",
+            "note": "Submit buttons get an extra check, even in Full auto."
+          },
+          "allowOutcome": {
+            "receipt": "Submitted · verified · 4 actions · 3.4s",
+            "answerHtml": "Submitted. All 12 fields were filled from <strong>~/Documents/resume.md</strong> and the confirmation page appeared."
+          },
+          "denyOutcome": {
+            "note": "You declined. The form is filled but not submitted.",
+            "answerHtml": "Stopped before submit. The filled form is still open for you to review."
+          },
+          "stats": [
+            "57 tok/s · prefill 396 tok/s · ctx 8%",
+            "63 tok/s · ctx 9%",
+            "57 tok/s · prefill 396 tok/s · ctx 9%"
+          ]
+        }
+      }
+    },
+    "worksWith": {
+      "label": "Works with",
+      "names": [
+        "Ollama",
+        "LM Studio",
+        "mlx",
+        "vLLM",
+        "OpenAI",
+        "OpenCode",
+        "MCP servers & AI hosts",
+        "any OpenAI-compatible API"
+      ]
+    },
+    "ecosystem": {
+      "kicker": "The Vicaro ecosystem",
+      "headingHtml": "One private assistant, <em>everywhere you work.</em>",
+      "sub": "Not just a browser plugin. One local helper powers your Chrome side panel, web workspace, files, and MCP tools today, and expands into native apps next.",
+      "cards": [
+        {
+          "tag": "Shipping now",
+          "heading": "Chrome side panel",
+          "body": "Acts inside the Chrome profile you already signed into. Reads open tabs in parallel, fills forms, triages tables, downloads files, and inspects DevTools."
+        },
+        {
+          "tag": "Shipping now",
+          "heading": "Local web console",
+          "body": "A full workspace served from your machine for pending approvals, delegated runs, recurring background schedules, reusable skills, and an exportable audit log."
+        },
+        {
+          "tag": "Shipping now",
+          "heading": "Files, shell & two-way MCP",
+          "body": "Opt-in access to folders and shell on your computer, external stdio & Streamable HTTP MCP servers, plus a local MCP bridge so Cursor, Claude Code, and other tools drive Chrome."
+        },
+        {
+          "tag": "On the roadmap",
+          "heading": "Desktop, mobile & plugins",
+          "body": "Dedicated native desktop and mobile clients plus extensible plugins connected to the same encrypted local brain, so you never split your context across five assistants."
+        }
+      ]
+    },
+    "autonomy": {
+      "kicker": "Autonomy",
+      "headingHtml": "You decide where it <em>stops.</em>",
+      "sub": "Five modes, one click in Settings. The same task, gated differently.",
+      "legend": "Autonomy mode",
+      "modes": [
+        {
+          "id": "readonly",
+          "position": "1",
+          "name": "Read only",
+          "hint": "I can read and search pages, but every action that changes one is denied.",
+          "note": "",
+          "outcomes": [
+            "run",
+            "block",
+            "block",
+            "block"
+          ]
+        },
+        {
+          "id": "askfirst",
+          "position": "2",
+          "name": "Ask first",
+          "hint": "I pause before anything that changes a page: clicks, typing, or navigation.",
+          "note": "",
+          "outcomes": [
+            "run",
+            "ask",
+            "ask",
+            "ask"
+          ]
+        },
+        {
+          "id": "light",
+          "position": "3",
+          "name": "Light touch",
+          "hint": "Filling, selecting and scrolling run without a prompt. Clicks and navigation still ask.",
+          "note": "",
+          "outcomes": [
+            "run",
+            "run",
+            "ask",
+            "ask"
+          ]
+        },
+        {
+          "id": "full",
+          "position": "4",
+          "name": "Full auto",
+          "hint": "Page actions in scope run without a prompt. Code execution, coordinate clicks and uploads still ask. Use Super to remove those stops.",
+          "note": "Pay, Delete, Send and Submit buttons get an extra check.",
+          "outcomes": [
+            "run",
+            "run",
+            "run",
+            "ask"
+          ]
+        },
+        {
+          "id": "super",
+          "position": "5",
+          "name": "Super",
+          "hint": "Everything in scope runs, and wider scope is permitted. Save this for unattended work you trust.",
+          "note": "",
+          "warn": true,
+          "outcomes": [
+            "run",
+            "run",
+            "run",
+            "run"
+          ]
+        }
+      ],
+      "outcomeLabels": {
+        "run": "Runs",
+        "ask": "Asks",
+        "block": "Blocked"
+      },
+      "tasks": [
+        {
+          "name": "Read the cart page",
+          "kind": "read"
+        },
+        {
+          "name": "Set quantity to 2",
+          "kind": "fill"
+        },
+        {
+          "name": "Click \"Continue to checkout\"",
+          "kind": "click"
+        },
+        {
+          "name": "Click \"Pay now\"",
+          "kind": "click on a payment control"
+        }
+      ],
+      "facts": [
+        "Approval cards show the exact action, not a summary.",
+        "If the page changes while a card is open, the card is cancelled.",
+        "Every decision is logged, including the ones that ran automatically."
+      ]
+    },
+    "models": {
+      "kicker": "Your model",
+      "headingHtml": "Pick the model. <em>See where your data goes.</em>",
+      "legend": "Model endpoint",
+      "flowLabels": {
+        "yourNetwork": "Your network",
+        "yourComputer": "Your computer",
+        "chromeExtension": "Chrome extension",
+        "chromeExtensionSub": "side panel · your profile",
+        "helper": "Vicaro Helper",
+        "helperSub": "runs locally"
+      },
+      "endpoints": [
+        {
+          "id": "ollama",
+          "label": "Ollama",
+          "scope": "local",
+          "name": "Ollama",
+          "sub": "localhost · OpenAI-compatible",
+          "line": "A local model keeps page content and chat on your computer."
+        },
+        {
+          "id": "lmstudio",
+          "label": "LM Studio",
+          "scope": "local",
+          "name": "LM Studio",
+          "sub": "localhost · OpenAI-compatible",
+          "line": "A local model keeps page content and chat on your computer."
+        },
+        {
+          "id": "lan",
+          "label": "mlx / vLLM on your LAN",
+          "scope": "lan",
+          "name": "mlx / vLLM",
+          "sub": "another machine on your network",
+          "line": "Page content stays on your network."
+        },
+        {
+          "id": "openai",
+          "label": "OpenAI",
+          "scope": "hosted",
+          "name": "OpenAI",
+          "sub": "api.openai.com · your key",
+          "crossing": "HTTPS · your key",
+          "line": "Page content goes to OpenAI only, under your key. No Vicaro relay."
+        },
+        {
+          "id": "opencode",
+          "label": "OpenCode",
+          "scope": "hosted",
+          "name": "OpenCode",
+          "sub": "opencode.ai · your key",
+          "crossing": "HTTPS · your key",
+          "line": "Page content goes to OpenCode only, under your key. No Vicaro relay."
+        },
+        {
+          "id": "custom",
+          "label": "Custom endpoint",
+          "scope": "custom",
+          "name": "Your endpoint",
+          "sub": "the URL you enter",
+          "crossing": "HTTPS · your endpoint",
+          "line": "Page content goes only to the endpoint you enter."
+        }
+      ],
+      "fine": "Sign-in verifies who you are through Google or an email link. No chats, pages or memories go to Google or Firebase.",
+      "facts": [
+        "Model presets: switch provider and model in one tap. Keys stay in the helper.",
+        "Text-only model? Vicaro reads the page as text when screenshots aren't supported."
+      ]
+    },
+    "where": {
+      "kicker": "Site-aware",
+      "headingHtml": "It knows <em>where you are.</em>",
+      "sub": "Open the panel on any site and start from real actions tailored to the tab you're on, not generic chat prompts.",
+      "ariaLabel": "Site types",
+      "copy": [
+        "Mail gets bulk triage and reply drafts. Repos get failing CI triage and PR walkthroughs. Shops get true-cost comparisons across your open tabs. Suggestions adapt to the tab automatically.",
+        "Vicaro reads page content only on sites you have granted, and only when you send a task."
+      ],
+      "tabs": [
+        {
+          "id": "mail",
+          "label": "Mail"
+        },
+        {
+          "id": "github",
+          "label": "GitHub"
+        },
+        {
+          "id": "youtube",
+          "label": "YouTube"
+        },
+        {
+          "id": "shopping",
+          "label": "Shopping"
+        },
+        {
+          "id": "docs",
+          "label": "Docs"
+        },
+        {
+          "id": "calendar",
+          "label": "Calendar"
+        }
+      ],
+      "panels": {
+        "mail": [
+          {
+            "title": "Archive 30-day-old newsletters",
+            "body": "Select bulk promos and leave human threads untouched"
+          },
+          {
+            "title": "Find what actually needs a reply",
+            "body": "Scan unread mail for urgent asks and open drafts"
+          },
+          {
+            "title": "Draft a reply from my notes",
+            "body": "Pull context from a local file and stop before sending"
+          }
+        ],
+        "github": [
+          {
+            "title": "Check why CI failed on this PR",
+            "body": "Open the failing job log and pinpoint the root cause"
+          },
+          {
+            "title": "Audit the diff for risky changes",
+            "body": "Walk modified files and review comments in place"
+          },
+          {
+            "title": "File issues from my local checklist",
+            "body": "Read a markdown file and create each tracked item"
+          }
+        ],
+        "youtube": [
+          {
+            "title": "Extract every tool mentioned with timestamps",
+            "body": "Turn the transcript into a clean clickable reference"
+          },
+          {
+            "title": "Save the setup steps to a local note",
+            "body": "Write actionable steps straight into your project folder"
+          },
+          {
+            "title": "Compare this review with my open tabs",
+            "body": "Cross-check specs and prices without switching windows"
+          }
+        ],
+        "shopping": [
+          {
+            "title": "Compare total cost across open tabs",
+            "body": "Include shipping, coupons, and return windows"
+          },
+          {
+            "title": "Spot dealbreakers in buyer reviews",
+            "body": "Surface recurring complaints on sizing, shipping, or defects"
+          },
+          {
+            "title": "Track this price on a schedule",
+            "body": "Check back automatically from the local web console"
+          }
+        ],
+        "docs": [
+          {
+            "title": "Turn this spec into action items",
+            "body": "Extract tasks, owners, blockers, and dates into a table"
+          },
+          {
+            "title": "Fill the launch tracker from this doc",
+            "body": "Carry key fields over to your open spreadsheet or form"
+          },
+          {
+            "title": "Cross-check against my local notes",
+            "body": "Spot missing decisions before the meeting starts"
+          }
+        ],
+        "calendar": [
+          {
+            "title": "Find a 45-min slot across time zones",
+            "body": "Check open gaps this week and draft the invite"
+          },
+          {
+            "title": "Prep briefs for today's meetings",
+            "body": "Pull context from open tabs and recent email threads"
+          },
+          {
+            "title": "Reschedule conflicts and draft follow-ups",
+            "body": "Propose new times and pause before sending anything"
+          }
+        ]
+      }
+    },
+    "beyond": {
+      "kicker": "Local machine",
+      "headingHtml": "Your files and your browser, <em>in the same turn.</em>",
+      "body": "A cloud browser can't open your files. A browser-only extension can't either. Vicaro can read a folder on your computer, then turn around and fill the launch form open in your tab: one prompt, both sides.",
+      "note": "Off by default. Turn it on in Settings → Local machine and choose the folders it may use. Writes and shell commands ask first.",
+      "terminal": {
+        "command": "fs_list ~/launch-kit",
+        "output": [
+          "tagline.md",
+          "pricing.md",
+          {
+            "text": "screenshots/",
+            "isDirectory": true
+          }
+        ]
+      },
+      "form": {
+        "heading": "Product launch submission",
+        "fields": [
+          {
+            "label": "Product name",
+            "value": "Vicaro"
+          },
+          {
+            "label": "Tagline",
+            "value": "Your private personal assistant on your own machine"
+          },
+          {
+            "label": "Pricing",
+            "value": "Free"
+          },
+          {
+            "label": "Screenshots",
+            "value": "5 files attached"
+          }
+        ]
+      }
+    },
+    "jobs": {
+      "kicker": "Real jobs",
+      "headingHtml": "Built for real work, <em>not chat demos.</em>",
+      "cards": [
+        {
+          "prompt": "Fill this job application from my resume PDF and stop before Submit",
+          "tools": [
+            "fs_read",
+            "inspect_form",
+            "fill_form"
+          ],
+          "mode": "Ask first"
+        },
+        {
+          "prompt": "Compare these 4 flight tabs including baggage fees and pick the best value",
+          "tools": [
+            "read_tab ×4 in parallel",
+            "without switching tabs"
+          ],
+          "mode": "Read only"
+        },
+        {
+          "prompt": "Select every newsletter older than 30 days and archive them",
+          "tools": [
+            "rows_list",
+            "rows_select",
+            "click_named"
+          ],
+          "mode": "Ask first"
+        },
+        {
+          "prompt": "Collect every 2-bedroom under $3,000 across all 5 pages into CSV",
+          "tools": [
+            "collect_records",
+            "fs_write"
+          ],
+          "mode": "Read only"
+        },
+        {
+          "prompt": "Download last month's invoices and log the totals into a spreadsheet",
+          "tools": [
+            "capture_download",
+            "read_download",
+            "fill_form"
+          ],
+          "mode": "Light touch"
+        },
+        {
+          "prompt": "Why is checkout throwing a 500? Check network and console logs",
+          "tools": [
+            "network_log",
+            "console_logs",
+            "performance_metrics"
+          ],
+          "mode": "Read only"
+        },
+        {
+          "prompt": "Check my open orders every weekday at 9am and flag any delivery delays",
+          "tools": [
+            "schedule",
+            "headless run",
+            "Needs you inbox"
+          ],
+          "mode": "Web console"
+        },
+        {
+          "prompt": "Let Claude Code or Cursor verify my local staging app in Chrome",
+          "tools": [
+            "vicaro-mcp",
+            "vicaro_run_task",
+            "live overlay"
+          ],
+          "mode": "Two-way MCP"
+        }
+      ],
+      "foot": "75+ browser tools, opt-in local files and shell, persistent local memory, skills, external stdio & Streamable HTTP MCP servers from the Official MCP Registry, and an MCP bridge for your coding tools."
+    },
+    "receipts": {
+      "kicker": "Audit",
+      "headingHtml": "Receipts, <em>not vibes.</em>",
+      "audit": {
+        "kicker": "Audit",
+        "heading": "Activity",
+        "sub": "Every tool call, the decision behind it, and what it returned.",
+        "connected": "Connected",
+        "export": "Export JSONL",
+        "counts": [
+          {
+            "label": "Calls",
+            "value": "4"
+          },
+          {
+            "label": "Allowed",
+            "value": "1"
+          },
+          {
+            "label": "Asked",
+            "value": "2"
+          },
+          {
+            "label": "Denied",
+            "value": "1"
+          },
+          {
+            "label": "Failed",
+            "value": "2"
+          }
+        ],
+        "rows": [
+          {
+            "tool": "browser.read_tab",
+            "description": "Read the controlled demo page",
+            "chips": [
+              "READ",
+              "ALLOW",
+              "ok"
+            ]
+          },
+          {
+            "tool": "browser.fill_form",
+            "description": "Filled Name with Alex",
+            "chips": [
+              "WRITE",
+              "ASK",
+              "ok"
+            ]
+          },
+          {
+            "tool": "browser.click",
+            "description": "Clicked Save",
+            "why": "The page changed during review",
+            "chips": [
+              "WRITE",
+              "ASK",
+              "FAILED"
+            ]
+          },
+          {
+            "tool": "computer.shell_run",
+            "description": "Attempted a shell command",
+            "why": "Read-only mode denies execution",
+            "chips": [
+              "EXECUTE",
+              "DENY",
+              "FAILED"
+            ]
+          }
+        ]
+      },
+      "bulletsHtml": [
+        "<strong>Durable runs.</strong> If the helper restarts mid-task, a run that already changed the page waits for you to Resume or Stop. It never replays an action blindly.",
+        "<strong>Chat history is encrypted locally on your machine.</strong>",
+        "<strong>Live tok/s, prefill speed and context use</strong> while it works."
+      ],
+      "footnote": "From the web console's Activity page. Illustrative data; tool names and decisions are real."
+    },
+    "console": {
+      "kicker": "Web console",
+      "headingHtml": "A full console for <em>the work it does.</em>",
+      "sub": "Vicaro Helper includes a web console that runs locally on your computer. Open it with Open web UI in the menu bar / system tray, or from the side panel.",
+      "appAriaLabel": "Illustrative replica of the Vicaro web console",
+      "app": {
+        "sections": [
+          {
+            "heading": "Operate",
+            "items": [
+              {
+                "label": "Home"
+              },
+              {
+                "label": "Needs you",
+                "badge": "2",
+                "active": true
+              },
+              {
+                "label": "Work"
+              },
+              {
+                "label": "Chats"
+              },
+              {
+                "label": "Activity"
+              }
+            ]
+          },
+          {
+            "heading": "Assistant",
+            "items": [
+              {
+                "label": "Tools"
+              },
+              {
+                "label": "Skills"
+              },
+              {
+                "label": "Connections"
+              }
+            ]
+          },
+          {
+            "heading": "System",
+            "items": [
+              {
+                "label": "Models"
+              },
+              {
+                "label": "Autonomy"
+              },
+              {
+                "label": "Settings"
+              }
+            ]
+          }
+        ],
+        "heading": "Needs you",
+        "intro": "One inbox for every decision the assistant is waiting on.",
+        "rows": [
+          {
+            "title": "Archive 37 conversations",
+            "code": "click_named { name: \"Archive\" }",
+            "context": "Inbox cleanup · mail tab"
+          },
+          {
+            "title": "Submit application",
+            "code": "fill_form → Submit",
+            "context": "Fill from a file · job form"
+          }
+        ],
+        "allow": "Allow",
+        "deny": "Deny"
+      },
+      "tiles": [
+        {
+          "heading": "Needs you",
+          "body": "One inbox for every decision the assistant is waiting on, across Chrome and background runs."
+        },
+        {
+          "heading": "Work & Schedules",
+          "body": "Delegated multi-step tasks and recurring background schedules with verified outcomes while your computer is awake."
+        },
+        {
+          "heading": "Activity",
+          "body": "The permission audit ledger showing every tool call, policy decision, and result, exportable as JSONL."
+        },
+        {
+          "heading": "MCP Servers & Registry",
+          "body": "Install external stdio and Streamable HTTP MCP servers straight from the Official MCP Registry marketplace."
+        },
+        {
+          "heading": "Tools & Skills",
+          "body": "Per-tool autonomy modes override the global policy. Add reusable skills from ClawHub or your own files."
+        },
+        {
+          "heading": "Connections",
+          "body": "Connected browsers with one-click revoke, plus one-click MCP host setup for Antigravity, Claude Code, Claude Desktop, Cursor, Codex CLI, Grok Build, VS Code, Devin, and opencode."
+        }
+      ]
+    },
+    "compare": {
+      "kicker": "Compare",
+      "heading": "How Vicaro compares",
+      "featureColumnLabel": "Feature",
+      "columns": [
+        "Vicaro",
+        "Claude in Chrome",
+        "Perplexity Comet",
+        "ChatGPT cloud browser",
+        "BrowserOS"
+      ],
+      "rows": [
+        {
+          "label": "Where it runs",
+          "cells": [
+            "Your Chrome profile",
+            "Your Chrome profile",
+            "Its own browser",
+            "A cloud computer",
+            "Its own browser"
+          ]
+        },
+        {
+          "label": "Models",
+          "cells": [
+            "Any OpenAI-compatible, incl. local",
+            "Claude only",
+            "Perplexity's models",
+            "OpenAI only",
+            "Connects your agents"
+          ]
+        },
+        {
+          "label": "Page content goes to",
+          "cells": [
+            "Your model endpoint only",
+            "Anthropic's cloud",
+            "Perplexity's cloud",
+            "OpenAI's cloud",
+            "Stays local"
+          ]
+        },
+        {
+          "label": "Files, shell & MCP",
+          "cells": [
+            "Opt-in local files/shell + two-way MCP",
+            "Browser only",
+            "Browser only",
+            "Cloud sandbox",
+            "MCP server"
+          ]
+        },
+        {
+          "label": "Workspace & schedules",
+          "cells": [
+            "Local web console, schedules & audit",
+            "Side panel",
+            "Browser UI",
+            "Cloud tasks",
+            "Local browser UI"
+          ]
+        },
+        {
+          "label": "Price",
+          "cells": [
+            "Free",
+            "Paid Claude plans",
+            "Free",
+            "Paid ChatGPT plans",
+            "Free"
+          ]
+        }
+      ],
+      "strongerHeading": "Where they're stronger",
+      "strongerHtml": [
+        "<strong>Claude in Chrome</strong> needs no local helper install and ships with a trained safety classifier and published prompt-injection evaluations.",
+        "<strong>ChatGPT's cloud browser</strong> needs no setup and keeps working after you close your laptop.",
+        "<strong>Comet</strong> is a free, polished, all-in-one browser with zero setup.",
+        "<strong>BrowserOS</strong> is open source, with parallel agents, audit, and replay."
+      ],
+      "note": "Based on vendor pages as of November 2026. This market changes monthly."
+    },
+    "install": {
+      "kicker": "Install",
+      "heading": "Start in a few minutes.",
+      "sub": "macOS 13.5+ (Apple Silicon & Intel), Windows 10/11 (x86_64 & arm64), and Chrome 116+. Linux tarballs coming soon.",
+      "steps": [
+        {
+          "step": "1",
+          "heading": "Add Vicaro to Chrome",
+          "body": "Install the extension from the Chrome Web Store. Its setup tab opens as soon as it is added, and the store keeps it updated.",
+          "cta": "Add to Chrome",
+          "note": "Chrome 116+.",
+          "details": {
+            "summary": "Want the newest build?",
+            "intro": "The Chrome Web Store can trail the latest release while a new version is in review. For the newest extension:",
+            "listHtml": [
+              "<a href=\"https://github.com/sandeshwar/vicaro-public/releases/latest/download/Vicaro-extension.zip\">Download <code>Vicaro-extension.zip</code></a> from the latest GitHub release (<a href=\"https://github.com/sandeshwar/vicaro-public/releases/latest\">release notes</a>).",
+              "Unzip it.",
+              "Open <code>chrome://extensions</code> and turn on Developer mode.",
+              "Click <strong>Load unpacked</strong> and choose the unzipped folder.",
+              "Sign in in the new extension to connect it to your helper."
+            ],
+            "foot": "Unpacked builds don't update themselves, so download the zip again for each release. Use either the store version or the zip, not both. Your model settings and chats live in the helper, so switching keeps them."
+          }
+        },
+        {
+          "step": "2",
+          "heading": "Install the helper",
+          "body": "The setup tab shows this command and advances automatically as soon as Vicaro Helper starts. Once installed, Vicaro Helper updates itself automatically with SHA-256 verification, and you can pause updates anytime from the menu bar or system tray.",
+          "macLabel": "macOS (Terminal):",
+          "macCommand": "curl -fsSL \\\nhttps://vicaro.tech/install.sh \\\n| sh",
+          "windowsLabel": "Windows (.exe installer):",
+          "windowsCta": "Download for Windows (x64)",
+          "windowsArmNoteHtml": "Using Windows on ARM? <a href=\"https://github.com/sandeshwar/vicaro-public/releases/latest/download/Vicaro-Setup-arm64.exe\">Download <code>Vicaro-Setup-arm64.exe</code></a>. Or install from PowerShell:",
+          "windowsCommand": "irm https://vicaro.tech/install.ps1 | iex",
+          "notesHtml": [
+            "No <code>sudo</code> or admin privileges. Chats stay under <code>~/Library/Application Support/Vicaro</code> (macOS) or <code>%LOCALAPPDATA%\\Vicaro\\helper</code> (Windows).",
+            "No disk image on macOS: the helper downloads directly via <code>curl</code>, so macOS does not show the unidentified-developer dialog. We will notarize before offering a GUI installer."
+          ],
+          "details": {
+            "summary": "What do these installers do?",
+            "listHtml": [
+              "Install into <code>~/Applications/Vicaro Helper.app</code> (macOS) or <code>%LOCALAPPDATA%\\Vicaro\\app</code> + user <code>PATH</code> shim (Windows) with no sudo/admin privileges",
+              "Register login startup and the <code>vicaro://</code> handler, then start the helper + tray",
+              "The CLI scripts verify SHA-256 checksums against GitHub Releases before extracting"
+            ],
+            "previewLabel": "Preview without changing anything:",
+            "dryRunCommand": "curl -fsSL https://vicaro.tech/install.sh | sh -s -- --dry-run",
+            "scriptLinksHtml": "<a href=\"install.sh\">Read install.sh</a> · <a href=\"install.ps1\">Read install.ps1</a>"
+          }
+        },
+        {
+          "step": "3",
+          "heading": "Sign in and pick a model",
+          "bodyHtml": "Sign in with Google or an email link (or click <strong>Request approval in Vicaro Helper</strong> if your helper is already signed in), pick Ollama, LM Studio, or any OpenAI-compatible provider, and hand off your first task.",
+          "note": "Sign-in verifies identity only. No chats, pages or memories go to Google or Firebase."
+        }
+      ],
+      "helpLineHtml": "Need help? Read <a href=\"support.html\">Support</a> or open an issue on <a href=\"https://github.com/sandeshwar/vicaro-public/issues\">GitHub</a>."
+    },
+    "safety": {
+      "badge": "Best practices",
+      "headingHtml": "Good habits for everyday runs.",
+      "body": "Vicaro works directly in your logged-in browser and local tools. A few simple habits keep your workflows predictable and easy to review.",
+      "list": [
+        "Start new workflows in Read only or Ask first, then move up once you see how your model behaves.",
+        "Check the exact command, file path, or click target on approval cards before allowing a write.",
+        "Keep Ask first enabled on billing, account settings, or other irreversible pages.",
+        "Use per-site access and workspace boundaries to keep personal, client, and production work separated.",
+        "Glance over the receipt in the thread when a multi-step run finishes."
+      ],
+      "card": {
+        "status": "Needs you",
+        "title": "Click \"Pay now\"?",
+        "risk": "WRITE",
+        "command": "click_named { name: \"Pay now\" }",
+        "target": "Checkout · button \"Pay now\"",
+        "note": "Pay, Delete, Send and Submit buttons get an extra check.",
+        "allow": "Allow",
+        "deny": "Deny",
+        "caption": "Illustrative."
+      }
+    },
+    "faq": {
+      "kicker": "Questions",
+      "headingHtml": "Ask, or <em>browse.</em>",
+      "sub": "Pick a question or type your own. The answers below are the same ones support uses.",
+      "chipsAriaLabel": "Filter by topic",
+      "chips": [
+        {
+          "id": "all",
+          "label": "All"
+        },
+        {
+          "id": "safety",
+          "label": "Best practices"
+        },
+        {
+          "id": "privacy",
+          "label": "Privacy"
+        },
+        {
+          "id": "models",
+          "label": "Models"
+        },
+        {
+          "id": "setup",
+          "label": "Setup"
+        },
+        {
+          "id": "pricing",
+          "label": "Pricing & license"
+        }
+      ],
+      "topicsJs": {
+        "safety": "Safety",
+        "privacy": "Privacy",
+        "models": "Models",
+        "setup": "Setup",
+        "pricing": "Pricing & license"
+      },
+      "stillHave": {
+        "heading": "Still have a question?",
+        "emailCta": "Email us",
+        "supportCta": "Support"
+      },
+      "panel": {
+        "statusReady": "Ready",
+        "newChatLabel": "New chat",
+        "inputPlaceholder": "Ask about Vicaro…",
+        "askLabel": "Ask",
+        "caption": "Searches the answers on this page. No model, no server.",
+        "optsAriaLabel": "Matching questions",
+        "homeQuestion": "What do you want to know?",
+        "copyLink": "Copy link",
+        "copied": "Copied",
+        "copyLinkToAnswer": "Copy link to this answer",
+        "sourcesLabel": "SOURCES",
+        "relatedLabel": "RELATED",
+        "noMatch": {
+          "text": "I couldn't find that in these answers.",
+          "emailCta": "Email the team",
+          "supportCta": "Support",
+          "mailSubjectPrefix": "Question: "
+        }
+      },
+      "listToggle": "Read all answers as a list",
+      "items": [
+        {
+          "id": "faq-ecosystem",
+          "topic": "setup",
+          "question": "Is Vicaro only a Chrome extension?",
+          "answerHtml": "No. Vicaro is a private personal assistant ecosystem built around a local helper on your computer. Today that includes the Chrome side panel, a full local web console for approvals, schedules, skills and audit logs, opt-in local file and shell tools, and two-way MCP integration. Dedicated desktop, mobile, and plugin experiences are on the roadmap so one private assistant follows you everywhere.",
+          "sources": [
+            {
+              "label": "Ecosystem",
+              "href": "#ecosystem"
+            },
+            {
+              "label": "Web console",
+              "href": "#console"
+            }
+          ]
+        },
+        {
+          "id": "faq-compat",
+          "topic": "setup",
+          "question": "Will it run on my computer?",
+          "answerHtml": "Vicaro needs macOS 13.5 or newer (Apple Silicon or Intel) or Windows 10/11 (x86_64 or arm64), plus Chrome 116 or newer. Linux release tarballs are coming soon.",
+          "sources": [
+            {
+              "label": "Install",
+              "href": "#install"
+            }
+          ]
+        },
+        {
+          "id": "faq-safe",
+          "topic": "safety",
+          "question": "Is it safe to use?",
+          "answerHtml": "Vicaro gives you five autonomy modes and exact-argument approval cards so you stay in control. As a good practice, start new workflows in Read only or Ask first, review the exact action shown on approval cards, and keep Ask first on billing or account settings pages.",
+          "sources": [
+            {
+              "label": "Best practices",
+              "href": "#safety"
+            },
+            {
+              "label": "Autonomy modes",
+              "href": "#autonomy"
+            }
+          ]
+        },
+        {
+          "id": "faq-mistake",
+          "topic": "safety",
+          "question": "What happens if it makes a mistake?",
+          "answerHtml": "Depending on the mode you choose, Vicaro stops before actions that change a page and shows the exact action on an approval card. Deny it and the action does not run. Every action leaves a receipt in the thread, and if the helper restarts mid-task, a run that already changed the page waits for you to Resume or Stop instead of replaying it. Some actions cannot be undone once approved, so read the card before you allow it.",
+          "sources": [
+            {
+              "label": "Autonomy modes",
+              "href": "#autonomy"
+            },
+            {
+              "label": "Receipts",
+              "href": "#receipts"
+            }
+          ]
+        },
+        {
+          "id": "faq-inject",
+          "topic": "safety",
+          "question": "Can a website trick it?",
+          "answerHtml": "It can try. A page can put text in front of the model, but it cannot call a tool. The helper checks every proposed action against your mode, binds approvals to the exact action, and cancels a card if the page changes while it is open. That does not stop everything: in Full auto a page could still persuade the model into a harmless-looking action, and no browser agent today is immune to prompt injection. Use Ask first on sites you don't trust.",
+          "sources": [
+            {
+              "label": "Autonomy modes",
+              "href": "#autonomy"
+            },
+            {
+              "label": "Best practices",
+              "href": "support.html#safety"
+            }
+          ]
+        },
+        {
+          "id": "faq-servers",
+          "topic": "privacy",
+          "question": "Does it send my pages to your servers?",
+          "answerHtml": "No. Vicaro has no servers. Page text, tool results and messages go to the model endpoint you configure, and nowhere else. That endpoint may be local, on your LAN, or a hosted provider you chose.",
+          "sources": [
+            {
+              "label": "Your model",
+              "href": "#models"
+            },
+            {
+              "label": "Privacy",
+              "href": "privacy.html"
+            }
+          ]
+        },
+        {
+          "id": "faq-signin",
+          "topic": "privacy",
+          "question": "Why do I need to sign in?",
+          "answerHtml": "Signing in connects your Chrome profiles and the local web workspace to your helper automatically, without pairing codes, and lets you revoke a browser from the menu bar or system tray. It verifies who you are. It does not upload chats, pages or memories.",
+          "sources": [
+            {
+              "label": "Account sign-in",
+              "href": "support.html#google"
+            },
+            {
+              "label": "Privacy",
+              "href": "privacy.html"
+            }
+          ]
+        },
+        {
+          "id": "faq-account",
+          "topic": "privacy",
+          "question": "Do I need a Google account?",
+          "answerHtml": "No, a Google account is not required. You can sign in with Google or with a passwordless email magic link (via Firebase Authentication) so your browsers, local web UI and devices connect automatically without pairing codes. No chats, pages or memories are sent to Google or Firebase.",
+          "sources": [
+            {
+              "label": "Account sign-in",
+              "href": "support.html#google"
+            }
+          ]
+        },
+        {
+          "id": "faq-model",
+          "topic": "models",
+          "question": "Which model should I use?",
+          "answerHtml": "Any OpenAI-compatible model that supports tool calling. Vision support lets Vicaro use screenshots, and a larger context window helps on long pages. Local options include Ollama, LM Studio, mlx and vLLM.",
+          "sources": [
+            {
+              "label": "Your model",
+              "href": "#models"
+            }
+          ]
+        },
+        {
+          "id": "faq-cursor",
+          "topic": "setup",
+          "question": "Can I use it from Cursor or Claude Code?",
+          "answerHtml": "Yes. Vicaro works both ways over MCP: install Vicaro as an MCP server for Antigravity, Claude Code, Claude Desktop, Cursor, Codex CLI, Grok Build, VS Code, Devin, or opencode from the local web console's Connections page, and connect external stdio or Streamable HTTP MCP servers from the Official MCP Registry straight into Vicaro.",
+          "sources": [
+            {
+              "label": "Web console",
+              "href": "#console"
+            }
+          ]
+        },
+        {
+          "id": "faq-logins",
+          "topic": "setup",
+          "question": "Does it work with my existing logins and extensions?",
+          "answerHtml": "Yes. Vicaro runs in the Chrome profile you already use, with your tabs, signed-in sites and other extensions.",
+          "sources": [
+            {
+              "label": "Best practices",
+              "href": "#safety"
+            }
+          ]
+        },
+        {
+          "id": "faq-console",
+          "topic": "setup",
+          "question": "Is there a web app?",
+          "answerHtml": "Yes. Vicaro Helper includes a web console that runs locally on your computer. Open it with Open web UI in the menu bar / system tray or from the side panel. It has an inbox for approvals, delegated tasks and schedules, saved chats, the activity audit, tools, skills, MCP servers, connections, models and autonomy settings.",
+          "sources": [
+            {
+              "label": "Web console",
+              "href": "#console"
+            }
+          ]
+        },
+        {
+          "id": "faq-terminal",
+          "topic": "setup",
+          "question": "Why do I have to use Terminal?",
+          "answerHtml": "The helper app is not notarized by Apple yet, so a browser download would be blocked by macOS Gatekeeper. The <code>curl</code> command downloads it directly, verifies its SHA-256 checksum and installs it without <code>sudo</code>. We will notarize before offering a regular installer.",
+          "sources": [
+            {
+              "label": "Install",
+              "href": "#install"
+            },
+            {
+              "label": "Install help",
+              "href": "support.html#install"
+            }
+          ]
+        },
+        {
+          "id": "faq-asleep",
+          "topic": "setup",
+          "question": "Does it work while my computer is asleep?",
+          "answerHtml": "No. The helper runs locally on your computer, so it needs to be awake and the helper running.",
+          "sources": []
+        },
+        {
+          "id": "faq-uninstall",
+          "topic": "setup",
+          "question": "How do I uninstall it?",
+          "answerHtml": "On macOS, choose Uninstall Vicaro Helper from the menu bar; on Windows, choose Uninstall from the system tray or run <code>vicaro-helper uninstall</code> in PowerShell. Both remove the app and login startup entry while leaving your chats, memories and settings in <code>~/Library/Application Support/Vicaro</code> (macOS) or <code>%LOCALAPPDATA%\\Vicaro\\helper</code> (Windows) so a reinstall finds them. To remove the extension, open <code>chrome://extensions</code> and remove Vicaro.",
+          "sources": [
+            {
+              "label": "Uninstall",
+              "href": "support.html#uninstall"
+            }
+          ]
+        },
+        {
+          "id": "faq-cost",
+          "topic": "pricing",
+          "question": "What does it cost?",
+          "answerHtml": "Vicaro is free to use. You bring your own model (local or API).",
+          "sources": [
+            {
+              "label": "Install",
+              "href": "#install"
+            }
+          ]
+        },
+        {
+          "id": "faq-open",
+          "topic": "pricing",
+          "question": "Is it open source?",
+          "answerHtml": "No. Vicaro is closed-source software, and the helper is self-hosted: it runs on your machine and keeps its data in a local database you can inspect or delete.",
+          "sources": [
+            {
+              "label": "Privacy",
+              "href": "privacy.html"
+            }
+          ]
+        }
+      ],
+      "widgets": {
+        "actions": {
+          "showInAutonomyDial": "Show me in the autonomy dial",
+          "showDataPathLocal": "Show the data path: local model",
+          "showDataPathHosted": "…with a hosted model"
+        },
+        "compat": {
+          "label": "BASED ON WHAT YOUR BROWSER REPORTS.",
+          "resultRows": {
+            "mobileBad": "Open this page on macOS, Linux, or Windows.",
+            "macOsOk": "macOS {version}",
+            "macOsTooOld": "macOS {version} — needs 13.5 or newer",
+            "macOsWarn": "macOS detected. Check that you're on 13.5 or newer.",
+            "windowsOk": "Windows",
+            "chromeOsBad": "ChromeOS — not supported yet.",
+            "linuxOk": "Linux",
+            "unknownOsWarn": "Could not detect your OS.",
+            "chromeOk": "Chrome {version}",
+            "chromeTooOld": "Chrome {version} — update Chrome",
+            "chromiumWarn": "Vicaro is built and tested for Chrome",
+            "needsChromeBad": "Vicaro needs Chrome 116+",
+            "appleSilicon": "Apple Silicon",
+            "arm64": "arm64",
+            "intel": "Intel",
+            "x86_64": "x86_64",
+            "archWarnLinuxWindows": "x86_64 and arm64 are both supported",
+            "archWarnAll": "macOS, Linux, and Windows (x86_64 / arm64) are supported"
+          },
+          "verdicts": {
+            "ok": "Looks good.",
+            "bad": "Not on this computer yet.",
+            "warn": "Probably fine. Check the items above."
+          },
+          "ctas": {
+            "addToChrome": "Add to Chrome",
+            "followReleases": "Follow releases"
+          },
+          "checkFailed": "Could not check automatically."
+        },
+        "modelPicker": {
+          "questions": [
+            "Must page content stay on your Mac?",
+            "Do you want Vicaro to use screenshots?",
+            "Do you already pay for an AI API?"
+          ],
+          "yes": "Yes",
+          "no": "No",
+          "results": {
+            "local": "Run a local model with Ollama or LM Studio, or mlx / vLLM on another machine on your network. Pick one that supports tool calling.",
+            "hosted": "Use the provider you already pay for: OpenAI, OpenCode or any OpenAI-compatible endpoint with your key. Page content goes to that provider only.",
+            "either": "Either works: a free local model with Ollama or LM Studio, or a pay-as-you-go hosted provider such as OpenCode.",
+            "visionYesSuffix": " Choose a model with vision support so it can read screenshots.",
+            "visionNoSuffix": " A text-only model works too. Vicaro reads the page as text instead.",
+            "contextSuffix": " A larger context window helps on long pages."
+          },
+          "showDataPathCta": "Show the data path"
+        }
+      }
+    }
+  },
+  "privacy": {
+    "hero": {
+      "eyebrow": "Legal / Privacy",
+      "heading": "Privacy, in plain language.",
+      "lede": "Vicaro is a self-hosted personal assistant. There is no Vicaro backend server for your chats or pages, and no telemetry. Signing in with Google or an email magic link connects your browsers and devices automatically; the only remote service that sees your pages is the model endpoint you choose.",
+      "lastUpdated": "Last updated 29 November 2026"
+    },
+    "toc": [
+      {
+        "anchor": "short",
+        "label": "Short version"
+      },
+      {
+        "anchor": "what",
+        "label": "What Vicaro is"
+      },
+      {
+        "anchor": "see",
+        "label": "What it can see"
+      },
+      {
+        "anchor": "permissions",
+        "label": "Permissions"
+      },
+      {
+        "anchor": "google",
+        "label": "Account sign-in"
+      },
+      {
+        "anchor": "goes",
+        "label": "Where data goes"
+      },
+      {
+        "anchor": "stored",
+        "label": "What is stored"
+      },
+      {
+        "anchor": "site",
+        "label": "This website"
+      },
+      {
+        "anchor": "controls",
+        "label": "Your controls"
+      },
+      {
+        "anchor": "children",
+        "label": "Children"
+      },
+      {
+        "anchor": "changes",
+        "label": "Changes"
+      },
+      {
+        "anchor": "contact",
+        "label": "Contact"
+      }
+    ],
+    "sections": [
+      {
+        "id": "short",
+        "blocks": [
+          {
+            "type": "summary",
+            "html": "<strong>The short version.</strong> Page content and tab metadata are processed on your machine and sent only to the model endpoint you configure. Signing in with Google or an email magic link verifies your identity through Firebase Authentication so your browsers and web UI connect automatically. Vicaro does not sell data, does not run ads, and does not send your pages or chats to us."
+          }
+        ]
+      },
+      {
+        "id": "what",
+        "heading": "What Vicaro is",
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Vicaro has two parts: a Chrome extension that reads the page you are on and performs the click or keystroke an assistant asks for, and a helper program you install and run yourself. The helper decides what to do, talks to the model you configure, and stores its data locally. They talk over a loopback connection."
+          },
+          {
+            "type": "p",
+            "html": "Vicaro is closed-source software. The helper is self-hosted, and its local data directory can be deleted by you."
+          }
+        ]
+      },
+      {
+        "id": "see",
+        "heading": "What the extension can see",
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Only what it needs to carry out a request you make:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "The list of open tabs, including titles and addresses.",
+              "The visible content and interactive elements of a tab after you grant page access to that site.",
+              "The action it is asked to perform, and the page state afterwards.",
+              "Your signed-in account email and display name (if provided), verified through Firebase Authentication."
+            ]
+          },
+          {
+            "type": "p",
+            "html": "Depending on the pages you open, this can include website content, browsing history in the form of open tabs, personal communications such as email or chat pages, and account identifiers. It does not read pages in the background, and it does not run on sites you have not granted. Outside account sign-in below, nothing is sent anywhere except to your own helper and the model endpoint it is configured to use."
+          }
+        ]
+      },
+      {
+        "id": "permissions",
+        "heading": "Permissions and optional capabilities",
+        "blocks": [
+          {
+            "type": "p",
+            "html": "The extension asks for page access per site, the first time a task needs it. There is no broad host permission at install. Two capabilities are off until you enable them in Settings, Access:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Deep control (debugger)</strong> uses Chrome's debugger attachment for trusted input, screenshots, DevTools inspection and file upload. Chrome does not allow this permission to be optional, so it is declared at install and attached only while a task needs it.",
+              "<strong>History and closed tabs</strong> lets the assistant search your browsing history and reopen a closed tab, only when you ask it to."
+            ]
+          },
+          {
+            "type": "p",
+            "html": "Both can be removed at any time from Chrome's extension settings."
+          }
+        ]
+      },
+      {
+        "id": "google",
+        "heading": "Account sign-in (Google or email magic link)",
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Signing in is required to connect browsers, the local web UI, and future devices to your helper automatically without manual pairing codes. You can sign in with Google or with a passwordless email magic link through Firebase Authentication. The helper verifies your Firebase ID token against Google's public signing keys and stores your account's Firebase user id, email address, and display name (if provided) locally in <code>account.json</code>. The ID token itself is not stored."
+          },
+          {
+            "type": "p",
+            "html": "Each enrolled browser receives a local, revocable device credential stored (hashed) in <code>devices.json</code> so reconnects continue working offline and individual devices can be revoked. While signed in, your account name and email are included in the assistant context sent to your model endpoint. Google and Firebase receive only the authentication request (and send the sign-in email when you choose email magic link). No chats, pages, screenshots, or memories are sent to Google or Firebase. Signing out clears the local account link and disconnects enrolled devices on that helper."
+          }
+        ]
+      },
+      {
+        "id": "goes",
+        "heading": "Where your data goes",
+        "blocks": [
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Your model endpoint.</strong> Messages, page text and tool results are sent to the model server you configure: a local server, your LAN, or a hosted provider. That server's privacy policy applies to it. Vicaro has no default provider and no fallback.",
+              "<strong>Firebase Authentication (Google / email sign-in).</strong> Receives only the sign-in request needed to verify your identity (and deliver email sign-in links). No page or chat content is included.",
+              "<strong>Nowhere else.</strong> No analytics, no crash reporting, no usage statistics, no advertising identifiers, and no sale or sharing of data with third parties."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "stored",
+        "heading": "What is stored, and where",
+        "blocks": [
+          {
+            "type": "ul",
+            "items": [
+              "<strong>On your machine:</strong> conversation history and task state live in an encrypted SQLite store owned by the helper. Memories and settings live in the same owner-only data directory.",
+              "<strong>In Chrome:</strong> the panel stores your helper address, revocable device credential, theme and model preference in <code>chrome.storage.local</code>.",
+              "<strong>Signed-in account and devices:</strong> the helper stores your account's name, email and Firebase user id in <code>account.json</code>, and hashed per-device credentials in <code>devices.json</code>. Signing out clears both.",
+              "<strong>Model API keys</strong> are stored by the helper and are never returned to the panel."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "site",
+        "heading": "This website & automatic updates",
+        "blocks": [
+          {
+            "type": "p",
+            "html": "This site is a static site served by GitHub Pages. Marketing, support and privacy pages do not set cookies, run analytics, or load third-party scripts. The <code>/auth</code> sign-in page loads the Firebase Authentication SDK solely to complete Google or email magic link sign-in and hand your verified token to your local helper. GitHub may keep standard web-server logs under its own privacy policy. The helper installers and release archives are served by GitHub Releases; the extension is distributed by the Chrome Web Store. Once installed (<code>~/Applications</code> on macOS, <code>%LOCALAPPDATA%\\Vicaro\\app</code> on Windows), Vicaro Helper checks GitHub Releases periodically for newer versions and verifies each download's SHA-256 checksum before installing (you can pause auto-updates from the menu bar or system tray at any time); update checks carry no personal data, page content, or account identifiers."
+          }
+        ]
+      },
+      {
+        "id": "controls",
+        "heading": "Your controls",
+        "blocks": [
+          {
+            "type": "ul",
+            "items": [
+              "Revoke page access or the optional permissions in <code>chrome://extensions</code>, or in Settings, Access.",
+              "Revoke an individual browser or device from the Vicaro Helper menu bar / system tray or the local web UI Connections page.",
+              "Delete the helper's data directory to erase history, tasks and memories. The built-in uninstall (menu bar on macOS, system tray or <code>vicaro-helper uninstall</code> on Windows) keeps it on purpose.",
+              "Sign out in the Vicaro Helper menu bar / system tray, the web UI, or Settings, General, Account to disconnect your account.",
+              "Uninstall the extension and the helper to remove everything."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "children",
+        "heading": "Children",
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Vicaro is a developer tool and is not directed at children under 13."
+          }
+        ]
+      },
+      {
+        "id": "changes",
+        "heading": "Changes",
+        "blocks": [
+          {
+            "type": "p",
+            "html": "If this policy changes, the updated version ships with the next release and is dated above. The latest version is always at <a href=\"https://vicaro.tech/privacy.html\">vicaro.tech/privacy.html</a>."
+          }
+        ]
+      },
+      {
+        "id": "contact",
+        "heading": "Contact",
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Questions about this policy: <a href=\"mailto:hello@creativeducks.com\">hello@creativeducks.com</a>. For setup help, read <a href=\"support.html\">Support</a>."
+          }
+        ]
+      }
+    ]
+  },
+  "support": {
+    "hero": {
+      "eyebrow": "Support / Vicaro",
+      "heading": "Get unstuck.",
+      "lede": "The helper, the extension, the model and the permissions. Start with the symptom you have. If the answer is not here, the issue tracker is open."
+    },
+    "toc": [
+      {
+        "anchor": "install",
+        "label": "Install"
+      },
+      {
+        "anchor": "connect",
+        "label": "Helper connection"
+      },
+      {
+        "anchor": "model",
+        "label": "Model errors"
+      },
+      {
+        "anchor": "long-tasks",
+        "label": "Long tasks"
+      },
+      {
+        "anchor": "access",
+        "label": "Page access"
+      },
+      {
+        "anchor": "google",
+        "label": "Account sign-in"
+      },
+      {
+        "anchor": "uninstall",
+        "label": "Uninstall"
+      },
+      {
+        "anchor": "safety",
+        "label": "Best practices"
+      },
+      {
+        "anchor": "contact",
+        "label": "Contact"
+      }
+    ],
+    "introSummaryHtml": "<strong>Most fixes are one of three things:</strong> the helper is not running, the model endpoint is wrong, or the site has not been granted access yet. The panel tells you which one it is on the status line.",
+    "sections": [
+      {
+        "id": "install",
+        "heading": "Install & updates",
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Vicaro needs macOS 13.5 or later (Apple Silicon or Intel) or Windows 10/11 (x86_64 or arm64), plus Chrome 116 or later. Linux release tarballs are coming soon. Add the extension first; its setup tab opens automatically and shows the command for your OS."
+          },
+          {
+            "type": "cta",
+            "label": "Add Vicaro to Chrome",
+            "href": "https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok?utm_source=website&utm_medium=support"
+          },
+          {
+            "type": "p",
+            "html": "<strong>macOS:</strong> open Terminal and run:"
+          },
+          {
+            "type": "code",
+            "id": "support-install",
+            "code": "curl -fsSL \\\nhttps://vicaro.tech/install.sh \\\n| sh"
+          },
+          {
+            "type": "p",
+            "html": "<strong>Windows:</strong> download and run <a href=\"https://github.com/sandeshwar/vicaro-public/releases/latest/download/Vicaro-Setup-x86_64.exe\"><code>Vicaro-Setup-x86_64.exe</code></a> (or <a href=\"https://github.com/sandeshwar/vicaro-public/releases/latest/download/Vicaro-Setup-arm64.exe\"><code>Vicaro-Setup-arm64.exe</code></a> for ARM64), or open PowerShell (<code>Win+X</code> → Terminal / PowerShell) and run:"
+          },
+          {
+            "type": "code",
+            "id": "support-install-win",
+            "code": "irm https://vicaro.tech/install.ps1 | iex"
+          },
+          {
+            "type": "p",
+            "html": "On macOS it installs into <code>~/Applications</code>; on Windows into <code>%LOCALAPPDATA%\\Vicaro\\app</code> with a system tray icon, Start Menu shortcut, and login startup entry. Neither requires <code>sudo</code> or admin privileges. Next, sign in with Google or an email magic link in the setup tab to connect your browser automatically."
+          },
+          {
+            "type": "p",
+            "html": "From version 1.5.0 onward (1.5.1+ on Windows), Vicaro Helper checks GitHub Releases automatically, verifies the SHA-256 checksum, and installs helper updates in place without touching your chats or settings. Open the menu bar or system tray icon to <strong>Check for updates…</strong> or toggle <strong>Auto-update: On (Pause)</strong> / <strong>Auto-update: Paused (Resume)</strong> anytime."
+          },
+          {
+            "type": "callout",
+            "html": "Note on OS verification: on macOS, the helper is not yet notarized, so <code>curl</code> avoids Gatekeeper quarantine. On Windows, you can install via the <code>.exe</code> installer or via <code>install.ps1</code> in PowerShell (which verifies the zip SHA-256 directly)."
+          },
+          {
+            "type": "p",
+            "html": "If the setup tab is closed, open <code>chrome://extensions</code>, choose <strong>Details</strong> for Vicaro, then <strong>Extension options</strong>."
+          },
+          {
+            "type": "p",
+            "html": "<strong>Want the newest extension build?</strong> The Chrome Web Store can trail the latest release while a new version is in review. For the newest extension:"
+          },
+          {
+            "type": "ol",
+            "items": [
+              "Download <a href=\"https://github.com/sandeshwar/vicaro-public/releases/latest/download/Vicaro-extension.zip\"><code>Vicaro-extension.zip</code></a> from the latest GitHub release (<a href=\"https://github.com/sandeshwar/vicaro-public/releases/latest\">release notes</a>).",
+              "Unzip it.",
+              "Open <code>chrome://extensions</code> and turn on Developer mode.",
+              "Click <strong>Load unpacked</strong> and choose the unzipped folder.",
+              "Sign in in the new extension to connect it to your helper."
+            ]
+          },
+          {
+            "type": "p",
+            "html": "Unpacked builds do not update themselves, so download the zip again for each release. Use either the store version or the zip, not both. Your model settings and chats live in the helper, so switching keeps them."
+          }
+        ]
+      },
+      {
+        "id": "connect",
+        "heading": "Helper connection",
+        "blocks": [
+          {
+            "type": "p",
+            "html": "The panel talks to the helper over loopback, by default at <code>ws://127.0.0.1:8792/chrome</code>. If the panel says it cannot reach the helper:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "Check that the Vicaro Helper icon is running in the menu bar (macOS) or system tray (Windows). If it is not, open Vicaro Helper from Applications or the Start Menu.",
+              "Open Settings, Helper in the panel and confirm the address. Use Save & reconnect after the helper starts.",
+              "If the panel asks you to sign in, sign in with Google or an email magic link using the same account linked to Vicaro Helper.",
+              "If this is the first time claiming this computer's helper from Chrome, click <strong>Allow</strong> on the one-time Vicaro Helper confirmation prompt. Any additional browser signed into the same account connects automatically with no pairing code."
+            ]
+          },
+          {
+            "type": "callout",
+            "html": "If Chrome's console shows <code>WebSocket connection to 'ws://127.0.0.1:8792/chrome' failed: HTTP Authentication failed</code> on a new browser, the helper is refusing an unauthenticated socket - not failing to start. Sign in from the side panel or setup tab and the message stops once the browser enrolls."
+          },
+          {
+            "type": "p",
+            "html": "The helper binds to loopback only in this build. It is not reachable from another machine; keep the panel on the same computer as the helper."
+          }
+        ]
+      },
+      {
+        "id": "model",
+        "heading": "Model errors",
+        "blocks": [
+          {
+            "type": "p",
+            "html": "The helper does not ship a model. Open Settings, Model and point it at an OpenAI-compatible endpoint. This can be a local server such as Ollama, LM Studio, mlx or vLLM, or a hosted provider you already use."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "Include <code>/v1</code> in the base URL if your server expects it. For Ollama the common base is <code>http://127.0.0.1:11434</code>.",
+              "For a model on another machine on your network, use its private address (for example <code>http://192.168.1.40:11434/v1</code>) and start Ollama with <code>OLLAMA_HOST=0.0.0.0:11434</code>. Plain HTTP is allowed for loopback, private and link-local addresses; public hosts must use HTTPS.",
+              "Use Fetch models to check that the helper can reach the endpoint and read its model list.",
+              "A 401 or 403 means the API key is missing or wrong. A timeout usually means the helper and the model are on different networks, or a local model is still reading a large prompt. The helper waits up to five minutes for local endpoints; retry once the model server is idle.",
+              "Context errors mean the model window is smaller than the conversation. Lower the context budget in Settings, Model, Advanced."
+            ]
+          },
+          {
+            "type": "p",
+            "html": "If the provider returns 429 or an overload message, the endpoint is rate limiting you. Wait or switch models. The panel keeps the failed turn so you can retry."
+          }
+        ]
+      },
+      {
+        "id": "long-tasks",
+        "heading": "Long tasks",
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Vicaro is built for work that runs longer than one exchange. A turn has no fixed message or step limit; it continues until it finishes, you stop it, or it hits a real blocker."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "Above roughly 70% of the model window, the model can ask Vicaro to fold older work into a written handoff for itself when that context is no longer useful. Vicaro also compacts automatically near the window limit. The handoff keeps the goal, constraints, decisions, current page state, evidence and open steps.",
+              "Recent messages stay exact. Older messages are summarized, and the full transcript remains in the encrypted local store.",
+              "The compacted checkpoint survives a helper restart, so a long task can resume after the helper is reopened.",
+              "If a model call fails before producing output, Vicaro retries it twice. An unknown tool or malformed arguments are returned to the model so it can correct itself instead of ending the turn."
+            ]
+          },
+          {
+            "type": "p",
+            "html": "The model window and the 64 MB model request body limit (plus the 2 MB WebSocket frame cap) are physical limits; Vicaro compacts before it reaches them. A very large single prompt or screenshot can still be rejected by the model provider."
+          }
+        ]
+      },
+      {
+        "id": "access",
+        "heading": "Page access",
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Vicaro has no broad host permission at install. It asks for a site the first time a task needs it, and the grant is visible in Chrome."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "If the panel says the page is not available, grant access for that site when prompted, or check Settings, Access.",
+              "To revoke access, open <code>chrome://extensions</code>, open Vicaro, and change Site access. You can also remove the optional permissions there.",
+              "Chrome blocks extensions on <code>chrome://</code> pages and on the Chrome Web Store itself. That is a Chrome rule, not a Vicaro setting.",
+              "Deep control (debugger) is declared at install because Chrome does not allow it to be optional. It attaches only while a task needs it."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "google",
+        "heading": "Account sign-in",
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Signing in with Google or an email magic link connects your Chrome profiles, local web workspace, and future devices to your helper automatically without pairing codes. It does not upload chats, pages, or memories."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "<strong>Two ways to link a new computer:</strong> choose <strong>Sign in to Vicaro…</strong> in the menu bar / system tray (or the local web UI), or sign in from Chrome first and approve the one-time confirmation dialog on your computer.",
+              "<strong>Email magic link:</strong> open the emailed sign-in link on the computer where Vicaro Helper is running. If it opens in another browser instead of Chrome, confirm your email address if prompted; the helper still completes sign-in and connects Chrome automatically.",
+              "<strong>Adding another browser profile:</strong> if Vicaro Helper is already signed in on this computer, click <strong>Request approval in Vicaro Helper</strong> on the setup tab and approve the local prompt without signing in again.",
+              "<strong>Wrong account or mismatch:</strong> only one account owns a helper at a time. Sign in with the matching account, or choose <strong>Sign out…</strong> in the menu bar / system tray (or <strong>Switch helper account</strong> in Settings, General, Account) to switch.",
+              "<strong>Revoking a browser:</strong> open the menu bar / system tray or the web UI Connections page and click <strong>Revoke</strong> next to any device to disconnect it immediately."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "uninstall",
+        "heading": "Uninstall",
+        "blocks": [
+          {
+            "type": "p",
+            "html": "On macOS, choose <strong>Uninstall Vicaro Helper</strong> from the menu bar; on Windows, choose <strong>Uninstall</strong> from the system tray menu or run <code>vicaro-helper uninstall</code> in PowerShell. Your chats, memories, settings, model configuration and account link stay in <code>~/Library/Application Support/Vicaro</code> (macOS) or <code>%LOCALAPPDATA%\\Vicaro\\helper</code> (Windows), so a reinstall finds them intact."
+          },
+          {
+            "type": "p",
+            "html": "To remove the extension too, open <code>chrome://extensions</code> and remove Vicaro there. The helper never deletes your data folder during uninstall."
+          }
+        ]
+      },
+      {
+        "id": "safety",
+        "heading": "Best practices",
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Vicaro runs directly in your browser and local tools. A few simple habits keep your workflows predictable and easy to verify:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "Start new workflows in Read only or Ask first. You can switch modes anytime in Settings, Access, Autonomy.",
+              "Review the exact click target, form value, file path, or shell command on approval cards before allowing a write.",
+              "Keep Ask first enabled on billing, account settings, or other irreversible pages.",
+              "Grant page access per site and keep separate workspaces for personal, client, and production work."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "contact",
+        "heading": "Contact",
+        "blocks": [
+          {
+            "type": "contactBand",
+            "heading": "Still stuck?",
+            "body": "Open an issue with the version, the panel message, and what you tried. Do not paste page content, tokens or API keys.",
+            "ctas": [
+              {
+                "label": "Open an issue",
+                "href": "https://github.com/sandeshwar/vicaro-public/issues"
+              },
+              {
+                "label": "Email",
+                "href": "mailto:hello@creativeducks.com"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "uninstall": {
+    "hero": {
+      "eyebrow": "Exit feedback / Vicaro",
+      "heading": "Sorry to see you go.",
+      "lede": "No tracking ran when you removed the extension. If something blocked setup or broke on a page, pick the closest reason below to send quick feedback — it helps us fix the sharpest edges fast."
+    },
+    "tocHeading": "Quick links",
+    "toc": [
+      {
+        "anchor": "feedback",
+        "label": "Pick a reason"
+      },
+      {
+        "anchor": "cleanup",
+        "label": "Remove helper app"
+      },
+      {
+        "anchor": "reinstall",
+        "label": "Reinstall"
+      }
+    ],
+    "feedbackIntroHtml": "<strong>1-click feedback (optional).</strong> Clicking a reason opens a pre-filled GitHub issue you can edit before submitting, or email <a href=\"mailto:hello@creativeducks.com?subject=Vicaro%20uninstall%20feedback\">hello@creativeducks.com</a> directly.",
+    "reasonsHeading": "What got in the way?",
+    "reasons": [
+      {
+        "title": "Helper setup or Terminal install friction",
+        "descriptionHtml": "expected an extension-only install or hit an issue installing/pairing Vicaro Helper. See <a href=\"support.html#install\">Install support</a> if you want to retry.",
+        "href": "https://github.com/sandeshwar/vicaro-public/issues/new?title=Uninstall+feedback%3A+Helper+setup+%2F+Terminal+install+friction&body=OS%3A%0AChrome+version%3A%0AWhat+happened+during+helper+install+or+pairing%3A%0A"
+      },
+      {
+        "title": "Connecting a local or cloud AI model",
+        "descriptionHtml": "endpoint URL, preset, API key, or slow responses on a local model.",
+        "href": "https://github.com/sandeshwar/vicaro-public/issues/new?title=Uninstall+feedback%3A+Connecting+a+local+or+cloud+AI+model&body=Provider+%28Ollama%2C+LM+Studio%2C+OpenAI%2C+etc.%29%3A%0AModel%3A%0AError+or+friction+seen%3A%0A"
+      },
+      {
+        "title": "Bug or broken site action",
+        "descriptionHtml": "page capture, click/fill action, or side-panel error.",
+        "href": "https://github.com/sandeshwar/vicaro-public/issues/new?title=Uninstall+feedback%3A+Bug+or+broken+site+action&body=Site+URL%3A%0AWhat+you+asked+Vicaro+to+do%3A%0AWhat+went+wrong%3A%0A"
+      },
+      {
+        "title": "Missing feature or didn’t fit workflow",
+        "descriptionHtml": "tell us what job you wanted automated.",
+        "href": "https://github.com/sandeshwar/vicaro-public/issues/new?title=Uninstall+feedback%3A+Missing+feature+%2F+workflow+fit&body=What+workflow+you+wanted+to+automate%3A%0AWhat+was+missing%3A%0A"
+      }
+    ],
+    "cleanup": {
+      "heading": "Also want to remove Vicaro Helper?",
+      "bodyHtml": "Removing the Chrome extension leaves the local Vicaro Helper app installed on your computer so your local chats and settings are never wiped unexpectedly. If you want to uninstall the helper too, follow the OS steps on <a href=\"support.html#uninstall\">Support → Uninstall</a>."
+    },
+    "reinstall": {
+      "heading": "Changed your mind?",
+      "body": "Your local model presets and chats stay intact if the helper is still installed.",
+      "cta": "Reinstall from Chrome Web Store"
+    }
+  },
+  "auth": {
+    "default": {
+      "title": "Sign in to Vicaro",
+      "sub": "Use the same account across your browsers, local web workspace, and devices. Your chats and page data stay on your machine.",
+      "googleCta": "Continue with Google",
+      "divider": "or",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "you@example.com",
+      "emailCta": "Email me a sign-in link",
+      "emailCtaSending": "Sending link…",
+      "emailCtaResend": "Resend sign-in link",
+      "confirmEmailLabel": "Confirm your email address",
+      "confirmEmailPlaceholder": "you@example.com",
+      "confirmCta": "Complete sign-in",
+      "confirmCtaVerifying": "Verifying…",
+      "footHtml": "Only your account identity is verified through Firebase Authentication. <a href=\"/privacy.html\" target=\"_blank\" rel=\"noreferrer\">Privacy policy</a>"
+    },
+    "messages": {
+      "missingOrExpiredSession": "Sign-in session is missing or expired. Start sign-in again from Vicaro Helper or Chrome.",
+      "openFromHelperOrExtension": "Open sign-in from Vicaro Helper or the Vicaro Chrome extension.",
+      "mobileTitle": "Open on your Mac",
+      "mobileSub": "Vicaro Helper runs locally on your Mac right now.",
+      "mobileNotice": "Open this sign-in link on the Mac where Vicaro Helper is running.",
+      "returningTitle": "Returning to Vicaro…",
+      "returningSub": "Completing sign-in with your local Vicaro Helper.",
+      "signedInAs": "Signed in as {email}. Redirecting…",
+      "signedInFallbackEmail": "your account",
+      "verifyingLinkTitle": "Verifying sign-in link…",
+      "completingSignInFor": "Completing sign-in for {email}.",
+      "confirmYourEmailTitle": "Confirm your email",
+      "confirmYourEmailSub": "Because this link opened in a different browser, confirm your email address to finish signing in.",
+      "linkSentTo": "Sign-in link sent to {email}. Open it on this Mac to finish signing in.",
+      "verifyLinkFailed": "Could not verify the sign-in link. Request a fresh link.",
+      "googleSignInFailed": "Google sign-in failed. Try again.",
+      "googleCancelledOrFailed": "Google sign-in was cancelled or failed.",
+      "sendLinkFailed": "Could not send sign-in link. Check the email and try again."
+    },
+    "knownWordingNote": "Auth copy says 'Mac' throughout (mobile/returning/link-sent states) even though the product also supports Windows. Preserved verbatim from the live page; fix here once, both designs inherit it."
+  },
+  "future": {
+    "heading": "Command Center",
+    "statusNextRelease": "Next release",
+    "statusRoadmap": "On the roadmap",
+    "note": "Status key: Capture Inbox and Workspaces are built in the current development build ahead of the next public release. Phases 3–7 and the surfaces below are roadmap direction, not shipped features.",
+    "workspaces": {
+      "heading": "Workspaces & Memory",
+      "sub": "One hub, strict partitions. Personal life, business entities, products and client accounts never bleed data, credentials or brand voices — Executive Mode spans them all by default.",
+      "activateCta": "Make active",
+      "activeLabel": "Active",
+      "list": [
+        {
+          "id": "executive",
+          "name": "Executive (All)",
+          "kind": "Executive Mode",
+          "description": "The default view. Cross-project briefings and delegation without picking a workspace first.",
+          "privacyLine": "Spans non-strict workspaces",
+          "mountsLine": "Global resources only"
+        },
+        {
+          "id": "personal",
+          "name": "Personal",
+          "kind": "Workspace",
+          "description": "Day-1 default, created automatically. Your personal life, preferences and decisions.",
+          "privacyLine": "Workspace-scoped by default",
+          "mountsLine": "Personal folders, skills and memory"
+        },
+        {
+          "id": "exampleco",
+          "name": "ExampleCo",
+          "kind": "Business entity",
+          "description": "Company context, brand voice and launch work for ExampleCo.",
+          "privacyLine": "Credentials scoped to this workspace",
+          "mountsLine": "ExampleCo folders, MCP servers and shared collections"
+        },
+        {
+          "id": "product",
+          "name": "Product Alpha",
+          "kind": "Product",
+          "description": "Product decisions, roadmap notes and release work for Product Alpha.",
+          "privacyLine": "Workspace-scoped by default",
+          "mountsLine": "Product repo, docs and shared knowledge collections"
+        },
+        {
+          "id": "client",
+          "name": "Client: Acme",
+          "kind": "Client account",
+          "description": "Client work behind a strict isolation wall (NDA).",
+          "privacyLine": "Local-only / NDA — never fails over to cloud APIs",
+          "mountsLine": "Private mounts only",
+          "strictIsolation": true
+        }
+      ],
+      "memoryHeading": "Memory inspector",
+      "memorySub": "Hybrid retrieval — bi-temporal graph, keyword and vector signals, always scoped to the active workspace. Executive Mode never recalls strict-isolation facts.",
+      "recallPlaceholder": "Ask what Vicaro remembers…",
+      "recallCta": "Recall",
+      "memoryFacts": [
+        { "workspaceId": "personal", "fact": "Prefers the daily briefing before 9am." },
+        { "workspaceId": "personal", "fact": "Launch kit lives in ~/launch-kit." },
+        { "workspaceId": "exampleco", "fact": "ExampleCo launches Product Alpha in Q3. Brand voice: plain-spoken, no hype." },
+        { "workspaceId": "product", "fact": "Product Alpha pricing page ships after legal review." },
+        { "workspaceId": "client", "fact": "Client: Acme contract value stays under NDA and never leaves this workspace.", "strictIsolation": true }
+      ]
+    },
+    "capture": {
+      "heading": "Capture Inbox",
+      "sub": "Messy input in, structured work out. Voice notes, brain-dumps, screenshots, forwarded emails and web highlights land here and are triaged into workspace-scoped drafts.",
+      "inputLabel": "Capture something",
+      "inputPlaceholder": "Drop a brain-dump… e.g. remind me to book flights and remember the 9am preference",
+      "captureCta": "Capture",
+      "samplesHeading": "Try a sample capture",
+      "triageHeading": "Triage — drafts waiting for you",
+      "confirmCta": "Confirm",
+      "capturedHeading": "Confirmed",
+      "emptyCaptured": "Nothing confirmed yet.",
+      "types": {
+        "task": "Task",
+        "project": "Project",
+        "memory": "Memory update",
+        "calendar": "Calendar block"
+      },
+      "samples": [
+        {
+          "kind": "Voice note",
+          "title": "Brain-dump from the car",
+          "body": "Remind me to book flights for the ExampleCo launch and remember Dan prefers morning calls."
+        },
+        {
+          "kind": "Screenshot",
+          "title": "Pricing page changed",
+          "body": "Screenshot of the pricing page — save what changed versus last week."
+        },
+        {
+          "kind": "Web highlight",
+          "title": "From the concept notes",
+          "body": "Highlight: long tasks fold older work into a handoff above 70% of the model window."
+        },
+        {
+          "kind": "Forwarded email",
+          "title": "Priya needs a brief",
+          "body": "Forwarded email: Priya asked for a follow-up brief on the Acme proposal by Friday."
+        }
+      ]
+    },
+    "agents": {
+      "heading": "Agents & Departments",
+      "sub": "A chief of staff coordinates department leads and specialist workers, resolves dependencies, and runs internal QA before anything is marked done.",
+      "chief": {
+        "name": "Chief of Staff",
+        "description": "Owns the plan across teams, resolves priority conflicts, and packages high-stakes decisions into one approval summary."
+      },
+      "departments": [
+        {
+          "name": "Research",
+          "lead": { "name": "Research Lead", "description": "Breaks questions into sourced investigations." },
+          "workers": [
+            { "name": "Researcher", "description": "Gathers evidence across tabs, files and the web." },
+            { "name": "Analyst", "description": "Compares options and prices the trade-offs." }
+          ]
+        },
+        {
+          "name": "Engineering",
+          "lead": { "name": "Engineering Lead", "description": "Plans deploys and code changes with rollback points." },
+          "workers": [
+            { "name": "Engineer", "description": "Ships scoped changes behind approvals." }
+          ]
+        },
+        {
+          "name": "Content",
+          "lead": { "name": "Content Lead", "description": "Holds the brand voice for each workspace." },
+          "workers": [
+            { "name": "Copywriter", "description": "Drafts briefs and posts for QA, never straight to publish." }
+          ]
+        }
+      ],
+      "qaLine": "QA loop: every worker output is checked against the workspace brand guidelines and objective criteria — bounded retries, then a two-option card for you. Worker → Dept Lead → Chief of Staff → you."
+    },
+    "monitors": {
+      "heading": "Monitors",
+      "sub": "Event-driven watchers over inboxes, calendars, repositories and web signals. New monitors prove themselves in Shadow Mode — logging what they would do — before they ever act live.",
+      "shadowLabel": "Shadow Mode (dry-run)",
+      "liveNote": "Live monitoring arrives with this phase. Until then, Shadow Mode shows exactly what would happen.",
+      "items": [
+        {
+          "name": "Inbox watcher",
+          "source": "Inbox",
+          "description": "Flags threads that actually need a reply and drafts them.",
+          "shadowLog": "Shadow: would flag 3 threads for a reply, draft 1 — nothing sent."
+        },
+        {
+          "name": "Calendar guard",
+          "source": "Calendar",
+          "description": "Watches for double-bookings across personal and client workspaces.",
+          "shadowLog": "Shadow: would move the 2pm design review — opaque free/busy only, no titles shared."
+        },
+        {
+          "name": "Repo watcher",
+          "source": "Repositories",
+          "description": "Watches CI and pull requests on the team's repos.",
+          "shadowLog": "Shadow: would open the failing CI log and start a triage task."
+        },
+        {
+          "name": "Web signals",
+          "source": "Web",
+          "description": "Watches pricing and competitor pages you care about.",
+          "shadowLog": "Shadow: would report a price change on 2 tracked pages."
+        }
+      ]
+    },
+    "costs": {
+      "heading": "Costs & Budgets",
+      "sub": "One ledger for model tokens and paid APIs, with hard daily caps, virtual-card limits and a circuit breaker that trips at abnormal burn — local work keeps running, paid calls pause.",
+      "capLabel": "Daily cap",
+      "ledgerHeading": "Today so far",
+      "anomalyBadge": "Circuit breaker armed",
+      "withinLine": "Within budget — background work keeps its priority share.",
+      "nearLine": "Approaching the cap — background (P2/P3) work yields first; interactive work stays instant.",
+      "overLine": "Cap reached — paid calls pause at the circuit breaker. Local models keep working.",
+      "ledger": [
+        { "label": "Hosted model API", "amount": "$12.40", "pct": 80 },
+        { "label": "Paid APIs (search, maps)", "amount": "$3.15", "pct": 20 },
+        { "label": "Local models (Ollama / mlx)", "amount": "$0.00", "pct": 2 }
+      ]
+    },
+    "briefing": {
+      "heading": "Daily Briefing",
+      "sub": "One cross-workspace briefing to start the day — priorities, risks, approvals and next steps — synthesized without bleeding private details between workspaces.",
+      "todayLabel": "Today",
+      "prioritiesHeading": "Priorities",
+      "priorities": [
+        "Approve 2 publishing drafts for ExampleCo.",
+        "Review the Acme sequencing before Friday's brief to Priya."
+      ],
+      "risksHeading": "Risks worth a look",
+      "risks": [
+        "One monitor is burning API budget at 3× baseline.",
+        "Client: Acme follow-up is still waiting on its draft."
+      ],
+      "approvalsLine": "2 approvals are waiting in Needs you.",
+      "approvalsCta": "Open Needs you",
+      "nextStepsHeading": "Suggested next steps",
+      "nextSteps": [
+        "Send the follow-up brief to Priya.",
+        "Book launch flights off-peak, then confirm the calendar hold."
+      ]
+    },
+    "roadmap": {
+      "heading": "Roadmap — Command Center",
+      "sub": "What ships next, in the order it is being built. The dashed windows are future phases — nothing here is claimed as already shipped.",
+      "phases": [
+        {
+          "phase": "Phase 3",
+          "title": "Departments, QA loops & priority scheduler",
+          "body": "Matrix-shared agent roles (Researcher, Analyst, Copywriter, Engineer) under a Chief of Staff, brand QA loops with bounded retries, and a QoS P0–P3 scheduler so background work never slows live chat.",
+          "windowId": "agents"
+        },
+        {
+          "phase": "Phase 4",
+          "title": "24/7 monitors, connectors & shadow mode",
+          "body": "Event monitors over inboxes, calendars, repos and web signals; workspace-scoped OAuth/API connectors; dry-run Shadow Mode and charter bootstrapping behind one approval card.",
+          "windowId": "monitors"
+        },
+        {
+          "phase": "Phase 5",
+          "title": "Governance plane: approvals, traces, rollback & billing",
+          "body": "Needs You inbox by urgency lane, causal trace from memory to receipt, one-click native undo separated from compensating workflows, and the unified cost ledger with circuit breakers.",
+          "windowId": "costs"
+        },
+        {
+          "phase": "Phase 6",
+          "title": "Daily briefings & the growth engine",
+          "body": "Cross-entity executive briefings, an opaque free/busy calendar bridge, a self-reflection ledger, and OKR-anchored growth proposals that challenge low-leverage habits.",
+          "windowId": "briefing"
+        },
+        {
+          "phase": "Phase 7",
+          "title": "Hub + Edge 24/7 topology, native desktop & mobile",
+          "body": "The same helper split into an always-on core Hub plus outbound mTLS/WSS Edge Nodes (laptop, Chrome, local GPU, mobile) — zero inbound ports, offsite encrypted backups, and one-click approvals from anywhere.",
+          "windowId": null
+        }
+      ],
+      "surfacesHeading": "Surfaces",
+      "surfaces": [
+        {
+          "name": "Native desktop companion",
+          "status": "Tray shipped · companion on the roadmap",
+          "body": "Global capture shortcuts, ambient app awareness and OS alerts around the shipped menu-bar/tray shell."
+        },
+        {
+          "name": "Mobile app",
+          "status": "On the roadmap",
+          "body": "Voice and text brain-dumps, shared content, daily briefings, risk alerts and one-click approvals away from the desk — over the authenticated hub relay, never an exposed loopback port."
+        },
+        {
+          "name": "Plugin ecosystem",
+          "status": "MCP & skills shipped · WASM/sidecar plugins on the roadmap",
+          "body": "Isolated plugins with explicit grants and revoke-anytime lifecycle, complementing today's MCP bridge and ClawHub skills."
+        }
+      ]
+    }
+  },
+  "llms": {
+    "heading": "Vicaro",
+    "summary": "Vicaro is one self-hosted personal assistant running on your own machine (macOS or Windows), powered by the model you choose. Today it spans Chrome's side panel, a local web console (approvals inbox, delegated tasks, background schedules, audit log, skills), opt-in local file and shell tools, and two-way MCP integration, with dedicated desktop, mobile, and plugin experiences on the roadmap.",
+    "keyFacts": [
+      "Category: self-hosted personal AI assistant and browser agent ecosystem.",
+      "Platform: macOS 13.5+ (Apple Silicon and Intel) and Windows 10/11 (x86_64 and arm64); Chrome 116 or newer. Linux tarballs coming soon.",
+      "Model: any local OpenAI-compatible server (Ollama, LM Studio, mlx, vLLM) or a hosted endpoint. No default provider and no fallback.",
+      "Pricing: free (bring your own model).",
+      "Account: sign-in with Google or an email magic link (via Firebase Authentication) connects your browsers and local web console automatically without pairing codes; extra browser profiles on an already signed-in computer can also use one-click approval in Vicaro Helper. No chats, pages or memories are sent to Google or Firebase.",
+      "Data: page content and tool results go to the model endpoint the user configures. Chat, tasks and memories stay encrypted locally on the user's machine. No analytics or telemetry.",
+      "Access: page access is granted per site. Five autonomy modes (Read only, Ask first, Light touch, Full auto, Super) with exact-argument approval cards that cancel automatically if the page changes during review.",
+      "Source: closed source. The helper is self-hosted.",
+      "Updates: Vicaro Helper checks GitHub Releases and installs SHA-256 verified updates automatically (pause/resume anytime from the menu bar or system tray). Chrome Web Store updates the extension automatically.",
+      "Web console: the helper includes a local web console (Open web UI from the menu bar, system tray, onboarding page, or side panel) with an approvals inbox, delegated tasks and recurring schedules, saved chats, the activity audit with JSONL export, tools, skills, Official MCP Registry / external stdio and Streamable HTTP MCP servers, connections, models and autonomy settings.",
+      "MCP: two-way MCP support. Helper ships vicaro-mcp for Antigravity, Claude Code, Claude Desktop, Cursor, Codex CLI, Grok Build, VS Code, Devin, and opencode, and connects external stdio or Streamable HTTP MCP servers straight into Vicaro.",
+      "Version: helper 1.5.4.1; Chrome extension 1.5.4.1.",
+      "Chrome Web Store: live at https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok."
+    ],
+    "note": "llms.txt 'Pages', 'Install', 'Best practices' and 'Contact' sections restate copy that already lives under home/support/privacy above; only the summary and key facts (unique wording) are duplicated here."
+  }
+}
