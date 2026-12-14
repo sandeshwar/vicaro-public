@@ -143,11 +143,11 @@
         <div class="code"><div class="code-bar"><button class="copy" type="button" aria-live="polite" data-copy="support-install">COPY</button></div><code id="support-install" class="multiline">curl -fsSL \
 https://vicaro.tech/install.sh \
 | sh</code></div>
-        <p style="margin-top:14px"><strong>Windows:</strong> open PowerShell (<span class="mono">Win+X</span> → Terminal / PowerShell) and run:</p>
+        <p style="margin-top:14px"><strong>Windows:</strong> download and run <a href="https://github.com/sandeshwar/vicaro-public/releases/latest/download/Vicaro-Setup-x86_64.exe"><span class="mono">Vicaro-Setup-x86_64.exe</span></a> (or <a href="https://github.com/sandeshwar/vicaro-public/releases/latest/download/Vicaro-Setup-arm64.exe"><span class="mono">Vicaro-Setup-arm64.exe</span></a> for ARM64), or open PowerShell (<span class="mono">Win+X</span> → Terminal / PowerShell) and run:</p>
         <div class="code"><div class="code-bar"><button class="copy" type="button" aria-live="polite" data-copy="support-install-win">COPY</button></div><code id="support-install-win">irm https://vicaro.tech/install.ps1 | iex</code></div>
         <p style="margin-top:14px">On macOS it installs into <span class="mono">~/Applications</span>; on Windows into <span class="mono">%LOCALAPPDATA%\Vicaro\app</span> with a system tray icon, Start Menu shortcut, and login startup entry. Neither requires <span class="mono">sudo</span> or admin privileges. Next, sign in with Google or an email magic link in the setup tab to connect your browser automatically.</p>
         <p>From version 1.5.0 onward (1.5.1+ on Windows), Vicaro Helper checks GitHub Releases automatically, verifies the SHA-256 checksum, and installs helper updates in place without touching your chats or settings. Open the menu bar or system tray icon to <strong>Check for updates…</strong> or toggle <strong>Auto-update: On (Pause)</strong> / <strong>Auto-update: Paused (Resume)</strong> anytime.</p>
-        <div class="callout">Why Terminal / PowerShell? The helper is not yet notarized on macOS or Authenticode-signed on Windows. On macOS, a browser download triggers Gatekeeper whereas <span class="mono">curl</span> does not set quarantine; on Windows, <span class="mono">install.ps1</span> verifies the zip's SHA-256 and sets up the tray and <span class="mono">vicaro://</span> handler with no admin prompt.</div>
+        <div class="callout">Note on OS verification: on macOS, the helper is not yet notarized, so <span class="mono">curl</span> avoids Gatekeeper quarantine. On Windows, the <span class="mono">.exe</span> installer is not yet Authenticode-signed — if Windows SmartScreen appears, choose <strong>More info &rarr; Run anyway</strong> (and optionally verify its <span class="mono">.sha256</span> on GitHub Releases), or use <span class="mono">install.ps1</span> in PowerShell (which verifies the zip SHA-256 directly and works even when Windows 11 Smart App Control blocks unsigned installers).</div>
         <p>If the setup tab is closed, open <span class="mono">chrome://extensions</span>, choose <strong>Details</strong> for Vicaro, then <strong>Extension options</strong>.</p>
         <p style="margin-top:18px"><strong>Want the newest extension build?</strong> The Chrome Web Store can trail the latest release while a new version is in review. For the newest extension:</p>
         <ol>
@@ -223,7 +223,7 @@ https://vicaro.tech/install.sh \
 
       <section id="uninstall">
         <h2>Uninstall</h2>
-        <p>On macOS, choose <strong>Uninstall Vicaro Helper</strong> from the menu bar; on Windows, choose <strong>Uninstall</strong> from the system tray menu or run <span class="mono">vicaro-helper uninstall</span> in PowerShell. Your chats, memories, settings, model configuration and account link stay in <span class="mono">~/Library/Application Support/Vicaro</span> (macOS) or <span class="mono">%LOCALAPPDATA%\Vicaro\helper</span> (Windows), so a reinstall finds them intact.</p>
+        <p>On macOS, choose <strong>Uninstall Vicaro Helper</strong> from the menu bar; on Windows, choose <strong>Uninstall Vicaro Helper…</strong> from the system tray menu, remove <strong>Vicaro Helper</strong> from <strong>Windows Settings &rarr; Installed apps</strong>, or run <span class="mono">vicaro-helper uninstall</span> in PowerShell. Your chats, memories, settings, model configuration and account link stay in <span class="mono">~/Library/Application Support/Vicaro</span> (macOS) or <span class="mono">%LOCALAPPDATA%\Vicaro\helper</span> (Windows), so a reinstall finds them intact.</p>
         <p>To remove the extension too, open <span class="mono">chrome://extensions</span> and remove Vicaro there. The helper never deletes your data folder during uninstall.</p>
       </section>
 
@@ -290,7 +290,7 @@ https://vicaro.tech/install.sh \
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Vicaro. Built by Creative Ducks.</span>
-      <span class="fine">Vicaro 1.5.4.1 &middot; macOS 13.5+ &amp; Windows 10/11 &middot; Chrome 116+</span>
+      <span class="fine">Vicaro 1.5.4.2 &middot; macOS 13.5+ &amp; Windows 10/11 &middot; Chrome 116+</span>
     </div>
   </div>
 </footer>

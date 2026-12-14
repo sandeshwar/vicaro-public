@@ -1,0 +1,28 @@
+{
+  "name": "vicaro-landing",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Vicaro marketing landing page. React + Motion, built with Vite. Copy lives in ../lang/en.json (landing namespace).",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/prerender.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "deploy:dry": "npm run build && node scripts/deploy-gh-pages.mjs --dry-run",
+    "deploy": "npm run build && node scripts/deploy-gh-pages.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^1.91.0",
+    "motion": "^15.0.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

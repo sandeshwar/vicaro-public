@@ -1,47 +1,43 @@
 # Vicaro
 
-> Vicaro is one self-hosted personal assistant running on your own machine (macOS or Windows), powered by the model you choose. Today it spans Chrome's side panel, a local web console (approvals inbox, delegated tasks, background schedules, audit log, skills), opt-in local file and shell tools, and two-way MCP integration, with dedicated desktop, mobile, and plugin experiences on the roadmap.
+> Self-hosted autonomous personal assistant and operational command center on macOS and Windows. Runs your local web console, phone PWA, workspaces, watchers, briefings, local files, two-way MCP, and optional Chrome automation with your model. Free. Zero Vicaro cloud.
 
-## Key facts
+## Core Facts
 
-- Category: self-hosted personal AI assistant and browser agent ecosystem.
-- Platform: macOS 13.5+ (Apple Silicon and Intel) and Windows 10/11 (x86_64 and arm64); Chrome 116 or newer. Linux tarballs coming soon.
-- Model: any local OpenAI-compatible server (Ollama, LM Studio, mlx, vLLM) or a hosted endpoint. No default provider and no fallback.
-- Pricing: free (bring your own model).
-- Account: sign-in with Google or an email magic link (via Firebase Authentication) connects your browsers and local web console automatically without pairing codes; extra browser profiles on an already signed-in computer can also use one-click approval in Vicaro Helper. No chats, pages or memories are sent to Google or Firebase.
-- Data: page content and tool results go to the model endpoint the user configures. Chat, tasks and memories stay encrypted locally on the user's machine. No analytics or telemetry.
-- Access: page access is granted per site. Five autonomy modes (Read only, Ask first, Light touch, Full auto, Super) with exact-argument approval cards that cancel automatically if the page changes during review.
-- Source: closed source. The helper is self-hosted.
-- Updates: Vicaro Helper checks GitHub Releases and installs SHA-256 verified updates automatically (pause/resume anytime from the menu bar or system tray). Chrome Web Store updates the extension automatically.
-- Web console: the helper includes a local web console (Open web UI from the menu bar, system tray, onboarding page, or side panel) with an approvals inbox, delegated tasks and recurring schedules, saved chats, the activity audit with JSONL export, tools, skills, Official MCP Registry / external stdio and Streamable HTTP MCP servers, connections, models and autonomy settings.
-- MCP: two-way MCP support. Helper ships vicaro-mcp for Antigravity, Claude Code, Claude Desktop, Cursor, Codex CLI, Grok Build, VS Code, Devin, and opencode, and connects external stdio or Streamable HTTP MCP servers straight into Vicaro.
-- Version: helper 1.5.4.1; Chrome extension 1.5.4.1.
-- Chrome Web Store: live at https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok.
-
-## Pages
-
-- [Home](https://vicaro.tech/): product overview, screenshots and install steps.
-- [Support](https://vicaro.tech/support.html): helper connection, model errors, page access, account sign-in and best practices.
-- [Privacy](https://vicaro.tech/privacy.html): what the extension can see, where data goes and what is stored.
-- [GitHub releases](https://github.com/sandeshwar/vicaro-public/releases): macOS tarballs, Windows zips, SHA-256 checksums, and the development extension zip.
+- Category: Self-hosted personal AI assistant and operational command center (not just a Chrome extension).
+- Architecture: One local Rust hub (Vicaro Helper at 127.0.0.1:8792) owning encrypted SQLite state, isolated workspaces, hybrid memory, watchers, schedules, QoS compute classes, causal traces, and a SHA-256 hash-chained audit ledger.
+- Platforms: macOS 13.5+ (arm64, x86_64) and Windows 10/11 (x86_64, arm64). Linux packaging exists in repo; release tarballs pending.
+- Pricing: $0 (free to install). Bring your own model (local models via Ollama, LM Studio, mlx, or vLLM run free on your hardware; OpenAI-compatible cloud APIs bill directly through your chosen provider with zero Vicaro markup).
+- Licensing: Closed source, self-hosted.
+- Data Privacy: Zero Vicaro cloud relay for pages, files, or chats. Zero analytics or telemetry. Account sign-in (Google or passwordless email magic link via Firebase Authentication) verifies identity only to auto-pair local surfaces.
+- Honest Trade-offs: Runs locally while your computer is awake (does not run while laptop sleeps; logs exact sleep gaps and coalesces catch-up on wake). Uses explicit local policy and DOM-bound approvals rather than a trained vendor prompt-injection classifier.
 
 ## Install
 
-1. Add Vicaro from the Chrome Web Store: https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok (the store can trail a release in review; for the newest build, download Vicaro-extension.zip from https://github.com/sandeshwar/vicaro-public/releases/latest and load it unpacked - unpacked builds do not auto-update).
-2. Install the helper:
-   - macOS (Terminal): `curl -fsSL https://vicaro.tech/install.sh | sh`
-   - Windows (PowerShell): `irm https://vicaro.tech/install.ps1 | iex`
-3. Sign in with Google or an email magic link in the setup tab (or from Vicaro Helper in the menu bar / system tray), then configure the model in Settings.
+- macOS (Terminal): `curl -fsSL https://vicaro.tech/install.sh | sh`
+- Windows (PowerShell): `irm https://vicaro.tech/install.ps1 | iex`
+- Local Web Command Center: `http://127.0.0.1:8792` (opened from the macOS menu bar or Windows system tray).
+- Optional Chrome surface: https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok
 
-On macOS, the helper installs from Terminal because the app is ad-hoc signed and not notarized; a browser download would trigger macOS Gatekeeper. The supported install path uses no disk image.
+## Documentation
 
-## Best practices
+- [Documentation Hub](https://vicaro.tech/docs/): Full searchable operator manual.
+- [Architecture & Overview](https://vicaro.tech/docs/overview/): Vicaro is a self-hosted personal AI assistant and operational command center anchored by one local Rust helper on your machine. Every interface projects into that same hub.
+- [Quickstart & Installation](https://vicaro.tech/docs/quickstart/): Install Vicaro Helper in one command, open the local Command Center, connect your model, and pair optional surfaces.
+- [Models & QoS Scheduling](https://vicaro.tech/docs/models/): Bring any local or hosted OpenAI-compatible model with zero Vicaro markup, backed by P0 to P3 QoS scheduling so live chat never stalls.
+- [Workspaces, Memory & Charters](https://vicaro.tech/docs/workspaces/): Partition personal life, businesses, and clients behind hard boundaries with encrypted hybrid memory, Capture triage, and attenuated Charters.
+- [Watchers, Schedules & Briefings](https://vicaro.tech/docs/automation/): Durable Task DAGs, standing Watchers with honest sleep-gap coverage, and opt-in reconciled Daily Briefings.
+- [Autonomy, Needs You & Reversals](https://vicaro.tech/docs/governance/): Five explicit autonomy modes, three urgency lanes, DOM-bound exact-argument approvals, and evidence-backed connector reversals.
+- [Phone & Private-Network Access](https://vicaro.tech/docs/phone-access/): Install the Command Center as a PWA on your phone over private Wi-Fi or Tailscale HTTPS with zero Vicaro cloud relay and device-scoped approval authority.
+- [Two-Way MCP, Connectors & Skills](https://vicaro.tech/docs/mcp-skills/): Connect external MCP servers into Vicaro, expose Vicaro to 9 AI coding tools via vicaro-mcp, enforce workspace credential health, and install SHA-256 verified ClawHub skills.
+- [Audit Ledger, Traces & Health](https://vicaro.tech/docs/observability/): Verify what Vicaro actually did from recorded evidence: SHA-256 hash-chained decision audits, per-turn causal trace waterfalls, and a live subsystem health matrix.
+- [Optional Chrome Browser Surface](https://vicaro.tech/docs/chrome-surface/): Pair the Chrome extension whenever you want live browser perception and 75+ browser tools inside the Chrome profile you already use.
 
-Start new workflows in Read only or Ask first, review the exact action shown on approval cards before allowing writes, and keep Ask first enabled on billing or account settings pages. See the support best practices section for details.
+## Complete Reference & Support
 
-## Contact
-
-- Support: https://vicaro.tech/support.html
-- Issues: https://github.com/sandeshwar/vicaro-public/issues
-- Email: hello@creativeducks.com
-- Security reports: email hello@creativeducks.com privately. Do not open a public issue.
+- [Full Markdown Corpus for LLMs](https://vicaro.tech/llms-full.txt): Single-file complete documentation, trade-offs, and FAQ.
+- [Home](https://vicaro.tech/): Product overview, data sovereignty X-ray, comparison, and setup.
+- [Support](https://vicaro.tech/support.html): Troubleshooting helper connection, models, permissions, and uninstall.
+- [Privacy Policy](https://vicaro.tech/privacy.html): Exact data flow, permissions, and local storage details.
+- [GitHub Releases](https://github.com/sandeshwar/vicaro-public/releases): Release binaries and SHA-256 checksums.
+- Support & security contact: hello@creativeducks.com

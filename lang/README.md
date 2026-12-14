@@ -1,16 +1,18 @@
 # Shared website language file
 
 `en.json` is the single source of truth for every user-visible word on the
-Vicaro website. Two designs consume it:
+Vicaro website. Designs consume it:
 
 1. **Traditional** — the current live site (`index.html`, `privacy.html`,
    `support.html`, `uninstall.html`, `auth/index.html`).
-2. **Concept** — the new design being built from the mockup references
-   (hand-drawn paper aesthetic, file-tree sidebar, isometric illustration).
+2. **Landing** — the React + Motion app in the landing/ directory (built with Vite; it
+   imports this file at build time, see landing/src/content.ts). Its new
+   copy lives in the landing namespace; install steps, FAQ items, model
+   endpoints and footer are reused from the home/global keys.
 
 The designs may differ completely in layout, colour, type and imagery.
 They must never differ in wording. If a sentence changes, it changes
-here first, then both designs are re-rendered from it.
+here first, then every design is re-rendered from it.
 
 ## Files
 
@@ -18,12 +20,14 @@ here first, then both designs are re-rendered from it.
 |---|---|
 | `en.json` | All copy: meta/OG tags, nav, footer, homepage sections, replay/autonomy/model demo data, FAQ (+ panel widgets), Privacy, Support, Uninstall, Auth, and the unique wording from `llms.txt`. |
 | `check_lang.py` | Verifies `en.json` still covers every visible string in the HTML/JS sources. Run it after any copy or site change. |
+| `check_concept.py` | Verifies the landing app adds no unshared wording beyond `en.json` (allowlisted chrome/aria labels only). Run after any landing change. |
 | `README.md` | This file. |
 
 ## Usage
 
-Fetch the JSON and read by path. There is no build step today, so this
-snippet is the runtime pattern for the concept design:
+Fetch the JSON and read by path. The classic site is hand-written HTML; the
+landing app imports the JSON at build time (landing/src/content.ts). This
+snippet is the runtime pattern for any fetch-based consumer:
 
 ```js
 const lang = await fetch('/lang/en.json').then(r => r.json());
@@ -95,7 +99,7 @@ Legal/support pages are stored as ordered `sections[]` of
   — see `llms.note`.)
 - **Firebase config** in `auth/index.html` — credentials, not language.
 
-## Keeping both designs in sync
+## Keeping designs in sync
 
 The live traditional site is still hand-written static HTML (no build
 step, works without JavaScript, SEO-friendly). It does **not** yet read
@@ -104,12 +108,13 @@ and no-JS visitors. Until/unless a build step is adopted, sync is:
 
 1. Edit copy in `en.json` first.
 2. Apply the same edit to the traditional HTML/JS.
-3. Build the concept design from `en.json` keys (never hard-code strings
+3. Build the landing design from `en.json` keys (never hard-code strings
    that exist here — reference the key).
 4. Run the checker; it must pass before merging:
 
    ```sh
    python3 lang/check_lang.py
+   python3 lang/check_concept.py
    ```
 
    The checker re-extracts every visible text node, meta description,

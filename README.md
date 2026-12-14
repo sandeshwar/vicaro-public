@@ -76,7 +76,7 @@ or the zip, not both.
 curl -fsSL https://vicaro.tech/install.sh | sh
 ```
 
-**Windows** — open PowerShell (`Win+X` → Terminal / Windows PowerShell) and run:
+**Windows** — download and run [`Vicaro-Setup-x86_64.exe`](https://github.com/sandeshwar/vicaro-public/releases/latest/download/Vicaro-Setup-x86_64.exe) (or [`Vicaro-Setup-arm64.exe`](https://github.com/sandeshwar/vicaro-public/releases/latest/download/Vicaro-Setup-arm64.exe) on ARM64), or open PowerShell (`Win+X` → Terminal / Windows PowerShell) and run:
 
 ```powershell
 irm https://vicaro.tech/install.ps1 | iex
@@ -141,7 +141,7 @@ and the compacted checkpoint survives a helper restart.
 
 | Path | What |
 |---|---|
-| `%LOCALAPPDATA%\Vicaro\app` | Helper binaries (`vicaro-helper.exe`, `vicaro-mcp.exe`), tray app, and CLI |
+| `%LOCALAPPDATA%\Vicaro\app` | Helper binaries (`vicaro-helper.exe`, `vicaro-mcp.exe`, `vicaro-tray.exe`) and CLI |
 | `%LOCALAPPDATA%\Vicaro\bin\vicaro-helper.cmd` | CLI shim (added to user `PATH`) |
 | `%LOCALAPPDATA%\Vicaro\helper` | Local data, history and encrypted stores |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Run\VicaroHelper` | Login startup entry |
@@ -156,7 +156,8 @@ agent when it upgrades an older install.
 ### Uninstall
 
 On macOS, use **Uninstall Vicaro Helper** in the menu bar. On Windows, use
-**Uninstall** from the system tray menu or run `vicaro-helper uninstall` in PowerShell.
+**Uninstall Vicaro Helper…** from the system tray menu, remove **Vicaro Helper** from
+**Windows Settings → Installed apps**, or run `vicaro-helper uninstall` in PowerShell.
 Both remove the app and its login startup entry while keeping chats, memories, settings,
 model configuration and the account link in `~/Library/Application Support/Vicaro` (macOS)
 or `%LOCALAPPDATA%\Vicaro\helper` (Windows). Reinstalling finds them intact. Remove the
@@ -233,6 +234,8 @@ proprietary software and the helper source stays private.
 | `/install.sh` | macOS & Linux installer |
 | `/install.ps1` | Windows PowerShell installer |
 | `/assets/shots/` | Screenshots used by the site and store listing |
+| `/lang/` | Shared website wording (`en.json`) consumed by both site designs, plus `check_lang.py` coverage check |
+| `/redesign/` | Living Command Center redesign prototype (real product IA + interactive trust demos), rendered from `/lang/en.json` |
 | `/llms.txt` | Concise product facts and canonical links for AI crawlers |
 | `/site.css`, `/site.js` | Shared page styles and small enhancements |
 
@@ -268,12 +271,12 @@ See `browser-agent/docs/RELEASE.md` in the private repo for the full macOS, Wind
      `Vicaro-extension.zip`.
    - **Windows:** `deploy/rust/release-windows.ps1` (with `VICARO_RELEASE_CHANNEL=store`
      and canonical `extension/keys/key.pem`) for `arm64` and `x86_64` →
-     `Vicaro-windows-arm64.zip`, `Vicaro-windows-x86_64.zip`, and LF-normalized `.sha256`
-     files.
+     `Vicaro-Setup-arm64.exe`, `Vicaro-Setup-x86_64.exe`, `Vicaro-windows-arm64.zip`,
+     `Vicaro-windows-x86_64.zip`, and LF-normalized `.sha256` files.
    - **Chrome Web Store:** `npm run pack:extension` (strips the dev `key`).
 2. Create a GitHub Release tagged `v<version>` carrying all platform archives, `.sha256`
-   checksums, and `Vicaro-extension.zip`. Do not publish a macOS DMG while the helper is
-   ad-hoc signed; `install.sh` and `install.ps1` are the supported paths.
+   checksums, Windows `.exe` installers, and `Vicaro-extension.zip`. Do not publish a macOS
+   DMG while the helper is ad-hoc signed (`install.sh` is the supported macOS path).
 3. Update `install.sh` or `install.ps1` here if install paths or startup entries changed.
 4. Verify:
 
