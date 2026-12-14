@@ -12,6 +12,11 @@ const ORIGIN = "https://vicaro.tech";
 const PUBLISHED_DATE = "2026-12-02";
 const UPDATED_DATE = "2026-12-14";
 const PRIVACY_DATE = "2026-11-29";
+const OG_CACHE_VER = "20261214";
+
+function versionedOg(url) {
+  return `${url}?v=${OG_CACHE_VER}`;
+}
 
 const en = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "lang", "en.json"), "utf8"));
 
@@ -257,6 +262,7 @@ function injectHeadMeta(
 
   const updatedIso = `${updatedDate}T00:00:00Z`;
   const publishedIso = `${publishedDate}T00:00:00Z`;
+  const ogImageVersioned = versionedOg(ogImage);
 
   const headInject = [
     `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">`,
@@ -272,8 +278,8 @@ function injectHeadMeta(
     `<meta property="og:url" content="${escAttr(canonical)}">`,
     `<meta property="og:site_name" content="Vicaro">`,
     `<meta property="og:updated_time" content="${updatedIso}">`,
-    `<meta property="og:image" content="${escAttr(ogImage)}">`,
-    `<meta property="og:image:secure_url" content="${escAttr(ogImage)}">`,
+    `<meta property="og:image" content="${escAttr(ogImageVersioned)}">`,
+    `<meta property="og:image:secure_url" content="${escAttr(ogImageVersioned)}">`,
     `<meta property="og:image:type" content="image/png">`,
     `<meta property="og:image:width" content="1200">`,
     `<meta property="og:image:height" content="630">`,
@@ -303,7 +309,7 @@ function injectHeadMeta(
     `<meta name="twitter:url" content="${escAttr(canonical)}">`,
     `<meta name="twitter:title" content="${escAttr(socialTitle)}">`,
     `<meta name="twitter:description" content="${escAttr(socialDescription)}">`,
-    `<meta name="twitter:image" content="${escAttr(ogImage)}">`,
+    `<meta name="twitter:image" content="${escAttr(ogImageVersioned)}">`,
     `<meta name="twitter:image:alt" content="${escAttr(ogImageAlt)}">`,
   );
 
