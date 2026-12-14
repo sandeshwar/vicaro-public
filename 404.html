@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 | Page Not Found | Vicaro</title>
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#070706">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face { font-family: "Commissioner"; src: url("/fonts/commissioner-400.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Crimson Pro"; src: url("/fonts/crimson-pro-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "Spline Sans Mono"; src: url("/fonts/spline-sans-mono-400.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  min-height: 100%;
+  background: #070706;
+  color: #f5efe6;
+  font-family: "Commissioner", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(24px, 4vw, 48px);
+  background:
+    radial-gradient(640px 420px at 78% 22%, rgba(240, 74, 29, 0.22) 0%, rgba(7, 7, 6, 0) 70%),
+    #070706;
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #f5efe6;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 16px;
+}
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #1C1917;
+  border: 1px solid rgba(245, 239, 230, 0.16);
+  display: grid;
+  place-items: center;
+}
+.code {
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f04a1d;
+  margin-bottom: 14px;
+}
+main {
+  max-width: 680px;
+  margin: auto 0;
+  padding: 40px 0;
+}
+h1 {
+  font-size: clamp(44px, 8vw, 84px);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+h1 em {
+  font-family: "Crimson Pro", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  color: #f04a1d;
+  display: block;
+}
+p {
+  margin-top: 20px;
+  font-size: clamp(16px, 2vw, 19px);
+  line-height: 1.55;
+  color: rgba(245, 239, 230, 0.72);
+  max-width: 54ch;
+}
+.actions {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 13px 22px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+.btn-primary {
+  background: #f04a1d;
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(240, 74, 29, 0.32);
+}
+.btn-primary:hover { transform: translateY(-1px); background: #ff582a; }
+.btn-ghost {
+  color: #f5efe6;
+  border: 1px solid rgba(245, 239, 230, 0.2);
+  background: rgba(245, 239, 230, 0.04);
+}
+.btn-ghost:hover { border-color: rgba(245, 239, 230, 0.45); background: rgba(245, 239, 230, 0.08); }
+footer {
+  padding-top: 20px;
+  border-top: 1px solid rgba(245, 239, 230, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 12px;
+  color: rgba(245, 239, 230, 0.55);
+}
+footer a { color: inherit; text-decoration: none; }
+footer a:hover { color: #f5efe6; }
+</style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">
+      <span class="brand-mark">
+        <svg width="24" height="24" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M18 22 32 45 46 22" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span>Vicaro</span>
+    </a>
+  </header>
+
+  <main>
+    <div class="code">HTTP 404 / Route Not Found</div>
+    <h1>Off the local grid.<em>Nothing lives at this path.</em></h1>
+    <p>This page may have moved during the new Vicaro Command Center launch. Jump back to the main overview or open the 10-guide Operator Manual.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/">Back to Vicaro Home</a>
+      <a class="btn btn-ghost" href="/docs/">Open Documentation</a>
+      <a class="btn btn-ghost" href="/support.html">Support</a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Vicaro · Self-hosted personal AI command center</span>
+    <span><a href="/privacy.html">Privacy</a> · <a href="/support.html">Support</a> · <a href="/llms.txt">llms.txt</a></span>
+  </footer>
+</body>
+</html>
