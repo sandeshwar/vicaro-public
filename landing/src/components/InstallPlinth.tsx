@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, BookOpen, Check, Copy, Download } from "lucide-react";
+import { ArrowUpRight, BookOpen, Check, Copy, FileCode2, Share2 } from "lucide-react";
 import {
   brand,
   copiedLabel,
@@ -49,6 +49,26 @@ export default function InstallPlinth() {
   }, []);
 
   const [extStep, helperStep] = install.steps;
+  const activeCmd = platform === "mac"
+    ? (helperStep.macCommand ?? "").replace(/\\\n/g, " ")
+    : (helperStep.windowsCommand ?? "");
+  const activeScriptUrl = platform === "mac" ? links.installMacShell : links.installWindowsPowerShell;
+  const activeScriptName = platform === "mac" ? "install.sh" : "install.ps1";
+
+  const onSendToDesktop = async () => {
+    const shareText = `Install Vicaro (${platform === "mac" ? "macOS" : "Windows"}):\n${activeCmd}\n\nhttps://vicaro.tech/#install`;
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title: "Install Vicaro", text: shareText, url: "https://vicaro.tech/#install" });
+        return;
+      } catch {
+        /* user dismissed share sheet or share unavailable; fall back to mailto */
+      }
+    }
+    const subject = encodeURIComponent("Install Vicaro on my computer");
+    const body = encodeURIComponent(shareText);
+    window.location.href = `mailto:?subject=${subject}&body=${body}`;
+  };
 
   return (
     <section
@@ -134,15 +154,6 @@ export default function InstallPlinth() {
                   ) : (
                     <>
                       <p className="cmd-caption">{helperStep.windowsLabel}</p>
-                      <div className="track-actions">
-                        <a className="btn-vermilion" href={links.windowsInstallerX64}>
-                          <Download size={16} aria-hidden="true" />
-                          <span>{helperStep.windowsCta}</span>
-                        </a>
-                      </div>
-                      <p className="track-note">
-                        <Rich html={helperStep.windowsArmNoteHtml ?? ""} />
-                      </p>
                       <div className="term-bar">
                         <code>{helperStep.windowsCommand}</code>
                         <CopyBtn text={helperStep.windowsCommand ?? ""} />
@@ -151,6 +162,33 @@ export default function InstallPlinth() {
                   )}
                 </motion.div>
               </AnimatePresence>
+
+              <div className="install-utility-row">
+                <a
+                  className="install-util-link"
+                  href={activeScriptUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FileCode2 size={14} aria-hidden="true" />
+                  <span>Inspect {activeScriptName}</span>
+                  <ArrowUpRight size={13} aria-hidden="true" />
+                </a>
+                <button
+                  type="button"
+                  className="install-util-link"
+                  onClick={() => { void onSendToDesktop(); }}
+                >
+                  <Share2 size={14} aria-hidden="true" />
+                  <span>Send to desktop</span>
+                </button>
+              </div>
+
+              <ol className="install-flow-strip" aria-label="What happens next">
+                <li><strong>01</strong> Verifies SHA-256 checksum</li>
+                <li><strong>02</strong> Adds menu bar / tray icon</li>
+                <li><strong>03</strong> Opens <code>127.0.0.1:8792</code></li>
+              </ol>
 
               {(helperStep.notesHtml ?? []).map((n) => (
                 <p className="track-note" key={n}>

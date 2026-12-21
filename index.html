@@ -243,7 +243,7 @@
           "name": "Why do I have to use Terminal?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "On macOS, the helper app is not notarized by Apple yet, so a browser download would be blocked by Gatekeeper; the curl command avoids quarantine, verifies the SHA-256 checksum, and installs without sudo. On Windows, you can run the .exe installer (click More info -> Run anyway if Windows SmartScreen prompts while code signing is pending) or use install.ps1 in PowerShell, which verifies the zip SHA-256 directly."
+            "text": "On macOS, the helper app is not notarized by Apple yet, so a browser download would be blocked by Gatekeeper; the curl command avoids quarantine, verifies the SHA-256 checksum, and installs without sudo. On Windows, we currently offer CLI installation only via install.ps1 in PowerShell (verifies the zip SHA-256 directly, no admin privileges required) while signed GUI installers are in progress."
           }
         },
         {
@@ -940,9 +940,7 @@
           <div class="code scope-dark"><div class="code-bar"><button class="copy" type="button" aria-live="polite" data-copy="install-command">COPY</button></div><code id="install-command" class="multiline">curl -fsSL \
 https://vicaro.tech/install.sh \
 | sh</code></div>
-          <p class="install-note"><strong>Windows (.exe installer):</strong></p>
-          <p><a class="btn arrow small" href="https://github.com/sandeshwar/vicaro-public/releases/latest/download/Vicaro-Setup-x86_64.exe">Download for Windows (x64)</a></p>
-          <p class="install-note">Using Windows on ARM? <a href="https://github.com/sandeshwar/vicaro-public/releases/latest/download/Vicaro-Setup-arm64.exe">Download <span class="mono">Vicaro-Setup-arm64.exe</span></a>. If Windows SmartScreen warns about an unknown publisher (code signing is in progress), click <strong>More info &rarr; Run anyway</strong>, or install from PowerShell:</p>
+          <p class="install-note"><strong>Windows (PowerShell):</strong></p>
           <div class="code scope-dark"><div class="code-bar"><button class="copy" type="button" aria-live="polite" data-copy="install-command-win">COPY</button></div><code id="install-command-win">irm https://vicaro.tech/install.ps1 | iex</code></div>
           <p class="install-note">No <span class="mono">sudo</span> or admin privileges. Chats stay under <span class="mono">~/Library/Application Support/Vicaro</span> (macOS) or <span class="mono">%LOCALAPPDATA%\Vicaro\helper</span> (Windows).</p>
           <p class="install-note">No disk image on macOS yet: the helper downloads via <span class="mono">curl</span> so macOS does not show the unidentified-developer dialog. We will notarize before offering a macOS GUI installer.</p>
@@ -1101,7 +1099,7 @@ https://vicaro.tech/install.sh \
           </details>
           <details id="faq-terminal" name="faq" data-topic="setup" data-sources="Install|#install,Install help|support.html#install">
             <summary>Why do I have to use Terminal?</summary>
-            <p>On macOS, the helper app is not notarized by Apple yet, so a browser download would be blocked by Gatekeeper; the <span class="mono">curl</span> command avoids quarantine, verifies the SHA-256 checksum, and installs without <span class="mono">sudo</span>. On Windows, you can use the <span class="mono">.exe</span> installer (click <strong>More info &rarr; Run anyway</strong> if SmartScreen prompts while code signing is pending) or run <span class="mono">install.ps1</span> in PowerShell.</p>
+            <p>On macOS, the helper app is not notarized by Apple yet, so a browser download would be blocked by Gatekeeper; the <span class="mono">curl</span> command avoids quarantine, verifies the SHA-256 checksum, and installs without <span class="mono">sudo</span>. On Windows, we currently offer CLI installation only via <span class="mono">install.ps1</span> in PowerShell (verifies the zip SHA-256 directly, no admin privileges required) while signed GUI installers are in progress.</p>
           </details>
           <details id="faq-asleep" name="faq" data-topic="setup" data-sources="">
             <summary>Does it work while my computer is asleep?</summary>

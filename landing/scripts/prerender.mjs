@@ -10,9 +10,9 @@ const DIST_DIR = path.join(LANDING_DIR, "dist");
 const SSR_DIR = path.join(LANDING_DIR, ".ssr-tmp");
 const ORIGIN = "https://vicaro.tech";
 const PUBLISHED_DATE = "2026-12-02";
-const UPDATED_DATE = "2026-12-14";
+const UPDATED_DATE = "2026-12-19";
 const PRIVACY_DATE = "2026-11-29";
-const OG_CACHE_VER = "20261214";
+const OG_CACHE_VER = "20261219";
 
 function versionedOg(url) {
   return `${url}?v=${OG_CACHE_VER}`;
@@ -135,8 +135,10 @@ function softwareNode() {
       description: "Free to install. Bring your own local model (Ollama, LM Studio, mlx, vLLM) or OpenAI-compatible API key.",
     },
     featureList: [
-      "Self-hosted Rust central intelligence hub and local Web Command Center at 127.0.0.1:8792",
-      "Strictly isolated workspaces, encrypted hybrid memory (graph, FTS5, cosine), Capture inbox, and Charters with capability attenuation",
+      "Self-hosted Rust central intelligence hub and local Web Command Center at 127.0.0.1:8792 with Light/Dark themes, 7 configurable accent colors, centralized motion toggle, and ⌘K command palette",
+      "Chats with collapsible reasoning traces, live tool call outputs, code blocks, markdown tables, drag-and-drop image attachments, Deep Research and Web Search modes",
+      "Wide 4-column Kanban Work board for planned tasks, projects, goals, execution history, and one-click delegation",
+      "Strictly isolated workspaces with 20+ custom icons and colors, encrypted hybrid memory (graph, FTS5, cosine) with local Model2Vec semantic search, Capture inbox, and Charters",
       "Watchers (monitors) with shadow dry-runs, honest sleep-gap coverage reporting, QoS compute classes (P0 to P3), and opt-in reconciled daily briefings",
       "Five explicit autonomy modes, DOM-bound exact-argument approval cards, Needs You urgency lanes, declared connector reversals, causal traces, and SHA-256 hash-chained JSONL audit ledger",
       "Installable Phone PWA over private Wi-Fi or Tailscale HTTPS via one-use QR code with computer-controlled device approval authority",
@@ -148,15 +150,6 @@ function softwareNode() {
 }
 
 function homeGraph() {
-  const faqEntities = en.home.faq.items.map((item) => ({
-    "@type": "Question",
-    name: stripHtml(item.question),
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: stripHtml(item.answerHtml),
-    },
-  }));
-
   return [
     orgNode(),
     websiteNode(),
@@ -218,10 +211,41 @@ function homeGraph() {
         },
       ],
     },
+  ];
+}
+
+function faqGraph() {
+  const faqEntities = en.home.faq.items.map((item) => ({
+    "@type": "Question",
+    name: stripHtml(item.question),
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: stripHtml(item.answerHtml),
+    },
+  }));
+
+  return [
+    orgNode(),
+    websiteNode(),
     {
       "@type": "FAQPage",
-      "@id": `${ORIGIN}/#faq`,
+      "@id": `${ORIGIN}/faq.html#faq`,
+      url: `${ORIGIN}/faq.html`,
+      name: "FAQ | Vicaro",
+      description: en.home.faq.sub,
+      inLanguage: "en",
+      datePublished: PUBLISHED_DATE,
+      dateModified: UPDATED_DATE,
+      isPartOf: { "@id": `${ORIGIN}/#website` },
+      about: { "@id": `${ORIGIN}/#software` },
       mainEntity: faqEntities,
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Vicaro", item: `${ORIGIN}/` },
+        { "@type": "ListItem", position: 2, name: "FAQ", item: `${ORIGIN}/faq.html` },
+      ],
     },
   ];
 }
@@ -389,6 +413,7 @@ function buildSitemapXml() {
       changefreq: "weekly",
       priority: "0.85",
     })),
+    { loc: `${ORIGIN}/faq.html`, lastmod: UPDATED_DATE, changefreq: "monthly", priority: "0.8" },
     { loc: `${ORIGIN}/support.html`, lastmod: UPDATED_DATE, changefreq: "monthly", priority: "0.7" },
     { loc: `${ORIGIN}/privacy.html`, lastmod: PRIVACY_DATE, changefreq: "yearly", priority: "0.5" },
   ];
@@ -437,7 +462,8 @@ function buildLlmsTxt() {
     "## Complete Reference & Support",
     "",
     `- [Full Markdown Corpus for LLMs](${ORIGIN}/llms-full.txt): Single-file complete documentation, trade-offs, and FAQ.`,
-    `- [Home](${ORIGIN}/): Product overview, data sovereignty X-ray, comparison, and setup.`,
+    `- [Home](${ORIGIN}/): Product overview, live console showcase, data sovereignty X-ray, comparison, and setup.`,
+    `- [FAQ](${ORIGIN}/faq.html): Honest answers on setup, models, privacy, safety, and pricing.`,
     `- [Support](${ORIGIN}/support.html): Troubleshooting helper connection, models, permissions, and uninstall.`,
     `- [Privacy Policy](${ORIGIN}/privacy.html): Exact data flow, permissions, and local storage details.`,
     "- [GitHub Releases](https://github.com/sandeshwar/vicaro-public/releases): Release binaries and SHA-256 checksums.",
@@ -689,7 +715,31 @@ async function main() {
     );
   }
 
-  // 4. Prerender Privacy (dist/privacy.html)
+  // 4. Prerender FAQ (dist/faq.html)
+  const faqTpl = fs.readFileSync(path.join(DIST_DIR, "faq.html"), "utf8");
+  fs.writeFileSync(
+    path.join(DIST_DIR, "faq.html"),
+    injectRootHtml(
+      injectHeadMeta(faqTpl, {
+        title: "FAQ | Vicaro",
+        socialTitle: "Vicaro FAQ | Honest Answers on Setup, Models & Privacy",
+        description: en.home.faq.sub,
+        socialDescription: clampSocial(en.home.faq.sub, 155),
+        canonical: `${ORIGIN}/faq.html`,
+        ogImage: `${ORIGIN}/og/faq.png`,
+        ogImageAlt: "Vicaro FAQ: Honest answers about self-hosted setup, local and cloud models, privacy, safety modes, and pricing.",
+        slackMeta: [
+          ["Answers", `${en.home.faq.items.length} Questions`],
+          ["Price", "$0 (BYO Model)"],
+        ],
+        graph: faqGraph(),
+      }),
+      ssr.renderFaq(),
+    ),
+    "utf8",
+  );
+
+  // 5. Prerender Privacy (dist/privacy.html)
   const privacyTpl = fs.readFileSync(path.join(DIST_DIR, "privacy.html"), "utf8");
   const privacyOgImg = `${ORIGIN}/og/privacy.png`;
   const privacyDesc = stripHtml(en.privacy.hero.lede);
@@ -745,7 +795,7 @@ async function main() {
     "utf8",
   );
 
-  // 5. Prerender Support (dist/support.html)
+  // 6. Prerender Support (dist/support.html)
   const supportTpl = fs.readFileSync(path.join(DIST_DIR, "support.html"), "utf8");
   const supportOgImg = `${ORIGIN}/og/support.png`;
   const supportDesc = stripHtml(en.support.hero.lede);
@@ -799,7 +849,7 @@ async function main() {
     "utf8",
   );
 
-  // 6. Generate SEO/AEO/GEO/Social discovery artifacts into dist/ AND repo root
+  // 7. Generate SEO/AEO/GEO/Social discovery artifacts into dist/ AND repo root
   const robotsTxt = buildRobotsTxt();
   const sitemapXml = buildSitemapXml();
   const llmsTxt = buildLlmsTxt();
@@ -819,7 +869,7 @@ async function main() {
   fs.rmSync(SSR_DIR, { recursive: true, force: true });
 
   console.log(
-    `SSG prerendered 14 HTML routes + bespoke OG metadata + robots.txt, sitemap.xml, llms.txt, llms-full.txt (${(llmsFullTxt.length / 1024).toFixed(1)} KB).`,
+    `SSG prerendered 15 HTML routes + bespoke OG metadata + robots.txt, sitemap.xml, llms.txt, llms-full.txt (${(llmsFullTxt.length / 1024).toFixed(1)} KB).`,
   );
 }
 

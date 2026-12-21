@@ -93,6 +93,29 @@ export interface ShiftVault {
 export type ShiftItem = ShiftBridge | ShiftChronograph | ShiftVault;
 export type LensId = "local" | "phone" | "api";
 
+export interface ShowcaseItem {
+  id: "chats" | "work" | "workspaces" | "settings" | "automation";
+  num: string;
+  label: string;
+  route: string;
+  title: string;
+  caption: string;
+  highlights: string[];
+  altDark: string;
+  altLight: string;
+}
+
+export interface ShowcaseData {
+  eyebrow: string;
+  headingHtml: string;
+  intro: string;
+  themeDarkLabel: string;
+  themeLightLabel: string;
+  liveBadge: string;
+  items: ShowcaseItem[];
+  stats: { value: string; label: string }[];
+}
+
 export interface XRayLens {
   id: LensId;
   num: string;
@@ -135,6 +158,7 @@ export interface Landing {
     canvasOrigin: string;
     canvasBoundary: string;
   };
+  showcase: ShowcaseData;
   shifts: {
     eyebrow: string;
     illustrativeBadge: string;

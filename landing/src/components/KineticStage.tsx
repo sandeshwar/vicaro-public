@@ -52,13 +52,13 @@ function ChronographCutaway({ item }: { item: ShiftChronograph }) {
         <svg className="chrono-svg" viewBox="0 0 260 260" role="img" aria-label={item.diagram.title}>
           <defs>
             <pattern id="sleep-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(245,239,230,0.34)" strokeWidth="1.5" />
+              <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(232,242,242,0.34)" strokeWidth="1.5" />
             </pattern>
           </defs>
 
           {/* Outer hairline rings */}
-          <circle cx="130" cy="130" r="108" fill="none" stroke="rgba(245,239,230,0.14)" strokeWidth="1" />
-          <circle cx="130" cy="130" r="82" fill="none" stroke="rgba(245,239,230,0.08)" strokeWidth="1" />
+          <circle cx="130" cy="130" r="108" fill="none" stroke="rgba(232,242,242,0.14)" strokeWidth="1" />
+          <circle cx="130" cy="130" r="82" fill="none" stroke="rgba(232,242,242,0.08)" strokeWidth="1" />
 
           {/* 24 hour ticks */}
           {Array.from({ length: 24 }).map((_, h) => {
@@ -73,7 +73,7 @@ function ChronographCutaway({ item }: { item: ShiftChronograph }) {
                 y1={130 + Math.sin(rad) * r1}
                 x2={130 + Math.cos(rad) * r2}
                 y2={130 + Math.sin(rad) * r2}
-                stroke={major ? "rgba(245,239,230,0.55)" : "rgba(245,239,230,0.18)"}
+                stroke={major ? "rgba(232,242,242,0.55)" : "rgba(232,242,242,0.18)"}
                 strokeWidth={major ? "1.5" : "1"}
               />
             );
@@ -83,7 +83,7 @@ function ChronographCutaway({ item }: { item: ShiftChronograph }) {
           <path
             d="M130 130 L164 28 A108 108 0 0 1 236 149 Z"
             fill="url(#sleep-hatch)"
-            stroke="rgba(245,239,230,0.35)"
+            stroke="rgba(232,242,242,0.35)"
             strokeDasharray="3 3"
             strokeWidth="1"
           />
@@ -98,12 +98,12 @@ function ChronographCutaway({ item }: { item: ShiftChronograph }) {
           />
 
           {/* Key event markers: 06:41 catch-up (vermilion), 08:00 briefing (emerald), 14:30 shadow (cobalt) */}
-          <circle cx="211" cy="144" r="5.5" fill="#EB4C2E" />
+          <circle cx="211" cy="144" r="5.5" fill="#2DD4BF" />
           <circle cx="201" cy="171" r="4.5" fill="#59C98E" />
           <circle cx="80" cy="194" r="4.5" fill="#4E8DF0" />
 
           {/* Center readout */}
-          <circle cx="130" cy="130" r="42" fill="#12100E" stroke="rgba(245,239,230,0.16)" strokeWidth="1" />
+          <circle cx="130" cy="130" r="42" fill="#0E1416" stroke="rgba(232,242,242,0.16)" strokeWidth="1" />
           <text x="130" y="126" textAnchor="middle" className="chrono-dur">
             {item.diagram.gapDuration}
           </text>
@@ -219,7 +219,6 @@ export default function KineticStage() {
     <section className="shifts-section" id="shifts" aria-label={shifts.eyebrow}>
       <span className="anchor-alias" id="pillars" aria-hidden="true" />
       <span className="anchor-alias" id="demo" aria-hidden="true" />
-      <span className="anchor-alias" id="console" aria-hidden="true" />
       <span className="anchor-alias" id="autonomy" aria-hidden="true" />
       <span className="anchor-alias" id="safety" aria-hidden="true" />
 

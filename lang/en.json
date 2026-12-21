@@ -165,7 +165,7 @@
         },
         {
           "label": "FAQ",
-          "href": "#faq"
+          "href": "/faq.html"
         },
         {
           "label": "Install",
@@ -183,7 +183,7 @@
         },
         {
           "label": "FAQ",
-          "href": "index.html#faq"
+          "href": "/faq.html"
         },
         {
           "label": "Data handling",
@@ -1250,9 +1250,7 @@
           "body": "The setup tab shows this command and advances automatically as soon as Vicaro Helper starts. Once installed, Vicaro Helper updates itself automatically with SHA-256 verification, and you can pause updates anytime from the menu bar or system tray.",
           "macLabel": "macOS (Terminal):",
           "macCommand": "curl -fsSL \\\nhttps://vicaro.tech/install.sh \\\n| sh",
-          "windowsLabel": "Windows (.exe installer):",
-          "windowsCta": "Download for Windows (x64)",
-          "windowsArmNoteHtml": "Using Windows on ARM? <a href=\"https://github.com/sandeshwar/vicaro-public/releases/latest/download/Vicaro-Setup-arm64.exe\">Download <code>Vicaro-Setup-arm64.exe</code></a>. If Windows SmartScreen warns about an unknown publisher (code signing is in progress), click <strong>More info → Run anyway</strong>, or install from PowerShell:",
+          "windowsLabel": "Windows (PowerShell):",
           "windowsCommand": "irm https://vicaro.tech/install.ps1 | iex",
           "notesHtml": [
             "No <code>sudo</code> or admin privileges. Chats stay under <code>~/Library/Application Support/Vicaro</code> (macOS) or <code>%LOCALAPPDATA%\\Vicaro\\helper</code> (Windows).",
@@ -1542,7 +1540,7 @@
           "id": "faq-terminal",
           "topic": "setup",
           "question": "Why do I have to use Terminal?",
-          "answerHtml": "On macOS, the helper app is not notarized by Apple yet, so a browser download would be blocked by Gatekeeper; the <code>curl</code> command avoids quarantine, verifies the SHA-256 checksum, and installs without <code>sudo</code>. On Windows, you can use the <code>.exe</code> installer (click <strong>More info → Run anyway</strong> if SmartScreen prompts while code signing is pending) or run <code>install.ps1</code> in PowerShell.",
+          "answerHtml": "On macOS, the helper app is not notarized by Apple yet, so a browser download would be blocked by Gatekeeper; the <code>curl</code> command avoids quarantine, verifies the SHA-256 checksum, and installs without <code>sudo</code>. On Windows, we currently offer CLI installation only via <code>install.ps1</code> in PowerShell (verifies the zip SHA-256 directly, no admin privileges required) while signed GUI installers are in progress.",
           "sources": [
             {
               "label": "Install",
@@ -1954,7 +1952,7 @@
           },
           {
             "type": "p",
-            "html": "<strong>Windows:</strong> download and run <a href=\"https://github.com/sandeshwar/vicaro-public/releases/latest/download/Vicaro-Setup-x86_64.exe\"><code>Vicaro-Setup-x86_64.exe</code></a> (or <a href=\"https://github.com/sandeshwar/vicaro-public/releases/latest/download/Vicaro-Setup-arm64.exe\"><code>Vicaro-Setup-arm64.exe</code></a> for ARM64), or open PowerShell (<code>Win+X</code> → Terminal / PowerShell) and run:"
+            "html": "<strong>Windows:</strong> open PowerShell (<code>Win+X</code> → Terminal / PowerShell) and run:"
           },
           {
             "type": "code",
@@ -1971,7 +1969,7 @@
           },
           {
             "type": "callout",
-            "html": "Note on OS verification: on macOS, the helper is not yet notarized, so <code>curl</code> avoids Gatekeeper quarantine. On Windows, the <code>.exe</code> installer is not yet Authenticode-signed — if Windows SmartScreen appears, choose <strong>More info → Run anyway</strong> (and optionally verify its <code>.sha256</code> on GitHub Releases), or use <code>install.ps1</code> in PowerShell (which verifies the zip SHA-256 directly and works even when Windows 11 Smart App Control blocks unsigned installers)."
+            "html": "Note on OS verification: Vicaro Helper is currently installed from the command line on both platforms while code signing and GUI installers are in progress. On macOS, <code>curl</code> avoids Gatekeeper quarantine; on Windows, <code>install.ps1</code> in PowerShell verifies the zip SHA-256 directly and works even when Windows 11 Smart App Control blocks unsigned installers."
           },
           {
             "type": "p",
@@ -2616,33 +2614,38 @@
         },
         {
           "num": "02",
-          "label": "Command Center",
-          "href": "/#shifts"
+          "label": "Live Console",
+          "href": "/#console"
         },
         {
           "num": "03",
+          "label": "Central Hub",
+          "href": "/#shifts"
+        },
+        {
+          "num": "04",
           "label": "Real Work",
           "href": "/#jobs"
         },
         {
-          "num": "04",
+          "num": "05",
           "label": "Data X-Ray",
           "href": "/#topology"
         },
         {
-          "num": "05",
+          "num": "06",
           "label": "Radical Honesty",
           "href": "/#compare"
         },
         {
-          "num": "06",
+          "num": "07",
           "label": "Install Hub",
           "href": "/#install"
         },
         {
-          "num": "07",
+          "num": "08",
           "label": "FAQ",
-          "href": "/#faq"
+          "href": "/faq.html"
         }
       ],
       "docsLink": "Documentation",
@@ -2655,7 +2658,7 @@
       "line1": "CHATBOTS TALK.",
       "line2Lead": "VICARO ",
       "line2Accent": "EXECUTES.",
-      "lede": "One central intelligence hub running directly on your computer. Manage isolated workspaces, encrypted memory, watchers, daily briefings, local files, two-way MCP, a private phone console, and live Chrome automation with the model you choose. Zero Vicaro cloud. Zero telemetry.",
+      "lede": "One local AI hub on your machine. Chats with tool proofs, a Kanban board, isolated workspaces, watchers, and real Chrome automation. Free. Zero telemetry.",
       "primaryCta": "Install Vicaro, Free",
       "cmdLabelMac": "MACOS CENTRAL HUB (1-LINE INSTALL)",
       "cmdLabelWin": "WINDOWS CENTRAL HUB (POWERSHELL)",
@@ -2666,21 +2669,112 @@
       "canvasOrigin": "127.0.0.1:8792",
       "canvasBoundary": "LOCAL HUB BOUNDARY"
     },
+    "showcase": {
+      "eyebrow": "02 / LIVE CONSOLE PREVIEW",
+      "headingHtml": "Built like an instrument. <em>Not a chat widget.</em>",
+      "intro": "Real screenshots from the local console at 127.0.0.1:8792. Toggle Dark or Light mode, swap accents, control motion, and jump anywhere with ⌘K.",
+      "themeDarkLabel": "Dark",
+      "themeLightLabel": "Light",
+      "liveBadge": "LOCAL UI · SAMPLE DATA",
+      "items": [
+        {
+          "id": "chats",
+          "num": "01",
+          "label": "Chats",
+          "route": "#chats",
+          "title": "Reasoning traces and tool proofs in every turn.",
+          "caption": "Collapsible thinking steps, tool I/O, code blocks, tables, workspace badges, and inline approvals in one thread.",
+          "highlights": [
+            "Collapsible reasoning & tool traces",
+            "Image drag-drop, paste & context modes",
+            "Edit, delete, export & stop live turns"
+          ],
+          "altDark": "Vicaro Chats console view in dark mode showing a supplier comparison table, JSON code block, collapsible Thought and tool call traces, and Vicaro Studio workspace badge.",
+          "altLight": "Vicaro Chats console view in light mode showing a supplier comparison table, JSON code block, collapsible Thought and tool call traces, and Vicaro Studio workspace badge."
+        },
+        {
+          "id": "work",
+          "num": "02",
+          "label": "Work Board",
+          "route": "#work",
+          "title": "A Kanban board wired to live execution.",
+          "caption": "Move work from To do to Done across a wide 4-column board with due dates, workspace tags, and one-click delegation.",
+          "highlights": [
+            "Wide 4-column board with live search",
+            "Projects, goals & full execution history",
+            "Delegate or approve right from a card"
+          ],
+          "altDark": "Vicaro Work Kanban board in dark mode displaying wide To do, In progress, Blocked, and Done columns with due dates, project tags, and quick action icons.",
+          "altLight": "Vicaro Work Kanban board in light mode displaying wide To do, In progress, Blocked, and Done columns with due dates, project tags, and quick action icons."
+        },
+        {
+          "id": "workspaces",
+          "num": "03",
+          "label": "Workspaces",
+          "route": "#workspaces",
+          "title": "Color-coded spaces with strict walls.",
+          "caption": "Keep Personal, Studio, Client, and Lab isolated with distinct icons, colors, local-only models, and scoped tool access.",
+          "highlights": [
+            "20+ icons & custom hex color swatches",
+            "Strict isolation & local-only privacy",
+            "Shared collections & Tool/Skill matrix"
+          ],
+          "altDark": "Vicaro Workspaces grid in dark mode showing Personal, Vicaro Studio, Client Alpha (Isolated, Local only), and Research Lab cards with distinct colors and icons.",
+          "altLight": "Vicaro Workspaces grid in light mode showing Personal, Vicaro Studio, Client Alpha (Isolated, Local only), and Research Lab cards with distinct colors and icons."
+        },
+        {
+          "id": "settings",
+          "num": "04",
+          "label": "Personalize",
+          "route": "#settings",
+          "title": "Theme, accent, motion, and memory search in one view.",
+          "caption": "Pick Neutral or six accent palettes, tune animations (System, On, or Off), and manage local Model2Vec semantic search.",
+          "highlights": [
+            "7 accent colors synced to the helper",
+            "Central motion control & reduced motion",
+            "Local Model2Vec semantic memory search"
+          ],
+          "altDark": "Vicaro Settings Appearance view in dark mode with Teal accent selected, showing Theme, Technical details, Animations toggle, and 7 accent color swatches.",
+          "altLight": "Vicaro Settings Appearance view in light mode with Teal accent selected, showing Theme, Technical details, Animations toggle, and 7 accent color swatches."
+        },
+        {
+          "id": "automation",
+          "num": "05",
+          "label": "Watchers",
+          "route": "#automation/watchers",
+          "title": "Background monitoring with dry-runs and honest gaps.",
+          "caption": "Run schedules, workflows, and watchers with daily caps, exception-only alerts, pause controls, and 24-hour coverage reporting.",
+          "highlights": [
+            "Shadow dry-run mode before live writes",
+            "Explicit sleep-gap & wake catch-up logs",
+            "Workflows, helper roles & resource locks"
+          ],
+          "altDark": "Vicaro Automation Watchers view in dark mode showing four watcher cards with Dry run badges, hourly schedules, continuous 24h coverage alert, and quick action icons.",
+          "altLight": "Vicaro Automation Watchers view in light mode showing four watcher cards with Dry run badges, hourly schedules, continuous 24h coverage alert, and quick action icons."
+        }
+      ],
+      "stats": [
+        { "value": "7", "label": "Accent colors + exact Neutral default" },
+        { "value": "20+", "label": "Workspace icons with strict isolation" },
+        { "value": "75+", "label": "Optional live Chrome browser tools" },
+        { "value": "0", "label": "Telemetry bytes or relay servers" }
+      ]
+    },
     "shifts": {
-      "eyebrow": "02 / INSIDE THE CENTRAL HUB",
+      "eyebrow": "03 / INSIDE THE CENTRAL HUB",
       "illustrativeBadge": "ILLUSTRATIVE CUTAWAY",
       "items": [
         {
           "id": "bridge",
           "num": "01",
           "tag": "LOCAL HUB + FILES + MCP + CHROME",
-          "headlineHtml": "Way more than a browser plugin. A <em>full local hub.</em>",
-          "body": "Vicaro Helper is a native Rust runtime on your computer that owns state, memory, schedules, and tool orchestration. Connect your local folders, shell, external MCP servers, coding IDEs, phone PWA, and optional Chrome extension into one continuous loop.",
+          "headlineHtml": "Not a browser plugin. A <em>full local hub.</em>",
+          "body": "Vicaro Helper is a native Rust runtime that owns state, memory, schedules, and tools. Plug in folders, shell, MCP servers, IDEs, your phone, and Chrome as needed.",
           "bullets": [
-            "Full local Web Command Center at 127.0.0.1:8792 plus a macOS menu bar and Windows system tray shell.",
-            "Opt-in local filesystem and shell access paired with two-way MCP (expose vicaro-mcp to Cursor, Claude Code, Codex, and Antigravity) and SHA-256 verified ClawHub skills.",
-            "Add the Chrome extension whenever you want live browser perception and 75+ browser tools inside your existing signed-in profile.",
-            "Durable checkpoints survive restarts, and QoS compute classes keep interactive chat responsive while background work queues."
+            "Web Console at 127.0.0.1:8792 plus macOS menu bar and Windows tray app.",
+            "Folder-scoped files and shell, two-way MCP (vicaro-mcp for IDEs), and SHA-256 verified ClawHub skills.",
+            "Optional Chrome extension adds 75+ tools inside your signed-in profile.",
+            "Durable checkpoints and QoS classes keep chat snappy during background jobs."
           ],
           "diagram": {
             "title": "CENTRAL INTELLIGENCE HUB · 127.0.0.1:8792",
@@ -2713,13 +2807,13 @@
           "num": "02",
           "tag": "WATCHERS, SCHEDULES & BRIEFINGS",
           "headlineHtml": "Follow-through that <em>refuses to lie</em> about uptime.",
-          "body": "Close the thread and work keeps moving. Turn standing goals into scheduled delegations, threshold watchers with shadow dry-runs, multi-step Task DAG workflows, and opt-in daily briefings where every claim links to a real runtime record.",
+          "body": "Turn goals into schedules, dry-run watchers, Task DAG workflows, and opt-in daily briefings linked straight to runtime records.",
           "bullets": [
-            "Watchers fire on intervals, daily local clock times, or work events, with cooldowns, daily caps, retries, and dead-letter replay.",
-            "Opt-in daily briefings reconcile stale read-only work first, leave uncertain writes for a human, and report a 7-day learning retrospective.",
-            "Honest coverage by design: when your laptop sleeps, Vicaro logs the exact unmonitored window and runs one coalesced catch-up on wake instead of faking 24/7 uptime."
+            "Interval, daily, or event triggers with cooldowns, caps, retries, and dead-letter replay.",
+            "Briefings reconcile read-only work first and include a 7-day learning retro.",
+            "When your laptop sleeps, Vicaro logs the gap and runs one catch-up on wake."
           ],
-          "honesty": "Local execution means scheduled work and watchers run while your computer is awake and Vicaro Helper is running. Sleep gaps are always reported plainly.",
+          "honesty": "Watchers run while your machine is awake and Helper is open. Sleep gaps are always logged plainly.",
           "diagram": {
             "title": "24-HOUR HONEST COVERAGE CHRONOGRAPH",
             "gapDuration": "5h 26m",
@@ -2753,14 +2847,14 @@
           "num": "03",
           "tag": "WORKSPACES, CHARTERS & SHA-256 AUDIT",
           "headlineHtml": "Hard isolation and <em>cryptographic proof</em> on every decision.",
-          "body": "Partition personal life, businesses, and clients inside strictly isolated workspaces with encrypted hybrid memory (graph + FTS5 + cosine recall) you inspect and own. Gate high-stakes actions with exact approvals, declared reversals, and a hash-chained audit ledger.",
+          "body": "Separate life, studio, and client work inside isolated workspaces with encrypted hybrid memory (graph + FTS5 + cosine recall) and hash-chained audit logs.",
           "bullets": [
-            "Charters spin up new venture or client workspaces in one human approval where child rules can mathematically only narrow parent authority.",
-            "Five autonomy modes (Read only to Super) plus Needs You lanes: Interrupt now, Review later, and Auto-handled.",
-            "Approval cards bind to exact arguments and DOM state. Declared connector reversals require evidence before marking verified, never faking an Undo button.",
-            "Every turn records causal traces (model, tool, policy spans), feeds a live subsystem health matrix, and appends to a SHA-256 hash-chained local JSONL audit log."
+            "Charters create workspaces in one approval; child rules can only narrow authority.",
+            "Five modes (Read only to Super) plus Needs You lanes: Interrupt, Review, Auto.",
+            "DOM-locked approvals bind exact arguments; reversals require verification evidence.",
+            "Causal traces log every turn to a SHA-256 hash-chained local JSONL ledger."
           ],
-          "honesty": "Honesty boundary: Vicaro enforces local policy and exact-argument approvals, not a trained prompt-injection classifier. No agent is immune to hostile web pages. Keep banking and untrusted sites in Read only or Ask first.",
+          "honesty": "Local policy and exact approvals, not a trained prompt-injection classifier. Keep banking and untrusted sites in Read only or Ask first.",
           "diagram": {
             "title": "SOVEREIGN VAULT & AUDIT SEAL",
             "spaces": [
@@ -2795,69 +2889,69 @@
       ]
     },
     "manifesto": {
-      "eyebrow": "03 / THE GREAT INVERSION",
-      "line1": "Cloud agents want you to rent a computer in someone else's datacenter.",
+      "eyebrow": "04 / THE GREAT INVERSION",
+      "line1": "Cloud agents rent a computer in someone else's datacenter.",
       "line2": "Vicaro turns your own machine into a sovereign command center.",
-      "indexEyebrow": "SIX REAL WORKFLOWS ACROSS EVERY SURFACE",
-      "indexSub": "Illustrative workflows showing how one local intelligence hub unites briefings, Capture, workspaces, local files, two-way MCP, phone supervision, and optional browser control.",
-      "requestLabel": "PLAIN REQUEST",
-      "outcomeLabel": "VERIFIED OUTCOME",
-      "boundaryLabel": "CONTROL BOUNDARY",
+      "indexEyebrow": "SIX REAL WORKFLOWS",
+      "indexSub": "How one local hub connects briefings, Capture, workspaces, files, MCP, your phone, and Chrome.",
+      "requestLabel": "REQUEST",
+      "outcomeLabel": "OUTCOME",
+      "boundaryLabel": "GUARDRAIL",
       "jobs": [
         {
           "num": "01",
           "tag": "BRIEFINGS + NEEDS YOU",
-          "title": "Start every morning with a reconciled executive briefing",
-          "request": "\"Every weekday at 08:00, brief me on what finished, what stalled, and what needs my decision.\"",
-          "outcome": "Reconciles stale read-only runs, separates Interrupt now from Review later, links every item to its runtime record, and shows a 7-day learning trend.",
-          "guardrail": "Zero fabricated progress · evidence-linked"
+          "title": "Reconciled morning briefings",
+          "request": "\"Every weekday at 08:00, brief me on what finished, stalled, or needs a call.\"",
+          "outcome": "Reconciles read-only runs, splits Interrupt now vs Review later, and links every item to runtime proof.",
+          "guardrail": "Evidence-linked · zero invented progress"
         },
         {
           "num": "02",
           "tag": "WORKSPACES + CHARTERS",
-          "title": "Launch isolated client or venture workspaces with hard walls",
-          "request": "\"Draft a charter for Client Alpha with read-only access to our research folder and a dry-run weekly check.\"",
-          "outcome": "Validates every capability-attenuation rule on one approval card, then creates the workspace, mounts, budget, and shadow watcher atomically.",
-          "guardrail": "Strict isolation · human-approved charter"
+          "title": "Isolated client workspaces via Charter",
+          "request": "\"Draft a Client Alpha charter with read-only research access and a dry-run weekly check.\"",
+          "outcome": "One approval validates narrowed rules and creates the workspace, mounts, budget, and shadow watcher.",
+          "guardrail": "Strict isolation · human-approved"
         },
         {
           "num": "03",
           "tag": "CAPTURE + MEMORY",
-          "title": "Turn messy brain-dumps into structured tasks and preferences",
-          "request": "\"Meeting notes: Priya owns design. I owe a draft by Friday. Remember I prefer short status updates.\"",
-          "outcome": "Triages unstructured text into editable planned tasks, due dates, and inspectable encrypted memory facts scoped cleanly to the active workspace.",
-          "guardrail": "Inspectable memory · edit or forget anytime"
+          "title": "Turn rough notes into tasks & memory",
+          "request": "\"Priya owns design. Draft due Friday. Remember I prefer short status updates.\"",
+          "outcome": "Sorts messy text into editable tasks, due dates, and encrypted workspace-scoped memory facts.",
+          "guardrail": "Inspect, edit, or forget anytime"
         },
         {
           "num": "04",
           "tag": "WATCHERS + COVERAGE",
-          "title": "Run standing threshold watchers with shadow dry-runs",
-          "request": "\"Watch this supplier portal every weekday at 09:00. Alert me only when stock falls below 10.\"",
-          "outcome": "Executes on schedule while your machine is awake, logs sleep gaps explicitly, coalesces missed intervals on wake, and alerts only on threshold crossing.",
-          "guardrail": "Shadow mode first · dead-letter replay"
+          "title": "Threshold watchers with dry-runs",
+          "request": "\"Check this supplier weekdays at 09:00. Alert me only below 10 units.\"",
+          "outcome": "Runs while awake, logs sleep gaps, coalesces missed checks on wake, and alerts only on exceptions.",
+          "guardrail": "Shadow dry-run · dead-letter replay"
         },
         {
           "num": "05",
           "tag": "FILES + CHROME SURFACE",
-          "title": "Bridge local folders and live web forms in one turn",
-          "request": "\"Read ~/Launch/kit.md and compare it against these three open vendor tabs, then save a CSV to Desktop.\"",
-          "outcome": "Combines folder-scoped local files with your existing logged-in Chrome tabs, saves the artifact to disk, and pauses before any external submit.",
-          "guardrail": "Folder grants · DOM-locked approval cards"
+          "title": "Cross local folders and live tabs",
+          "request": "\"Compare ~/Launch/kit.md against these 3 vendor tabs and save a CSV to Desktop.\"",
+          "outcome": "Joins scoped disk files with signed-in Chrome tabs, writes the CSV, and pauses before submitting.",
+          "guardrail": "Folder grants · DOM-locked approvals"
         },
         {
           "num": "06",
           "tag": "TWO-WAY MCP + PHONE PWA",
-          "title": "Connect your coding IDEs and supervise from your phone",
-          "request": "Claude Code, Cursor, Codex, or Antigravity calls vicaro-mcp while you inspect traces or approve runs from your phone over private Wi-Fi.",
-          "outcome": "Exposes live hub tools to trusted local IDEs and lets your phone supervise over LAN or Tailscale with zero Vicaro cloud relay.",
-          "guardrail": "Device-scoped approvals · SHA-256 JSONL audit"
+          "title": "IDE tools + phone supervision",
+          "request": "Cursor, Claude Code, Codex, or Antigravity calls vicaro-mcp while you review runs from your phone.",
+          "outcome": "Exposes hub tools to local IDEs and serves your phone over LAN or Tailscale with zero relay.",
+          "guardrail": "Device-scoped · SHA-256 JSONL audit"
         }
       ]
     },
     "xray": {
-      "eyebrow": "04 / ARCHITECTURAL DATA X-RAY",
+      "eyebrow": "05 / ARCHITECTURAL DATA X-RAY",
       "headingHtml": "Private by <em>topology</em>, not by privacy policy.",
-      "intro": "Inspect the physical boundary of every byte. One self-hosted Rust helper on your machine is the hub. Vicaro operates zero relay servers and collects zero telemetry.",
+      "intro": "See where every byte stops. One Rust helper runs on your machine. Zero Vicaro relays. Zero telemetry.",
       "lenses": [
         {
           "id": "local",
@@ -2865,7 +2959,7 @@
           "label": "Local Model",
           "endpoint": "Ollama · LM Studio · mlx · vLLM",
           "headline": "Zero bytes leave your hardware.",
-          "detail": "Workspaces, files, memory graphs, traces, browser text, and chat transcripts stay completely inside your computer. Your local model server handles every token.",
+          "detail": "Workspaces, files, memory, traces, tabs, and chats stay on your machine. Your local model computes every token.",
           "metrics": [
             {
               "k": "OUTBOUND CLOUD TRAFFIC",
@@ -2891,8 +2985,8 @@
           "num": "02",
           "label": "Phone PWA (LAN / Tailscale)",
           "endpoint": "Private Wi-Fi · Tailscale HTTPS · One-use QR",
-          "headline": "Supervise from your phone with zero cloud relay.",
-          "detail": "Scan a one-use 120-second QR link to open the installable console PWA on your private Wi-Fi or Tailscale tailnet. Management surfaces stay loopback-only, and your computer decides whether a phone may approve actions.",
+          "headline": "Supervise from your phone. Zero cloud relay.",
+          "detail": "Scan a 120-second QR link over Wi-Fi or Tailscale. Management stays loopback-only; your desktop grants phone approvals.",
           "metrics": [
             {
               "k": "PUBLIC ENDPOINTS",
@@ -2918,8 +3012,8 @@
           "num": "03",
           "label": "Hosted API (Optional)",
           "endpoint": "OpenAI · OpenCode · Any OpenAI-compatible API",
-          "headline": "Direct to your chosen provider. Zero middleman.",
-          "detail": "Plug in your own API key to reach frontier cloud models straight from your helper. That provider sees what you send. Vicaro never proxies requests, adds zero markup, and keeps keys locally.",
+          "headline": "Direct to your API key. Zero middleman.",
+          "detail": "Your helper calls your chosen provider directly. Keys stay local, with zero proxying or Vicaro markup.",
           "metrics": [
             {
               "k": "VICARO TELEMETRY",
@@ -2952,79 +3046,79 @@
         {
           "icon": "layout",
           "title": "Local Web Command Center",
-          "body": "Embedded console at 127.0.0.1:8792 for daily briefings, Needs You inbox, Capture, workspaces, watchers, Charters, causal traces, and audit exports."
+          "body": "Briefings, Needs You, Capture, workspaces, watchers, Charters, traces, and audit exports at 127.0.0.1:8792."
         },
         {
           "icon": "smartphone",
           "title": "Phone PWA (Private Network)",
-          "body": "Installable mobile console over private Wi-Fi or Tailscale HTTPS via one-use QR pairing, with computer-granted device approval authority."
+          "body": "Installable mobile console over Wi-Fi or Tailscale HTTPS with QR pairing and device-scoped approvals."
         },
         {
           "icon": "folder",
           "title": "Local Files, Shell & Tray",
-          "body": "Native macOS menu bar and Windows tray shells paired with opt-in, folder-scoped disk reading, writing, and auditable command execution."
+          "body": "macOS menu bar and Windows tray app with folder-scoped disk access and auditable shell runs."
         },
         {
           "icon": "plug",
           "title": "Two-Way MCP, Connectors & Skills",
-          "body": "Connect external stdio and Streamable HTTP MCP servers (OAuth 2.1 + PKCE) with credential expiry enforcement, expose vicaro-mcp to 9 IDEs, and run SHA-256 verified ClawHub skills."
+          "body": "External stdio/HTTP MCP (OAuth 2.1 + PKCE), vicaro-mcp for 9 IDEs, and SHA-256 ClawHub skills."
         },
         {
           "icon": "cpu",
           "title": "Any Model + QoS Scheduling",
-          "body": "Run Ollama, LM Studio, mlx, or vLLM locally, or any OpenAI-compatible API. P0 to P3 QoS classes ensure live chat stays fast while background watchers queue."
+          "body": "Ollama, LM Studio, mlx, vLLM, or any OpenAI-compatible API. P0 to P3 QoS keeps chat fast."
         },
         {
           "icon": "globe",
           "title": "Optional Chrome Surface",
-          "body": "Pair the Chrome extension whenever you want live browser perception and 75+ browser tools inside your existing signed-in profile, with per-site grants."
+          "body": "75+ live browser tools inside your signed-in Chrome profile, gated by per-site permissions."
         }
       ],
-      "authDisclosure": "Identity transparency: Signing in with Google or a passwordless email magic link (via Firebase Authentication) verifies identity solely to auto-pair your local console, Chrome profiles, and devices. Zero chats, pages, files, or memories are sent to Google or Firebase."
+      "authDisclosure": "Identity only: Google or email magic-link sign-in (Firebase Auth) pairs your local console and devices. Zero chats, pages, files, or memories leave for Google or Firebase."
     },
     "honesty": {
-      "eyebrow": "05 / RADICAL HONESTY",
+      "eyebrow": "06 / RADICAL HONESTY",
       "headingHtml": "Own the stack. <em>Know the trade&#8209;offs.</em>",
-      "intro": "Every AI product promises magic. We would rather lay out where Vicaro wins decisively and where cloud agents still win first.",
-      "winsTitle": "WHERE VICARO WINS DECISIVELY",
+      "intro": "Where Vicaro wins outright, and where cloud agents still fit better.",
+      "winsTitle": "WHERE VICARO WINS",
       "wins": [
         {
-          "title": "A complete local command center, not just a chat sidebar",
-          "body": "Workspaces, hybrid memory, Capture inbox, Charters, Watchers, reconciled daily briefings, causal traces, and a SHA-256 audit ledger in one Rust hub."
+          "title": "Full local command center, not a sidebar",
+          "body": "Workspaces, hybrid memory, Capture, Charters, watchers, briefings, traces, and SHA-256 audit in one Rust hub."
         },
         {
-          "title": "Your hardware, your model, zero vendor relay",
-          "body": "Run 100% locally on Ollama, LM Studio, mlx, or vLLM, or bring any OpenAI-compatible API with zero Vicaro markup and zero telemetry."
+          "title": "Your hardware, any model, zero relay",
+          "body": "Run locally on Ollama, LM Studio, mlx, or vLLM, or bring any API key with zero markup or telemetry."
         },
         {
-          "title": "Unifies local disk, two-way MCP, phone PWA, and real Chrome",
-          "body": "Cross local folders, IDE MCP hosts, private-network phone supervision, and your existing signed-in browser in one governed loop."
+          "title": "Files, two-way MCP, phone & real Chrome",
+          "body": "One governed loop across local disk, IDE MCP hosts, private LAN phone review, and signed-in tabs."
         },
         {
-          "title": "Honest observability and declared reversals",
-          "body": "Logs exact laptop sleep gaps instead of faking 24/7 uptime, and offers Undo/Reverse only when declared and backed by verification evidence."
+          "title": "Honest uptime and verified reversals",
+          "body": "Logs exact sleep gaps instead of faking 24/7 uptime. Undo appears only with verification proof."
         },
         {
-          "title": "Free to install with zero seat fees",
-          "body": "No $20/mo subscription tax. Bring local hardware or pay your chosen model API directly."
+          "title": "Free install, zero seat fees",
+          "body": "No $20/mo subscription. Pay only for your own hardware or model provider."
         }
       ],
-      "limitsTitle": "WHERE CLOUD AGENTS WIN (WE TELL YOU FIRST)",
+      "limitsTitle": "WHERE CLOUD AGENTS WIN",
       "limits": [
         {
-          "title": "Unattended runs while your laptop is asleep",
-          "body": "Today's runtime executes locally on your machine. When your computer sleeps, watchers pause, log the exact gap, and run one coalesced catch-up on wake."
+          "title": "Always-on runs while asleep",
+          "body": "Runs locally today. Sleep pauses watchers, logs the gap, and triggers one catch-up on wake."
         },
         {
-          "title": "Trained vendor prompt-injection classifiers",
-          "body": "Vicaro relies on explicit local modes, untrusted-data framing, and DOM-bound approval cards rather than a hosted classifier. Keep untrusted sites in Ask first."
+          "title": "Trained prompt-injection classifiers",
+          "body": "Uses local modes, untrusted-data framing, and DOM-locked approvals instead of a hosted classifier."
         },
         {
-          "title": "Zero local installation",
-          "body": "Installing Vicaro Helper, picking a model endpoint, and pairing optional surfaces takes about two minutes upfront."
+          "title": "Zero local install",
+          "body": "Installing Helper, picking a model, and pairing surfaces takes about two minutes."
         }
       ],
-      "matrixSummary": "Inspect full category comparison matrix (Vicaro vs Cloud Agents vs AI Browsers vs Vendor Extensions)",
+      "matrixSummary": "Compare Vicaro vs Cloud Agents, AI Browsers, and Vendor Extensions",
       "columns": [
         "Capability",
         "Vicaro",
@@ -3090,40 +3184,40 @@
           "extensions": "Paid AI subscription"
         }
       ],
-      "roadmapEyebrow": "THE COMMAND CENTER HORIZON",
+      "roadmapEyebrow": "ON THE ROADMAP",
       "roadmapHeadingHtml": "Where Vicaro goes <em>next.</em>",
-      "roadmapIntro": "Explicitly planned roadmap architecture from VISION.md. Clearly separated from what ships today so you always know what runs now versus what is coming next.",
-      "roadmapBadge": "ON THE ROADMAP",
+      "roadmapIntro": "Planned work from VISION.md, clearly separated from what ships today.",
+      "roadmapBadge": "PLANNED",
       "roadmap": [
         {
           "num": "R1",
           "title": "Always-On Hub + Edge Nodes",
-          "body": "Split the central hub from outbound mTLS/WSS edge capability nodes so monitoring and execution run 24/7 even when laptops close."
+          "body": "Split the hub from outbound mTLS/WSS edge nodes so work continues when laptops close."
         },
         {
           "num": "R2",
           "title": "Native Desktop & Mobile Apps",
-          "body": "Dedicated native clients with global multi-modal capture shortcuts, ambient OS awareness, push alerts, and WebAuthn biometric step-up approvals."
+          "body": "Global capture shortcuts, ambient OS awareness, push alerts, and WebAuthn step-up approvals."
         },
         {
           "num": "R3",
           "title": "Hierarchical Multi-Agent QA",
-          "body": "Chief-of-staff delegation across specialized department sub-agents with internal self-correction and QA loops before escalation."
+          "body": "Chief-of-staff delegation to specialist sub-agents with self-check loops before escalation."
         },
         {
           "num": "R4",
           "title": "Growth Engine & WASM Plugins",
-          "body": "Goal-anchored OKR alignment, opaque free/busy calendar bridges across strict workspaces, and an isolated WASM/sidecar plugin ecosystem."
+          "body": "OKR alignment, opaque calendar free/busy bridges across walls, and sandboxed WASM plugins."
         }
       ]
     },
     "deploy": {
-      "eyebrow": "06 / DEPLOY THE CENTRAL HUB",
+      "eyebrow": "07 / DEPLOY THE CENTRAL HUB",
       "headingHtml": "Own your command center in <em>two minutes.</em>",
-      "sub": "Start with the local Rust helper on macOS 13.5+ or Windows 10/11, then connect your model and whichever surfaces you want. Linux packaging exists in repo; release tarballs coming soon.",
+      "sub": "Install the local Rust helper on macOS 13.5+ or Windows 10/11, pick a model, and add surfaces as you go. Linux tarballs coming soon.",
       "figure": "$0",
       "unit": "FREE TO INSTALL · BRING YOUR OWN MODEL",
-      "pricingBody": "No seat fee, no Vicaro subscription, and zero usage markup. Run local models free on your hardware, or plug in your own API key directly.",
+      "pricingBody": "Zero seat fees, zero subscriptions, zero markup. Run local models free or plug in your own API key.",
       "included": [
         "Local macOS & Windows Rust hub + tray app",
         "Full Web Command Center (127.0.0.1:8792)",
@@ -3132,19 +3226,19 @@
         "Needs You lanes, 5 modes, traces & SHA-256 audit",
         "Phone PWA (LAN/Tailscale), 2-way MCP & Chrome surface"
       ],
-      "honestPricing": "Closed source, self-hosted. Free today. Your hardware or chosen model provider covers inference costs.",
-      "step1Heading": "Install Vicaro Helper (The Central Hub)",
-      "step2Heading": "Open Command Center, sign in & pick a model",
-      "step2BodyHtml": "Click <strong>Open web UI</strong> from the Vicaro menu bar (macOS) or system tray (Windows) to launch <code>http://127.0.0.1:8792</code>. Sign in with Google or a passwordless email link (identity only), then choose Ollama, LM Studio, mlx, vLLM, or any OpenAI-compatible provider.",
-      "step2Note": "Identity verification pairs your console, devices, and browsers automatically. Zero chats, pages, files, or memories go to Google or Firebase.",
-      "step3Heading": "Connect your surfaces (optional & modular)",
-      "step3Body": "Use Vicaro straight from the Web Console right away, or plug in the optional Chrome extension for live browser automation, scan a QR code for your Phone PWA, enable local folders/shell, or register vicaro-mcp in Cursor, Claude Code, Codex, Antigravity, or VS Code.",
+      "honestPricing": "Closed source, self-hosted, free today. You only cover your hardware or model API.",
+      "step1Heading": "Install Vicaro Helper",
+      "step2Heading": "Sign in & pick a model",
+      "step2BodyHtml": "Click <strong>Open web UI</strong> from the menu bar or tray to open <code>http://127.0.0.1:8792</code>. Sign in with Google or email link, then pick Ollama, LM Studio, mlx, vLLM, or any OpenAI-compatible API.",
+      "step2Note": "Identity-only pairing. Zero chats, pages, files, or memories go to Google or Firebase.",
+      "step3Heading": "Add surfaces (optional)",
+      "step3Body": "Start in the Web Console, or add the Chrome extension, scan a QR for your Phone PWA, mount local folders, or wire vicaro-mcp into your IDE.",
       "chromeCta": "Pair Chrome Extension",
       "docsCta": "Read Full Setup Docs",
-      "step1Body": "Run one command on macOS or Windows to install the native Rust hub and menu bar / system tray shell. No sudo or admin privileges. Vicaro Helper verifies SHA-256 checksums and updates itself automatically (pause updates anytime from the menu bar or tray)."
+      "step1Body": "One CLI command installs the Rust hub and tray app with no sudo or admin needed. SHA-256 verified auto-updates can be paused anytime."
     },
     "faq": {
-      "eyebrow": "07 / HONEST ANSWERS",
+      "eyebrow": "HONEST ANSWERS",
       "topics": [
         {
           "id": "all",
@@ -3184,7 +3278,11 @@
           "href": "/docs/"
         },
         {
-          "label": "Command Center",
+          "label": "Live Console",
+          "href": "/#console"
+        },
+        {
+          "label": "Central Hub",
           "href": "/#shifts"
         },
         {
@@ -3198,6 +3296,10 @@
         {
           "label": "Privacy",
           "href": "/privacy.html"
+        },
+        {
+          "label": "FAQ",
+          "href": "/faq.html"
         },
         {
           "label": "Support",

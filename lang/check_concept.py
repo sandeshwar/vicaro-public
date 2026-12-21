@@ -47,6 +47,17 @@ ALLOWLIST = {
     "Vicaro is a personal AI assistant that runs on your computer, works across your browser and files, and follows through on recurring work. You decide what it can do on its own. Mac and Windows with Chrome 116 or newer. See": "noscript fallback paragraph (static shell)",
     "install steps": "noscript fallback link label (static shell)",
     "documentation": "noscript fallback docs link label (static shell)",
+    # --- landing-only interactive showcase & FAQ bridge chrome ---
+    "Frequently asked questions": "FAQ bridge section aria-label",
+    "Questions about local models, privacy, safety modes, or setup?": "landing FAQ bridge prompt linking to /faq.html",
+    "Read the FAQ": "landing FAQ bridge CTA button label",
+    "Console preview theme": "ConsoleShowcase theme toggle aria-label",
+    "What happens next": "install flow strip aria-label",
+    "Verifies SHA-256 checksum": "install flow strip step 01 label",
+    "Adds menu bar / tray icon": "install flow strip step 02 label",
+    "Opens": "install flow strip step 03 prefix before 127.0.0.1:8792",
+    "Send to desktop": "install share/mailto utility button label",
+    "Install Vicaro on my computer": "mailto subject fallback for Send to desktop",
 }
 
 STR_RE = re.compile(r"""'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`""", re.S)

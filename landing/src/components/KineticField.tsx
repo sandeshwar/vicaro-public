@@ -55,7 +55,7 @@ export default function KineticField() {
       const baseR = Math.min(width, height) * (isCompact ? 0.38 : 0.34);
 
       const step = isCompact ? 56 : 72;
-      ctx.strokeStyle = rgba(245, 239, 230, 0.04);
+      ctx.strokeStyle = rgba(232, 242, 242, 0.04);
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (let x = (width % step) * 0.5; x < width; x += step) {
@@ -68,7 +68,7 @@ export default function KineticField() {
       }
       ctx.stroke();
 
-      ctx.strokeStyle = rgba(245, 239, 230, 0.08);
+      ctx.strokeStyle = rgba(232, 242, 242, 0.08);
       ctx.beginPath();
       ctx.moveTo(cx, 0);
       ctx.lineTo(cx, height);
@@ -77,12 +77,21 @@ export default function KineticField() {
       ctx.stroke();
 
       const diag = Math.max(width, height) * 0.7;
-      ctx.strokeStyle = rgba(245, 239, 230, 0.035);
+      ctx.strokeStyle = rgba(232, 242, 242, 0.035);
       ctx.beginPath();
       ctx.moveTo(cx - diag, cy - diag);
       ctx.lineTo(cx + diag, cy + diag);
       ctx.moveTo(cx - diag, cy + diag);
       ctx.lineTo(cx + diag, cy - diag);
+      ctx.stroke();
+
+      // Soft breathing telemetry pulse expanding from the local hub origin.
+      const pulsePhase = (t * 0.24) % 1;
+      const pulseR = baseR * 0.14 + pulsePhase * baseR * 1.18;
+      ctx.beginPath();
+      ctx.arc(cx, cy, pulseR, 0, Math.PI * 2);
+      ctx.strokeStyle = rgba(45, 212, 191, (1 - pulsePhase) * 0.22);
+      ctx.lineWidth = 1;
       ctx.stroke();
 
       const radii = [baseR * 0.44, baseR * 0.78, baseR * 1.12, baseR * 1.48];
@@ -91,10 +100,10 @@ export default function KineticField() {
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.strokeStyle =
           idx === 1
-            ? rgba(235, 76, 46, 0.34)
+            ? rgba(45, 212, 191, 0.34)
             : idx === 2
-              ? rgba(245, 239, 230, 0.12)
-              : rgba(245, 239, 230, 0.065);
+              ? rgba(232, 242, 242, 0.12)
+              : rgba(232, 242, 242, 0.065);
         ctx.lineWidth = idx === 1 ? 1.25 : 1;
         if (idx === 3) ctx.setLineDash([4, 8]);
         else ctx.setLineDash([]);
@@ -104,7 +113,7 @@ export default function KineticField() {
 
       const tickR = baseR * 1.12;
       const rot = t * 0.08;
-      ctx.strokeStyle = rgba(245, 239, 230, 0.22);
+      ctx.strokeStyle = rgba(232, 242, 242, 0.22);
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (let i = 0; i < 72; i++) {
@@ -117,36 +126,62 @@ export default function KineticField() {
       ctx.stroke();
 
       const arcR = baseR * 0.78;
-      const startA = t * 0.36;
+      const startA = t * 0.34;
+      const arcSpan = Math.PI * 0.62;
+      const arcGrad = ctx.createConicGradient(startA, cx, cy);
+      arcGrad.addColorStop(0, rgba(45, 212, 191, 0));
+      arcGrad.addColorStop(arcSpan / (Math.PI * 2), rgba(45, 212, 191, 0.92));
+      arcGrad.addColorStop(Math.min(1, arcSpan / (Math.PI * 2) + 0.01), rgba(45, 212, 191, 0));
       ctx.beginPath();
-      ctx.arc(cx, cy, arcR, startA, startA + Math.PI * 0.58);
-      ctx.strokeStyle = rgba(235, 76, 46, 0.85);
+      ctx.arc(cx, cy, arcR, startA, startA + arcSpan);
+      ctx.strokeStyle = arcGrad;
       ctx.lineWidth = 2;
       ctx.stroke();
 
       const innerR = baseR * 0.44;
-      const startB = -t * 0.45 + 1.2;
+      const startB = -t * 0.48 + 1.2;
+      const spanB = Math.PI * 0.46;
+      const innerGrad = ctx.createConicGradient(startB + spanB, cx, cy);
+      innerGrad.addColorStop(0, rgba(232, 242, 242, 0.72));
+      innerGrad.addColorStop(0.25, rgba(232, 242, 242, 0));
       ctx.beginPath();
-      ctx.arc(cx, cy, innerR, startB, startB + Math.PI * 0.42);
-      ctx.strokeStyle = rgba(245, 239, 230, 0.55);
+      ctx.arc(cx, cy, innerR, startB, startB + spanB);
+      ctx.strokeStyle = innerGrad;
       ctx.lineWidth = 1.6;
       ctx.stroke();
 
-      const nodeAngle = startA + Math.PI * 0.58;
+      // Secondary counter-orbit beacon on the outer dashed ring.
+      const outerR = baseR * 1.12;
+      const outerA = -t * 0.16 + 2.4;
+      const ox = cx + Math.cos(outerA) * outerR;
+      const oy = cy + Math.sin(outerA) * outerR;
+      ctx.fillStyle = rgba(232, 242, 242, 0.8);
+      ctx.beginPath();
+      ctx.arc(ox, oy, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      const nodeAngle = startA + arcSpan;
       const nx = cx + Math.cos(nodeAngle) * arcR;
       const ny = cy + Math.sin(nodeAngle) * arcR;
-      ctx.fillStyle = "#EB4C2E";
+      const glow = ctx.createRadialGradient(nx, ny, 0, nx, ny, 16);
+      glow.addColorStop(0, rgba(45, 212, 191, 0.65));
+      glow.addColorStop(1, rgba(45, 212, 191, 0));
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(nx, ny, 16, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#2DD4BF";
       ctx.beginPath();
       ctx.arc(nx, ny, 3.5, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.strokeStyle = rgba(235, 76, 46, 0.45);
+      ctx.strokeStyle = rgba(45, 212, 191, 0.45);
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.arc(nx, ny, 10, 0, Math.PI * 2);
       ctx.stroke();
 
-      ctx.strokeStyle = rgba(245, 239, 230, 0.7);
+      ctx.strokeStyle = rgba(232, 242, 242, 0.7);
       ctx.lineWidth = 1.25;
       ctx.beginPath();
       ctx.moveTo(cx, cy - 8);
@@ -158,9 +193,9 @@ export default function KineticField() {
 
       if (!isCompact) {
         ctx.font = `500 10px ${monoFamily}`;
-        ctx.fillStyle = rgba(245, 239, 230, 0.38);
+        ctx.fillStyle = rgba(232, 242, 242, 0.42);
         ctx.fillText(canvasOrigin, cx + 14, cy - 10);
-        ctx.fillStyle = rgba(235, 76, 46, 0.74);
+        ctx.fillStyle = rgba(45, 212, 191, 0.78);
         ctx.fillText(canvasBoundary, cx + arcR + 12, cy - 6);
       }
     };

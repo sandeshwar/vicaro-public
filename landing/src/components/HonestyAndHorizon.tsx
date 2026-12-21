@@ -1,4 +1,4 @@
-import { AlertTriangle, Check, ChevronDown } from "lucide-react";
+import { AlertTriangle, Check } from "lucide-react";
 import { landing } from "../content";
 import { Reveal, Rich } from "./ui";
 
@@ -55,12 +55,9 @@ export default function HonestyAndHorizon() {
           </Reveal>
         </div>
 
-        {/* Optional Full Category Matrix Disclosure */}
-        <details className="matrix-disclosure">
-          <summary>
-            <span>{honesty.matrixSummary}</span>
-            <ChevronDown size={17} aria-hidden="true" />
-          </summary>
+        {/* Full Category Comparison Matrix */}
+        <div className="matrix-open">
+          <p className="matrix-kicker mono-stamp accent">{honesty.matrixSummary}</p>
           <div className="matrix-scroll">
             <table className="matrix-table">
               <thead>
@@ -85,7 +82,7 @@ export default function HonestyAndHorizon() {
               </tbody>
             </table>
           </div>
-        </details>
+        </div>
 
         {/* The Command Center Horizon (Explicitly Badged Roadmap) */}
         <div className="horizon-block" id="roadmap">

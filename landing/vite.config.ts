@@ -14,6 +14,7 @@ export default defineConfig({
       input: {
         main: fromHere("./index.html"),
         docs: fromHere("./docs/index.html"),
+        faq: fromHere("./faq.html"),
         privacy: fromHere("./privacy.html"),
         support: fromHere("./support.html"),
       },

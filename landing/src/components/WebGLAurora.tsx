@@ -2,6 +2,14 @@ import { useEffect, useRef } from "react";
 import VERT from "../shaders/aurora.vert.glsl?raw";
 import FRAG from "../shaders/aurora.frag.glsl?raw";
 
+// Single palette switch for the WebGL hero aurora (rgb normalized 0..1).
+export const AURORA_PALETTE = {
+  base: [0.035, 0.047, 0.051] as const,
+  low: [0.035, 0.19, 0.21] as const,
+  mid: [0.08, 0.72, 0.65] as const,
+  hi: [0.76, 0.96, 0.94] as const,
+};
+
 export default function WebGLAurora() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -56,12 +64,17 @@ export default function WebGLAurora() {
     const resLoc = gl.getUniformLocation(prog, "u_res");
     const timeLoc = gl.getUniformLocation(prog, "u_time");
     const mouseLoc = gl.getUniformLocation(prog, "u_mouse");
+    gl.uniform3f(gl.getUniformLocation(prog, "u_base"), ...AURORA_PALETTE.base);
+    gl.uniform3f(gl.getUniformLocation(prog, "u_low"), ...AURORA_PALETTE.low);
+    gl.uniform3f(gl.getUniformLocation(prog, "u_mid"), ...AURORA_PALETTE.mid);
+    gl.uniform3f(gl.getUniformLocation(prog, "u_hi"), ...AURORA_PALETTE.hi);
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let rafId = 0;
     let inView = true;
+    let hidden = document.hidden;
     let start = performance.now();
-    let tx = 0.68;
+    let tx = 0.7;
     let ty = 0.56;
     let mx = tx;
     let my = ty;
@@ -75,8 +88,8 @@ export default function WebGLAurora() {
     };
 
     const render = (now: number) => {
-      mx += (tx - mx) * 0.05;
-      my += (ty - my) * 0.05;
+      mx += (tx - mx) * 0.045;
+      my += (ty - my) * 0.045;
       gl.uniform2f(resLoc, canvas.width, canvas.height);
       gl.uniform1f(timeLoc, (now - start) * 0.001);
       gl.uniform2f(mouseLoc, mx, my);
@@ -84,7 +97,7 @@ export default function WebGLAurora() {
     };
 
     const loop = (now: number) => {
-      if (inView) render(now);
+      if (inView && !hidden) render(now);
       rafId = window.requestAnimationFrame(loop);
     };
 
@@ -93,6 +106,10 @@ export default function WebGLAurora() {
       if (rect.width <= 0 || rect.height <= 0) return;
       tx = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
       ty = Math.min(1, Math.max(0, 1 - (e.clientY - rect.top) / rect.height));
+    };
+
+    const onVisibility = () => {
+      hidden = document.hidden;
     };
 
     const io = new IntersectionObserver(
@@ -105,9 +122,10 @@ export default function WebGLAurora() {
 
     resize();
     window.addEventListener("resize", resize);
+    document.addEventListener("visibilitychange", onVisibility);
 
     if (reduced) {
-      start = performance.now() - 4000;
+      start = performance.now() - 4800;
       render(performance.now());
     } else {
       window.addEventListener("pointermove", onMove, { passive: true });
@@ -117,6 +135,7 @@ export default function WebGLAurora() {
     return () => {
       io.disconnect();
       window.removeEventListener("resize", resize);
+      document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("pointermove", onMove);
       if (rafId) window.cancelAnimationFrame(rafId);
       gl.deleteBuffer(buf);

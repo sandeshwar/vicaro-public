@@ -67,6 +67,7 @@ function main() {
     // 3. Overlay all built SSG output from landing/dist/
     const distFiles = [
       "index.html",
+      "faq.html",
       "privacy.html",
       "support.html",
       "404.html",
@@ -85,7 +86,7 @@ function main() {
     for (const rel of distFiles) {
       copyIfExists(path.join(DIST_DIR, rel), path.join(siteDir, rel));
     }
-    for (const dir of ["docs", "og", "landing-assets", "fonts"]) {
+    for (const dir of ["docs", "og", "showcase", "landing-assets", "fonts"]) {
       copyIfExists(path.join(DIST_DIR, dir), path.join(siteDir, dir));
     }
 
@@ -101,6 +102,7 @@ function main() {
       "auth/index.html",
       "uninstall.html",
       "index.html",
+      "faq.html",
       "privacy.html",
       "support.html",
       "404.html",
@@ -111,8 +113,11 @@ function main() {
       "site.webmanifest",
       "og.png",
       "og/docs.png",
+      "og/faq.png",
       "og/privacy.png",
       "og/support.png",
+      "showcase/chats-dark.webp",
+      "showcase/settings-dark.webp",
       "docs/index.html",
       "docs/overview/index.html",
       "docs/mcp-skills/index.html",

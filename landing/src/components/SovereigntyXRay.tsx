@@ -56,14 +56,14 @@ export default function SovereigntyXRay() {
           <div className="xray-wire-wrap" aria-hidden="true">
             <svg viewBox="0 0 900 44" preserveAspectRatio="none">
               {/* Base hairline track */}
-              <line x1="80" y1="22" x2="820" y2="22" stroke="rgba(245,239,230,0.12)" strokeWidth="2" strokeDasharray="4 6" />
+              <line x1="80" y1="22" x2="820" y2="22" stroke="rgba(232,242,242,0.12)" strokeWidth="2" strokeDasharray="4 6" />
               {/* Zone A always illuminated */}
               <motion.line
                 x1="80"
                 y1="22"
                 x2="280"
                 y2="22"
-                stroke="#59C98E"
+                stroke="#2DD4BF"
                 strokeWidth="3"
                 initial={false}
                 animate={{ opacity: 1 }}
@@ -74,7 +74,7 @@ export default function SovereigntyXRay() {
                 y1="22"
                 x2="580"
                 y2="22"
-                stroke={lanActive ? "#4E8DF0" : cloudActive ? "#EB4C2E" : "rgba(245,239,230,0.08)"}
+                stroke={lanActive ? "#4E8DF0" : cloudActive ? "#F59E0B" : "rgba(232,242,242,0.08)"}
                 strokeWidth={lanActive || cloudActive ? "3" : "1.5"}
                 initial={false}
                 animate={{ opacity: lanActive || cloudActive ? 1 : 0.25 }}
@@ -86,16 +86,16 @@ export default function SovereigntyXRay() {
                 y1="22"
                 x2="820"
                 y2="22"
-                stroke={cloudActive ? "#EB4C2E" : "rgba(245,239,230,0.08)"}
+                stroke={cloudActive ? "#F59E0B" : "rgba(232,242,242,0.08)"}
                 strokeWidth={cloudActive ? "3" : "1.5"}
                 initial={false}
                 animate={{ opacity: cloudActive ? 1 : 0.2 }}
                 transition={{ duration: 0.3 }}
               />
               {/* Node anchors */}
-              <circle cx="150" cy="22" r="6" fill="#59C98E" />
-              <circle cx="450" cy="22" r="6" fill={lanActive ? "#4E8DF0" : "#2D2926"} stroke="rgba(245,239,230,0.25)" />
-              <circle cx="750" cy="22" r="6" fill={cloudActive ? "#EB4C2E" : "#2D2926"} stroke="rgba(245,239,230,0.25)" />
+              <circle cx="150" cy="22" r="6" fill="#2DD4BF" />
+              <circle cx="450" cy="22" r="6" fill={lanActive ? "#4E8DF0" : "#1F292D"} stroke="rgba(232,242,242,0.25)" />
+              <circle cx="750" cy="22" r="6" fill={cloudActive ? "#F59E0B" : "#1F292D"} stroke="rgba(232,242,242,0.25)" />
             </svg>
           </div>
 

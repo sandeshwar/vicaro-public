@@ -36,7 +36,8 @@
 ## Complete Reference & Support
 
 - [Full Markdown Corpus for LLMs](https://vicaro.tech/llms-full.txt): Single-file complete documentation, trade-offs, and FAQ.
-- [Home](https://vicaro.tech/): Product overview, data sovereignty X-ray, comparison, and setup.
+- [Home](https://vicaro.tech/): Product overview, live console showcase, data sovereignty X-ray, comparison, and setup.
+- [FAQ](https://vicaro.tech/faq.html): Honest answers on setup, models, privacy, safety, and pricing.
 - [Support](https://vicaro.tech/support.html): Troubleshooting helper connection, models, permissions, and uninstall.
 - [Privacy Policy](https://vicaro.tech/privacy.html): Exact data flow, permissions, and local storage details.
 - [GitHub Releases](https://github.com/sandeshwar/vicaro-public/releases): Release binaries and SHA-256 checksums.

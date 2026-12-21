@@ -1,53 +1,53 @@
 # Vicaro: Complete Product Specification & Operator Manual
 
 Canonical URL: https://vicaro.tech/
-Last updated: 2026-12-14
+Last updated: 2026-12-19
 
 Self-hosted autonomous personal assistant and operational command center on macOS and Windows. Runs your local web console, phone PWA, workspaces, watchers, briefings, local files, two-way MCP, and optional Chrome automation with your model. Free. Zero Vicaro cloud.
 
 ## Pricing & Licensing
 
 - Price: $0 (FREE TO INSTALL · BRING YOUR OWN MODEL)
-- Details: No seat fee, no Vicaro subscription, and zero usage markup. Run local models free on your hardware, or plug in your own API key directly.
-- License note: Closed source, self-hosted. Free today. Your hardware or chosen model provider covers inference costs.
+- Details: Zero seat fees, zero subscriptions, zero markup. Run local models free or plug in your own API key.
+- License note: Closed source, self-hosted, free today. You only cover your hardware or model API.
 
 ## Connected Surfaces (Shipped Today)
 
-- **Local Web Command Center:** Embedded console at 127.0.0.1:8792 for daily briefings, Needs You inbox, Capture, workspaces, watchers, Charters, causal traces, and audit exports.
-- **Phone PWA (Private Network):** Installable mobile console over private Wi-Fi or Tailscale HTTPS via one-use QR pairing, with computer-granted device approval authority.
-- **Local Files, Shell & Tray:** Native macOS menu bar and Windows tray shells paired with opt-in, folder-scoped disk reading, writing, and auditable command execution.
-- **Two-Way MCP, Connectors & Skills:** Connect external stdio and Streamable HTTP MCP servers (OAuth 2.1 + PKCE) with credential expiry enforcement, expose vicaro-mcp to 9 IDEs, and run SHA-256 verified ClawHub skills.
-- **Any Model + QoS Scheduling:** Run Ollama, LM Studio, mlx, or vLLM locally, or any OpenAI-compatible API. P0 to P3 QoS classes ensure live chat stays fast while background watchers queue.
-- **Optional Chrome Surface:** Pair the Chrome extension whenever you want live browser perception and 75+ browser tools inside your existing signed-in profile, with per-site grants.
+- **Local Web Command Center:** Briefings, Needs You, Capture, workspaces, watchers, Charters, traces, and audit exports at 127.0.0.1:8792.
+- **Phone PWA (Private Network):** Installable mobile console over Wi-Fi or Tailscale HTTPS with QR pairing and device-scoped approvals.
+- **Local Files, Shell & Tray:** macOS menu bar and Windows tray app with folder-scoped disk access and auditable shell runs.
+- **Two-Way MCP, Connectors & Skills:** External stdio/HTTP MCP (OAuth 2.1 + PKCE), vicaro-mcp for 9 IDEs, and SHA-256 ClawHub skills.
+- **Any Model + QoS Scheduling:** Ollama, LM Studio, mlx, vLLM, or any OpenAI-compatible API. P0 to P3 QoS keeps chat fast.
+- **Optional Chrome Surface:** 75+ live browser tools inside your signed-in Chrome profile, gated by per-site permissions.
 
 ## Three Exact Data Paths
 
-- **Local Model (Ollama · LM Studio · mlx · vLLM):** Zero bytes leave your hardware. Workspaces, files, memory graphs, traces, browser text, and chat transcripts stay completely inside your computer. Your local model server handles every token.
-- **Phone PWA (LAN / Tailscale) (Private Wi-Fi · Tailscale HTTPS · One-use QR):** Supervise from your phone with zero cloud relay. Scan a one-use 120-second QR link to open the installable console PWA on your private Wi-Fi or Tailscale tailnet. Management surfaces stay loopback-only, and your computer decides whether a phone may approve actions.
-- **Hosted API (Optional) (OpenAI · OpenCode · Any OpenAI-compatible API):** Direct to your chosen provider. Zero middleman. Plug in your own API key to reach frontier cloud models straight from your helper. That provider sees what you send. Vicaro never proxies requests, adds zero markup, and keeps keys locally.
+- **Local Model (Ollama · LM Studio · mlx · vLLM):** Zero bytes leave your hardware. Workspaces, files, memory, traces, tabs, and chats stay on your machine. Your local model computes every token.
+- **Phone PWA (LAN / Tailscale) (Private Wi-Fi · Tailscale HTTPS · One-use QR):** Supervise from your phone. Zero cloud relay. Scan a 120-second QR link over Wi-Fi or Tailscale. Management stays loopback-only; your desktop grants phone approvals.
+- **Hosted API (Optional) (OpenAI · OpenCode · Any OpenAI-compatible API):** Direct to your API key. Zero middleman. Your helper calls your chosen provider directly. Keys stay local, with zero proxying or Vicaro markup.
 
-Identity disclosure: Identity transparency: Signing in with Google or a passwordless email magic link (via Firebase Authentication) verifies identity solely to auto-pair your local console, Chrome profiles, and devices. Zero chats, pages, files, or memories are sent to Google or Firebase.
+Identity disclosure: Identity only: Google or email magic-link sign-in (Firebase Auth) pairs your local console and devices. Zero chats, pages, files, or memories leave for Google or Firebase.
 
 ## Where Vicaro Wins vs. Honest Trade-Offs
 
 ### Where Vicaro Wins Decisively
-- **A complete local command center, not just a chat sidebar:** Workspaces, hybrid memory, Capture inbox, Charters, Watchers, reconciled daily briefings, causal traces, and a SHA-256 audit ledger in one Rust hub.
-- **Your hardware, your model, zero vendor relay:** Run 100% locally on Ollama, LM Studio, mlx, or vLLM, or bring any OpenAI-compatible API with zero Vicaro markup and zero telemetry.
-- **Unifies local disk, two-way MCP, phone PWA, and real Chrome:** Cross local folders, IDE MCP hosts, private-network phone supervision, and your existing signed-in browser in one governed loop.
-- **Honest observability and declared reversals:** Logs exact laptop sleep gaps instead of faking 24/7 uptime, and offers Undo/Reverse only when declared and backed by verification evidence.
-- **Free to install with zero seat fees:** No $20/mo subscription tax. Bring local hardware or pay your chosen model API directly.
+- **Full local command center, not a sidebar:** Workspaces, hybrid memory, Capture, Charters, watchers, briefings, traces, and SHA-256 audit in one Rust hub.
+- **Your hardware, any model, zero relay:** Run locally on Ollama, LM Studio, mlx, or vLLM, or bring any API key with zero markup or telemetry.
+- **Files, two-way MCP, phone & real Chrome:** One governed loop across local disk, IDE MCP hosts, private LAN phone review, and signed-in tabs.
+- **Honest uptime and verified reversals:** Logs exact sleep gaps instead of faking 24/7 uptime. Undo appears only with verification proof.
+- **Free install, zero seat fees:** No $20/mo subscription. Pay only for your own hardware or model provider.
 
 ### Where Cloud Agents Win (Honest Trade-Offs)
-- **Unattended runs while your laptop is asleep:** Today's runtime executes locally on your machine. When your computer sleeps, watchers pause, log the exact gap, and run one coalesced catch-up on wake.
-- **Trained vendor prompt-injection classifiers:** Vicaro relies on explicit local modes, untrusted-data framing, and DOM-bound approval cards rather than a hosted classifier. Keep untrusted sites in Ask first.
-- **Zero local installation:** Installing Vicaro Helper, picking a model endpoint, and pairing optional surfaces takes about two minutes upfront.
+- **Always-on runs while asleep:** Runs locally today. Sleep pauses watchers, logs the gap, and triggers one catch-up on wake.
+- **Trained prompt-injection classifiers:** Uses local modes, untrusted-data framing, and DOM-locked approvals instead of a hosted classifier.
+- **Zero local install:** Installing Helper, picking a model, and pairing surfaces takes about two minutes.
 
 ## Explicitly Labeled Roadmap (Not Claimed as Shipped Today)
 
-- **R1 Always-On Hub + Edge Nodes:** Split the central hub from outbound mTLS/WSS edge capability nodes so monitoring and execution run 24/7 even when laptops close.
-- **R2 Native Desktop & Mobile Apps:** Dedicated native clients with global multi-modal capture shortcuts, ambient OS awareness, push alerts, and WebAuthn biometric step-up approvals.
-- **R3 Hierarchical Multi-Agent QA:** Chief-of-staff delegation across specialized department sub-agents with internal self-correction and QA loops before escalation.
-- **R4 Growth Engine & WASM Plugins:** Goal-anchored OKR alignment, opaque free/busy calendar bridges across strict workspaces, and an isolated WASM/sidecar plugin ecosystem.
+- **R1 Always-On Hub + Edge Nodes:** Split the hub from outbound mTLS/WSS edge nodes so work continues when laptops close.
+- **R2 Native Desktop & Mobile Apps:** Global capture shortcuts, ambient OS awareness, push alerts, and WebAuthn step-up approvals.
+- **R3 Hierarchical Multi-Agent QA:** Chief-of-staff delegation to specialist sub-agents with self-check loops before escalation.
+- **R4 Growth Engine & WASM Plugins:** OKR alignment, opaque calendar free/busy bridges across walls, and sandboxed WASM plugins.
 
 ## Complete Operator Documentation
 
@@ -308,7 +308,7 @@ Yes. Vicaro runs in the Chrome profile you already use, with your tabs, signed-i
 Yes. Vicaro Helper includes a web console that runs locally on your computer. Open it with Open web UI in the menu bar / system tray or from the side panel. It has an inbox for approvals, delegated tasks and schedules, saved chats, the activity audit, tools, skills, MCP servers, connections, models and autonomy settings.
 
 ### Why do I have to use Terminal?
-On macOS, the helper app is not notarized by Apple yet, so a browser download would be blocked by Gatekeeper; the curl command avoids quarantine, verifies the SHA-256 checksum, and installs without sudo . On Windows, you can use the .exe installer (click More info → Run anyway if SmartScreen prompts while code signing is pending) or run install.ps1 in PowerShell.
+On macOS, the helper app is not notarized by Apple yet, so a browser download would be blocked by Gatekeeper; the curl command avoids quarantine, verifies the SHA-256 checksum, and installs without sudo . On Windows, we currently offer CLI installation only via install.ps1 in PowerShell (verifies the zip SHA-256 directly, no admin privileges required) while signed GUI installers are in progress.
 
 ### Does it work while my computer is asleep?
 No. The helper runs locally on your computer, so it needs to be awake and the helper running.
