@@ -1,0 +1,67 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "vicaro.google",
+  "displayName": "Google",
+  "version": "1.0.0",
+  "description": "Gmail, Calendar, Drive and Contacts, through Google’s own tool servers. It can write drafts, but not send them.",
+  "author": { "name": "Vicaro" },
+  "extensions": {
+    "com.vicaro": {
+      "api": 1,
+      "service": {
+        "help": "https://console.cloud.google.com/auth/clients",
+        "steps": [
+          { "text": "Create a project in Google Cloud, or choose one. It costs nothing.", "link": "https://console.cloud.google.com/projectcreate" },
+          { "text": "Turn on what Vicaro uses, all on one page.", "link": "https://console.cloud.google.com/flows/enableapi?apiid=gmail.googleapis.com,calendar-json.googleapis.com,drive.googleapis.com,people.googleapis.com,gmailmcp.googleapis.com,calendarmcp.googleapis.com,drivemcp.googleapis.com" },
+          { "text": "Set up the consent screen for “External” users, then publish the app under “Audience”. Until it is published, Google ends every sign-in after 7 days. Google will say that it hasn’t verified the app. That is fine, because the app is your own.", "link": "https://console.cloud.google.com/auth/overview" },
+          { "text": "Create a client of the kind “Web application”, with the address below as its redirect URI. If Google asks, say that it is used by an AI-powered agent.", "link": "https://console.cloud.google.com/auth/clients" }
+        ],
+        "signIn": {
+          "kind": "oauth",
+          "authorize": "https://accounts.google.com/o/oauth2/v2/auth",
+          "token": "https://oauth2.googleapis.com/token",
+          "extra": { "access_type": "offline", "prompt": "consent select_account" }
+        },
+        "parts": [
+          {
+            "key": "gmail",
+            "label": "Gmail",
+            "hint": "Changes are drafts, labels and the trash. Nothing is sent.",
+            "read": ["https://www.googleapis.com/auth/gmail.readonly"],
+            "change": ["https://www.googleapis.com/auth/gmail.modify", "https://www.googleapis.com/auth/gmail.compose"],
+            "server": "https://gmailmcp.googleapis.com/mcp/v1self"
+          },
+          {
+            "key": "calendar",
+            "label": "Calendar",
+            "read": [
+              "https://www.googleapis.com/auth/calendar.calendarlist.readonly",
+              "https://www.googleapis.com/auth/calendar.events.freebusy",
+              "https://www.googleapis.com/auth/calendar.events.readonly"
+            ],
+            "change": ["https://www.googleapis.com/auth/calendar.events"],
+            "server": "https://calendarmcp.googleapis.com/mcp/v1self"
+          },
+          {
+            "key": "drive",
+            "label": "Drive",
+            "hint": "It can read all your files, but only change the ones it made or you opened with it.",
+            "read": ["https://www.googleapis.com/auth/drive.readonly"],
+            "change": ["https://www.googleapis.com/auth/drive.file"],
+            "server": "https://drivemcp.googleapis.com/mcp/v1self"
+          },
+          {
+            "key": "contacts",
+            "label": "Contacts",
+            "read": [
+              "https://www.googleapis.com/auth/contacts.readonly",
+              "https://www.googleapis.com/auth/directory.readonly",
+              "https://www.googleapis.com/auth/userinfo.profile"
+            ],
+            "server": "https://people.googleapis.com/mcp/v1"
+          }
+        ]
+      }
+    }
+  }
+}

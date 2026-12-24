@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "vicaro.s3",
+  "displayName": "S3 storage",
+  "version": "1.0.0",
+  "description": "Keeps encrypted backups in Amazon S3, Cloudflare R2, Backblaze B2, MinIO or another service like them.",
+  "author": { "name": "Vicaro" },
+  "extensions": {
+    "com.vicaro": {
+      "api": 1,
+      "storage": {
+        "module": "storage.wasm",
+        "settings": [
+          { "key": "address", "label": "Address", "kind": "address", "hint": "https://s3.eu-central-1.amazonaws.com" },
+          { "key": "region", "label": "Region", "hint": "eu-central-1. Many other services use auto or us-east-1." },
+          { "key": "bucket", "label": "Bucket", "hint": "It has to exist already." },
+          { "key": "folder", "label": "Folder", "optional": true, "hint": "Leave it empty to use the whole bucket." }
+        ],
+        "signIn": { "kind": "aws", "service": "s3", "region": "region" }
+      }
+    }
+  }
+}

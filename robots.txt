@@ -1,0 +1,118 @@
+# Vicaro (https://vicaro.tech)
+# Search, AI answer, and social link preview crawlers are welcome across marketing, docs, privacy, and support.
+
+User-agent: *
+Allow: /
+Disallow: /auth/
+
+# Explicit Search & AI Grounding Crawlers
+User-agent: Googlebot
+Allow: /
+Disallow: /auth/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /auth/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /auth/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /auth/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /auth/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /auth/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /auth/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /auth/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /auth/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /auth/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /auth/
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /auth/
+
+User-agent: Applebot
+Allow: /
+Disallow: /auth/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /auth/
+
+User-agent: MistralAI-User
+Allow: /
+Disallow: /auth/
+
+# Explicit Social Media Link Preview Crawlers
+User-agent: Twitterbot
+Allow: /
+Disallow: /auth/
+
+User-agent: facebookexternalhit
+Allow: /
+Disallow: /auth/
+
+User-agent: Facebot
+Allow: /
+Disallow: /auth/
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /auth/
+
+User-agent: LinkedInBot
+Allow: /
+Disallow: /auth/
+
+User-agent: Slackbot-LinkExpanding
+Allow: /
+Disallow: /auth/
+
+User-agent: Discordbot
+Allow: /
+Disallow: /auth/
+
+User-agent: WhatsApp
+Allow: /
+Disallow: /auth/
+
+User-agent: TelegramBot
+Allow: /
+Disallow: /auth/
+
+User-agent: Pinterestbot
+Allow: /
+Disallow: /auth/
+
+User-agent: Redditbot
+Allow: /
+Disallow: /auth/
+
+User-agent: Cardyb
+Allow: /
+Disallow: /auth/
+
+Sitemap: https://vicaro.tech/sitemap.xml

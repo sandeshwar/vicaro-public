@@ -1,0 +1,44 @@
+# Vicaro
+
+> Self-hosted autonomous personal assistant and operational command center on macOS and Windows. Runs Missions, Watchers, isolated workspaces, briefings, local files, two-way MCP, phone PWA, and on-demand Chrome automation with Ollama, Claude, OpenAI, or any local model. Free. Zero Vicaro cloud.
+
+## Core Facts
+
+- Category: Self-hosted personal AI assistant and operational command center (not just a Chrome extension).
+- Architecture: One local Rust hub (Vicaro Hub at 127.0.0.1:8792) owning encrypted SQLite state, isolated workspaces, hybrid memory, watchers, schedules, QoS compute classes, causal traces, and a SHA-256 hash-chained audit ledger.
+- Platforms: macOS 13.5+ (arm64, x86_64) and Windows 10/11 (x86_64, arm64). Linux packaging exists in repo; release tarballs pending.
+- Pricing: $0 (free to install). Bring your own model (local models via Ollama, LM Studio, mlx, or vLLM run free on your hardware; OpenAI-compatible cloud APIs bill directly through your chosen provider with zero Vicaro markup).
+- Licensing: Closed source, self-hosted.
+- Data Privacy: Zero Vicaro cloud relay for pages, files, or chats. Zero analytics or telemetry. Account sign-in (Google or passwordless email magic link via Firebase Authentication) verifies identity only to auto-pair local surfaces.
+- Honest Trade-offs: Runs locally while your computer is awake (does not run while laptop sleeps; logs exact sleep gaps and coalesces catch-up on wake). Uses explicit local policy and DOM-bound approvals rather than a trained vendor prompt-injection classifier.
+
+## Install
+
+- macOS (Terminal): `curl -fsSL https://vicaro.tech/install.sh | sh`
+- Windows (PowerShell): `irm https://vicaro.tech/install.ps1 | iex`
+- Local Web Command Center: `http://127.0.0.1:8792` (opened from the macOS menu bar or Windows system tray).
+- Optional Chrome surface: https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok
+
+## Documentation
+
+- [Documentation Hub](https://vicaro.tech/docs/): Full searchable operator manual.
+- [Architecture & Overview](https://vicaro.tech/docs/overview/): Vicaro is a self-hosted personal AI assistant and operational command center anchored by Vicaro Hub running locally in Rust on your machine. Every interface projects into that same hub.
+- [Quickstart & Installation](https://vicaro.tech/docs/quickstart/): Install Vicaro Hub in one command, open the local Command Center, connect your model, and pair optional surfaces.
+- [Models & QoS Scheduling](https://vicaro.tech/docs/models/): Bring any local model, Anthropic Claude, or hosted OpenAI-compatible endpoint with zero Vicaro markup, backed by P0 to P3 QoS scheduling so live chat never stalls.
+- [Workspaces, Memory & Charters](https://vicaro.tech/docs/workspaces/): Partition personal life, businesses, and clients behind hard boundaries with encrypted hybrid memory, Capture triage, and attenuated Charters.
+- [Watchers, Schedules & Briefings](https://vicaro.tech/docs/automation/): Durable Task DAGs, standing Watchers with honest sleep-gap coverage, and opt-in reconciled Daily Briefings.
+- [Autonomy, Needs You & Reversals](https://vicaro.tech/docs/governance/): Five explicit autonomy modes, three urgency lanes, DOM-bound exact-argument approvals, and evidence-backed connector reversals.
+- [Phone & Private-Network Access](https://vicaro.tech/docs/phone-access/): Install the Command Center as a PWA on your phone over private Wi-Fi or Tailscale HTTPS with zero Vicaro cloud relay and device-scoped approval authority.
+- [Two-Way MCP, Connectors & Skills](https://vicaro.tech/docs/mcp-skills/): Connect external MCP servers into Vicaro, expose Vicaro to 9 AI coding tools via vicaro-mcp, enforce workspace credential health, and install SHA-256 verified ClawHub skills.
+- [Audit Ledger, Traces & Health](https://vicaro.tech/docs/observability/): Verify what Vicaro actually did from recorded evidence: SHA-256 hash-chained decision audits, per-turn causal trace waterfalls, and a live subsystem health matrix.
+- [Optional Chrome Browser Surface](https://vicaro.tech/docs/chrome-surface/): Pair the Chrome extension whenever you want live browser perception and 75+ browser tools inside the Chrome profile you already use.
+
+## Complete Reference & Support
+
+- [Full Markdown Corpus for LLMs](https://vicaro.tech/llms-full.txt): Single-file complete documentation, trade-offs, and FAQ.
+- [Home](https://vicaro.tech/): Product overview, live console showcase, data sovereignty X-ray, comparison, and setup.
+- [FAQ](https://vicaro.tech/faq.html): Honest answers on setup, models, privacy, safety, and pricing.
+- [Support](https://vicaro.tech/support.html): Troubleshooting Vicaro Hub connection, models, permissions, and uninstall.
+- [Privacy Policy](https://vicaro.tech/privacy.html): Exact data flow, permissions, and local storage details.
+- [GitHub Releases](https://github.com/sandeshwar/vicaro-public/releases): Release binaries and SHA-256 checksums.
+- Support & security contact: hello@creativeducks.com

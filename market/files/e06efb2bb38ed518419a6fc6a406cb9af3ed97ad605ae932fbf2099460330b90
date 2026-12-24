@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "vicaro.google-drive",
+  "displayName": "Google Drive",
+  "version": "1.0.0",
+  "description": "Keeps encrypted backups in one folder of your Google Drive. It can’t see your other files.",
+  "author": { "name": "Vicaro" },
+  "extensions": {
+    "com.vicaro": {
+      "api": 1,
+      "network": ["www.googleapis.com"],
+      "storage": {
+        "module": "storage.wasm",
+        "settings": [{ "key": "folder", "label": "Folder", "optional": true, "hint": "Vicaro backup" }],
+        "help": "https://console.cloud.google.com/auth/clients",
+        "steps": [
+          { "text": "Create a project in Google Cloud, or choose one. It costs nothing.", "link": "https://console.cloud.google.com/projectcreate" },
+          { "text": "Turn on what Vicaro uses, all on one page.", "link": "https://console.cloud.google.com/flows/enableapi?apiid=drive.googleapis.com" },
+          { "text": "Set up the consent screen for “External” users, then publish the app under “Audience”. Until it is published, Google ends every sign-in after 7 days. Google will say that it hasn’t verified the app. That is fine, because the app is your own.", "link": "https://console.cloud.google.com/auth/overview" },
+          { "text": "Create a client of the kind “Web application”, with the address below as its redirect URI. If Google asks, say that it is used by an AI-powered agent.", "link": "https://console.cloud.google.com/auth/clients" }
+        ],
+        "signIn": {
+          "kind": "oauth",
+          "authorize": "https://accounts.google.com/o/oauth2/v2/auth",
+          "token": "https://oauth2.googleapis.com/token",
+          "scopes": ["https://www.googleapis.com/auth/drive.file"],
+          "extra": { "access_type": "offline", "prompt": "consent" }
+        }
+      }
+    }
+  }
+}

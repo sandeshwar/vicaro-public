@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Models &amp; QoS Scheduling | Vicaro Docs</title>
+<meta name="description" content="Bring any local model, Anthropic Claude, or hosted OpenAI-compatible endpoint with zero Vicaro markup, backed by P0 to P3 QoS scheduling so live chat never stalls.">
+<link rel="canonical" href="https://vicaro.tech/docs/models/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#090C0D">
+  <script type="module" crossorigin src="/landing-assets/docs-DM1ghWDp.js"></script>
+  <link rel="modulepreload" crossorigin href="/landing-assets/styles-tXy625zC.js">
+  <link rel="modulepreload" crossorigin href="/landing-assets/copy-DPiDeicA.js">
+  <link rel="modulepreload" crossorigin href="/landing-assets/search-Czf7ZnHR.js">
+  <link rel="stylesheet" crossorigin href="/landing-assets/styles-BNIjy70n.css">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="author" content="Vicaro">
+<meta name="application-name" content="Vicaro">
+<meta name="apple-mobile-web-app-title" content="Vicaro">
+<meta name="pinterest-rich-pin" content="true">
+<meta property="og:title" content="Models &amp; QoS Scheduling | Vicaro Docs">
+<meta property="og:description" content="Bring any local model, Anthropic Claude, or hosted OpenAI-compatible endpoint with zero Vicaro markup, backed by P0 to P3 QoS scheduling so live chat...">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://vicaro.tech/docs/models/">
+<meta property="og:site_name" content="Vicaro">
+<meta property="og:updated_time" content="2026-12-23T00:00:00Z">
+<meta property="og:image" content="https://vicaro.tech/og/docs-models.png?v=20261219">
+<meta property="og:image:secure_url" content="https://vicaro.tech/og/docs-models.png?v=20261219">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Models &amp; QoS Scheduling: Vicaro documentation guide (Core Systems, Shipped).">
+<meta property="article:published_time" content="2026-12-02T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-23T00:00:00Z">
+<meta property="article:author" content="https://x.com/ssandeshwar">
+<meta property="article:publisher" content="https://vicaro.tech/">
+<meta property="article:section" content="Core Systems">
+<meta property="article:tag" content="Ollama">
+<meta property="article:tag" content="LM Studio">
+<meta property="article:tag" content="mlx">
+<meta property="article:tag" content="vLLM">
+<meta property="article:tag" content="BYO Model">
+<meta property="article:tag" content="QoS Scheduling">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@vicaroai">
+<meta name="twitter:creator" content="@ssandeshwar">
+<meta name="twitter:domain" content="vicaro.tech">
+<meta name="twitter:url" content="https://vicaro.tech/docs/models/">
+<meta name="twitter:title" content="Models &amp; QoS Scheduling | Vicaro Docs">
+<meta name="twitter:description" content="Bring any local model, Anthropic Claude, or hosted OpenAI-compatible endpoint with zero Vicaro markup, backed by P0 to P3 QoS scheduling so live chat...">
+<meta name="twitter:image" content="https://vicaro.tech/og/docs-models.png?v=20261219">
+<meta name="twitter:image:alt" content="Models &amp; QoS Scheduling: Vicaro documentation guide (Core Systems, Shipped).">
+<meta name="twitter:label1" content="Section">
+<meta name="twitter:data1" content="Core Systems">
+<meta name="twitter:label2" content="Status">
+<meta name="twitter:data2" content="Shipped (v1.6.0)">
+<link rel="alternate" type="text/markdown" title="Vicaro LLM Summary" href="https://vicaro.tech/llms.txt">
+<link rel="alternate" type="text/markdown" title="Vicaro Complete Documentation for LLMs" href="https://vicaro.tech/llms-full.txt">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://vicaro.tech/#organization",
+      "name": "Vicaro",
+      "url": "https://vicaro.tech/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://vicaro.tech/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://github.com/sandeshwar/vicaro-public",
+        "https://x.com/vicaroai",
+        "https://x.com/ssandeshwar",
+        "https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "hello@creativeducks.com",
+        "contactType": "customer support"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://vicaro.tech/#website",
+      "url": "https://vicaro.tech/",
+      "name": "Vicaro",
+      "inLanguage": "en",
+      "dateModified": "2026-12-23",
+      "publisher": {
+        "@id": "https://vicaro.tech/#organization"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://vicaro.tech/docs/models/#article",
+      "headline": "Models & QoS Scheduling",
+      "description": "Bring any local model, Anthropic Claude, or hosted OpenAI-compatible endpoint with zero Vicaro markup, backed by P0 to P3 QoS scheduling so live chat never stalls.",
+      "articleSection": "Core Systems",
+      "inLanguage": "en",
+      "datePublished": "2026-12-02",
+      "dateModified": "2026-12-23",
+      "url": "https://vicaro.tech/docs/models/",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://vicaro.tech/og/docs-models.png",
+        "width": 1200,
+        "height": 630
+      },
+      "author": {
+        "@id": "https://vicaro.tech/#organization"
+      },
+      "publisher": {
+        "@id": "https://vicaro.tech/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://vicaro.tech/#website"
+      },
+      "about": {
+        "@id": "https://vicaro.tech/#software"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Vicaro",
+          "item": "https://vicaro.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Documentation",
+          "item": "https://vicaro.tech/docs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Models & QoS Scheduling",
+          "item": "https://vicaro.tech/docs/models/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div id="root"><div class="app-monument"><div class="cursor-ring" aria-hidden="true"></div><div class="cursor-dot" aria-hidden="true"></div><a class="skip-link" href="#main">Skip to content</a><header class="hud-bar is-scrolled"><a class="hud-brand" href="/" aria-label="Vicaro"><span class="brand-mark" style="width:24px;height:24px" aria-hidden="true"><svg viewBox="0 0 32 32" width="24" height="24" fill="none"><rect x="0.5" y="0.5" width="31" height="31" rx="8.5" class="brand-mark-tile"></rect><path d="M9 10.5 16 22.5 23 10.5" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="hud-brand-word">Vicaro</span></a><div class="hud-actions"><a class="hud-docs-btn" href="/docs/"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open" aria-hidden="true"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"></path></svg><span>Docs</span></a><a class="hud-cta" href="/#install"><span>Get Vicaro Free</span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><button type="button" class="hud-index-btn" aria-expanded="false" aria-label="Menu"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-grid-3x3 lucide-grid lucide-grid-3-x-3" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M3 15h18"></path><path d="M9 3v18"></path><path d="M15 3v18"></path></svg><span>Index</span></button></div></header><main id="main"><section class="subpage-hero"><div class="wrap"><p class="mono-stamp warm">VICARO DOCUMENTATION</p><h1 class="subpage-title">The Operator&#x27;s Manual.</h1><p class="subpage-sub">Everything that ships today in the local Rust hub, web console, phone PWA, MCP bridge, and optional Chrome extension, plus clear labels wherever a capability is on the roadmap.</p><label class="docs-search"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><input type="search" placeholder="Search docs (watchers, MCP, phone, charters, Ollama...)" aria-label="Search docs (watchers, MCP, phone, charters, Ollama...)" value=""/></label></div></section><section class="section-daylight docs-body-section"><div class="wrap"><div class="docs-mobile-picker"><label class="docs-mobile-label" for="docs-select">Guides</label><select id="docs-select" class="docs-select"><option value="overview">Start Here<!-- -->: <!-- -->Architecture &amp; Overview</option><option value="quickstart">Start Here<!-- -->: <!-- -->Quickstart &amp; Installation</option><option value="models" selected="">Core Systems<!-- -->: <!-- -->Models &amp; QoS Scheduling</option><option value="workspaces">Core Systems<!-- -->: <!-- -->Workspaces, Memory &amp; Charters</option><option value="automation">Orchestration<!-- -->: <!-- -->Watchers, Schedules &amp; Briefings</option><option value="governance">Trust &amp; Control<!-- -->: <!-- -->Autonomy, Needs You &amp; Reversals</option><option value="phone-access">Surfaces &amp; Access<!-- -->: <!-- -->Phone &amp; Private-Network Access</option><option value="mcp-skills">Ecosystem<!-- -->: <!-- -->Two-Way MCP, Connectors &amp; Skills</option><option value="observability">Trust &amp; Control<!-- -->: <!-- -->Audit Ledger, Traces &amp; Health</option><option value="chrome-surface">Surfaces &amp; Access<!-- -->: <!-- -->Optional Chrome Browser Surface</option></select></div><div class="docs-grid"><aside class="docs-sidebar" aria-label="Primary"><div class="docs-cat-group"><p class="docs-cat-title">Start Here</p><ul><li><a href="/docs/overview/" class="docs-nav-btn"><span>Architecture &amp; Overview</span></a></li><li><a href="/docs/quickstart/" class="docs-nav-btn"><span>Quickstart &amp; Installation</span></a></li></ul></div><div class="docs-cat-group"><p class="docs-cat-title">Core Systems</p><ul><li><a href="/docs/models/" class="docs-nav-btn is-active" aria-current="page"><span>Models &amp; QoS Scheduling</span></a></li><li><a href="/docs/workspaces/" class="docs-nav-btn"><span>Workspaces, Memory &amp; Charters</span></a></li></ul></div><div class="docs-cat-group"><p class="docs-cat-title">Orchestration</p><ul><li><a href="/docs/automation/" class="docs-nav-btn"><span>Watchers, Schedules &amp; Briefings</span></a></li></ul></div><div class="docs-cat-group"><p class="docs-cat-title">Trust &amp; Control</p><ul><li><a href="/docs/governance/" class="docs-nav-btn"><span>Autonomy, Needs You &amp; Reversals</span></a></li><li><a href="/docs/observability/" class="docs-nav-btn"><span>Audit Ledger, Traces &amp; Health</span></a></li></ul></div><div class="docs-cat-group"><p class="docs-cat-title">Surfaces &amp; Access</p><ul><li><a href="/docs/phone-access/" class="docs-nav-btn"><span>Phone &amp; Private-Network Access</span></a></li><li><a href="/docs/chrome-surface/" class="docs-nav-btn"><span>Optional Chrome Browser Surface</span></a></li></ul></div><div class="docs-cat-group"><p class="docs-cat-title">Ecosystem</p><ul><li><a href="/docs/mcp-skills/" class="docs-nav-btn"><span>Two-Way MCP, Connectors &amp; Skills</span></a></li></ul></div></aside><article class="docs-article"><div class="docs-article-head"><span class="mono-stamp accent">Core Systems</span><span class="docs-status-pill">Shipped</span></div><h2 class="docs-h1">Models &amp; QoS Scheduling</h2><p class="docs-summary">Bring any local model, Anthropic Claude, or hosted OpenAI-compatible endpoint with zero Vicaro markup, backed by P0 to P3 QoS scheduling so live chat never stalls.</p><div class="docs-sections"><section class="docs-sec" id="supported-endpoints"><h3>Model requirements &amp; discovery</h3><p class="docs-p">Vicaro works with Anthropic&#x27;s native Messages API (Claude) as well as any OpenAI-compatible /v1/chat/completions endpoint that supports tool calling. Vision support lets Vicaro inspect screenshots, and larger context windows improve long multi-step work.</p><p class="docs-p">Built-in presets cover Ollama, LM Studio, mlx, vLLM, Anthropic Claude, OpenAI, OpenCode, and custom endpoints, with automatic context-window discovery. Model API keys stay inside Vicaro Hub and are never exposed back to the browser extension.</p></section><section class="docs-sec" id="qos-classes"><h3>Compute scheduling (QoS classes)</h3><p class="docs-p">Because Vicaro runs live chat, submitted tasks, scheduled watchers, and maintenance briefings on the same machine, Vicaro Hub enforces four QoS compute classes so background automation cannot starve your interactive session:</p><div class="docs-table-wrap"><table class="docs-table"><thead><tr><th scope="col">Class</th><th scope="col">Work Type</th><th scope="col">Concurrency</th><th scope="col">Behavior</th></tr></thead><tbody><tr><th scope="row">interactive (P0)</th><td>Live chat turns</td><td>2</td><td>Never queued. Marks the user active and refreshes the interactive cooldown.</td></tr><tr><th scope="row">foreground (P1)</th><td>User-submitted tasks</td><td>2</td><td>Queues on dedicated foreground slots without waiting on interactive cooldown.</td></tr><tr><th scope="row">background (P2)</th><td>Scheduled runs &amp; watcher DAGs</td><td>1</td><td>Yields for 5s after live chat activity, then queues (waits up to 10m before pausing).</td></tr><tr><th scope="row">maintenance (P3)</th><td>Daily briefings &amp; housekeeping</td><td>1</td><td>Yields while interactive chat is active; retries on the next minute tick if skipped.</td></tr></tbody></table></div><div class="docs-callout">Honest limit: QoS v1 does not preempt an already-running tool call mid-flight (stopping a browser write mid-action could leave external state uncertain) and does not batch GPU prefixes yet.</div></section></div><div class="docs-pager"><a href="/docs/quickstart/" class="docs-pager-btn"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg><span>Quickstart &amp; Installation</span></a><a href="/docs/workspaces/" class="docs-pager-btn is-next"><span>Workspaces, Memory &amp; Charters</span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></article><aside class="docs-outline" aria-label="On this page"><p class="docs-cat-title">On this page</p><ul><li><a href="#supported-endpoints">Model requirements &amp; discovery</a></li><li><a href="#qos-classes">Compute scheduling (QoS classes)</a></li></ul></aside></div></div></section></main><footer class="outro-footer is-compact"><div class="outro-compact-mark"><div class="wrap outro-center"><div class="outro-wordmark-wrap is-compact" aria-hidden="true"><span class="outro-wordmark">VICARO</span></div></div></div><div class="outro-bar-wrap"><div class="wrap"><div class="outro-bar"><div class="outro-bar-left"><a class="hud-brand is-inline" href="/" aria-label="Vicaro"><span class="brand-mark" style="width:24px;height:24px" aria-hidden="true"><svg viewBox="0 0 32 32" width="24" height="24" fill="none"><rect x="0.5" y="0.5" width="31" height="31" rx="8.5" class="brand-mark-tile"></rect><path d="M9 10.5 16 22.5 23 10.5" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="hud-brand-word">Vicaro</span></a><span class="outro-bar-meta">macOS 13.5+ · Windows 10/11 · Self-hosted Rust Hub · © 2026 Creative Ducks</span></div><nav class="outro-bar-nav" aria-label="Footer"><a href="/docs/">Docs</a><a href="/#console">Live Console</a><a href="/#shifts">Central Hub</a><a href="/#topology">Data X-Ray</a><a href="/#install">Install</a><a href="/privacy.html">Privacy</a><a href="/faq.html">FAQ</a><a href="/support.html">Support</a></nav></div></div></div></footer></div></div>
+</body>
+</html>
