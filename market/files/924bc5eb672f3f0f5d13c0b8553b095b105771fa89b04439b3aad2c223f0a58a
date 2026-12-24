@@ -1,0 +1,340 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "vicaro.pinterest",
+  "displayName": "Pinterest",
+  "version": "1.0.1",
+  "description": "Your boards and pins, and how they are doing.",
+  "author": {
+    "name": "Vicaro"
+  },
+  "extensions": {
+    "com.vicaro": {
+      "api": 1,
+      "network": [
+        "api.pinterest.com"
+      ],
+      "service": {
+        "help": "https://developers.pinterest.com/apps/",
+        "steps": [
+          "You need a Pinterest business account, which is free.",
+          "Connect an app at Pinterest for Developers and wait until it is approved. With trial access, pins that it makes are only seen by you.",
+          "Add the address below to the redirect URIs of the app."
+        ],
+        "module": "service.wasm",
+        "signIn": {
+          "kind": "oauth",
+          "authorize": "https://www.pinterest.com/oauth/",
+          "token": "https://api.pinterest.com/v5/oauth/token",
+          "app": "basic",
+          "noPkce": true
+        },
+        "parts": [
+          {
+            "key": "pins",
+            "label": "Boards and pins",
+            "read": [
+              "user_accounts:read",
+              "boards:read",
+              "pins:read",
+              "boards:read_secret",
+              "pins:read_secret"
+            ],
+            "change": [
+              "boards:write",
+              "pins:write",
+              "boards:write_secret",
+              "pins:write_secret"
+            ],
+            "tools": [
+              {
+                "name": "account",
+                "description": "Shows the Pinterest account: its name, followers and monthly views.",
+                "input": {
+                  "type": "object",
+                  "properties": {},
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "list_boards",
+                "description": "Lists your boards, with their ids.",
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "bookmark": {
+                      "type": "string",
+                      "description": "Where the page before ended: `bookmark` in its answer."
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "list_pins",
+                "description": "Lists your pins, or those on one board.",
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "board_id": {
+                      "type": "string",
+                      "description": "The id of the board, from list_boards."
+                    },
+                    "limit": {
+                      "type": "integer",
+                      "description": "How many. 25 if left out.",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "bookmark": {
+                      "type": "string",
+                      "description": "Where the page before ended: `bookmark` in its answer."
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "get_pin",
+                "description": "Shows one pin.",
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "pin_id": {
+                      "type": "string",
+                      "description": "The id of the pin."
+                    }
+                  },
+                  "required": [
+                    "pin_id"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "pin_analytics",
+                "description": "How often a pin was seen, saved and clicked. At most 90 days at once, and not older than 90 days.",
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "pin_id": {
+                      "type": "string",
+                      "description": "The id of the pin."
+                    },
+                    "since": {
+                      "type": "string",
+                      "description": "The first day, as YYYY-MM-DD.",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                    },
+                    "until": {
+                      "type": "string",
+                      "description": "The last day, as YYYY-MM-DD.",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                    }
+                  },
+                  "required": [
+                    "pin_id",
+                    "since",
+                    "until"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "account_analytics",
+                "description": "The same for the whole account.",
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "since": {
+                      "type": "string",
+                      "description": "The first day, as YYYY-MM-DD.",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                    },
+                    "until": {
+                      "type": "string",
+                      "description": "The last day, as YYYY-MM-DD.",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                    }
+                  },
+                  "required": [
+                    "since",
+                    "until"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "create_pin",
+                "description": "Puts a picture on one of your boards, for everyone who can see the board.",
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "board_id": {
+                      "type": "string",
+                      "description": "The id of the board, from list_boards."
+                    },
+                    "image_url": {
+                      "type": "string",
+                      "description": "The public web address of the picture."
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "The title.",
+                      "maxLength": 100
+                    },
+                    "description": {
+                      "type": "string",
+                      "description": "The text.",
+                      "maxLength": 800
+                    },
+                    "link": {
+                      "type": "string",
+                      "description": "Where the pin leads.",
+                      "maxLength": 2048
+                    },
+                    "alt_text": {
+                      "type": "string",
+                      "description": "What is in the picture, for people who can’t see it.",
+                      "maxLength": 500
+                    }
+                  },
+                  "required": [
+                    "board_id",
+                    "image_url"
+                  ],
+                  "additionalProperties": false
+                },
+                "changes": true,
+                "undo": {
+                  "kind": "compensating",
+                  "steps": "Delete the pin with delete_pin, using the id in the result."
+                }
+              },
+              {
+                "name": "update_pin",
+                "description": "Changes the texts, link or board of a pin.",
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "pin_id": {
+                      "type": "string",
+                      "description": "The id of the pin."
+                    },
+                    "board_id": {
+                      "type": "string",
+                      "description": "The id of the board, from list_boards."
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "The title.",
+                      "maxLength": 100
+                    },
+                    "description": {
+                      "type": "string",
+                      "description": "The text.",
+                      "maxLength": 800
+                    },
+                    "link": {
+                      "type": "string",
+                      "description": "Where the pin leads.",
+                      "maxLength": 2048
+                    },
+                    "alt_text": {
+                      "type": "string",
+                      "description": "What is in the picture.",
+                      "maxLength": 500
+                    }
+                  },
+                  "required": [
+                    "pin_id"
+                  ],
+                  "additionalProperties": false
+                },
+                "changes": true
+              },
+              {
+                "name": "delete_pin",
+                "description": "Deletes a pin for good.",
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "pin_id": {
+                      "type": "string",
+                      "description": "The id of the pin."
+                    }
+                  },
+                  "required": [
+                    "pin_id"
+                  ],
+                  "additionalProperties": false
+                },
+                "changes": true,
+                "destructive": true,
+                "undo": {
+                  "kind": "irreversible"
+                }
+              },
+              {
+                "name": "create_board",
+                "description": "Makes a new board.",
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "Its name.",
+                      "maxLength": 50
+                    },
+                    "description": {
+                      "type": "string",
+                      "description": "What it is about.",
+                      "maxLength": 500
+                    },
+                    "secret": {
+                      "type": "boolean",
+                      "description": "Only you can see it."
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ],
+                  "additionalProperties": false
+                },
+                "changes": true,
+                "undo": {
+                  "kind": "compensating",
+                  "steps": "Delete the board with delete_board, using the id in the result. Check that it is still empty first."
+                }
+              },
+              {
+                "name": "delete_board",
+                "description": "Deletes a board and every pin on it for good.",
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "board_id": {
+                      "type": "string",
+                      "description": "The id of the board, from list_boards."
+                    }
+                  },
+                  "required": [
+                    "board_id"
+                  ],
+                  "additionalProperties": false
+                },
+                "changes": true,
+                "destructive": true,
+                "undo": {
+                  "kind": "irreversible"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

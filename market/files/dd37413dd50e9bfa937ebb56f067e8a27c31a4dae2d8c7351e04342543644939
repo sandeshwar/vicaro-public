@@ -1,0 +1,380 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "vicaro.meta",
+  "displayName": "Facebook and Instagram",
+  "version": "1.0.1",
+  "description": "Posts, photos, ads and numbers of your Facebook Pages and Instagram business accounts.",
+  "author": {
+    "name": "Vicaro"
+  },
+  "extensions": {
+    "com.vicaro": {
+      "api": 1,
+      "network": [
+        "graph.facebook.com"
+      ],
+      "service": {
+        "help": "https://developers.facebook.com/apps/",
+        "steps": [
+          "Create an app at Meta for Developers, for managing Pages and Instagram.",
+          "Add Facebook Login, and give it the address below as a valid redirect URI.",
+          "Its ID and secret are under App settings, Basic. As long as the app is in development, it works for the people who have a role in it.",
+          "Instagram needs a business or creator account that is connected to a Facebook Page."
+        ],
+        "module": "service.wasm",
+        "signIn": {
+          "kind": "oauth",
+          "authorize": "https://www.facebook.com/v27.0/dialog/oauth",
+          "token": "https://graph.facebook.com/v27.0/oauth/access_token",
+          "noPkce": true,
+          "lasting": "exchange"
+        },
+        "parts": [
+          {
+            "key": "pages",
+            "label": "Facebook Pages",
+            "read": [
+              "pages_show_list",
+              "pages_read_engagement",
+              "read_insights"
+            ],
+            "change": [
+              "pages_manage_posts"
+            ],
+            "tools": [
+              {
+                "name": "list_pages",
+                "description": "Lists the Facebook Pages that this account manages, with their ids.",
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "after": {
+                      "type": "string",
+                      "description": "Where the page before ended: `after` in its answer."
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "list_posts",
+                "description": "Lists what a Page posted, newest first.",
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "page_id": {
+                      "type": "string",
+                      "description": "The id of the Page, from list_pages."
+                    },
+                    "limit": {
+                      "type": "integer",
+                      "description": "How many. 25 if left out.",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "after": {
+                      "type": "string",
+                      "description": "Where the page before ended: `after` in its answer."
+                    }
+                  },
+                  "required": [
+                    "page_id"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "post_insights",
+                "description": "How often a post was seen and clicked, and the reactions to it. Meta only counts this for Pages with 100 likes or more.",
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "page_id": {
+                      "type": "string",
+                      "description": "The id of the Page, from list_pages."
+                    },
+                    "post_id": {
+                      "type": "string",
+                      "description": "The id of the post, from list_posts."
+                    },
+                    "metrics": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 20,
+                      "description": "Other metrics by Meta's names, in place of the usual ones."
+                    }
+                  },
+                  "required": [
+                    "page_id",
+                    "post_id"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "page_insights",
+                "description": "Numbers of a whole Page for each day, such as views and follows. At most 90 days at once.",
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "page_id": {
+                      "type": "string",
+                      "description": "The id of the Page, from list_pages."
+                    },
+                    "since": {
+                      "type": "string",
+                      "description": "The first day, as YYYY-MM-DD.",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                    },
+                    "until": {
+                      "type": "string",
+                      "description": "The last day, as YYYY-MM-DD.",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                    },
+                    "metrics": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 20,
+                      "description": "Other metrics by Meta's names, in place of the usual ones."
+                    }
+                  },
+                  "required": [
+                    "page_id",
+                    "since",
+                    "until"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "create_post",
+                "description": "Posts on a Page, for everyone to see: a text, a link or a photo. A text or link can also be planned for later.",
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "page_id": {
+                      "type": "string",
+                      "description": "The id of the Page, from list_pages."
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "The text."
+                    },
+                    "link": {
+                      "type": "string",
+                      "description": "A web address to share."
+                    },
+                    "photo_url": {
+                      "type": "string",
+                      "description": "The public web address of a photo."
+                    },
+                    "publish_at": {
+                      "type": "string",
+                      "description": "When to post it, in ISO 8601 with a time zone: 10 minutes to 30 days from now. Not for photos."
+                    }
+                  },
+                  "required": [
+                    "page_id"
+                  ],
+                  "additionalProperties": false
+                },
+                "changes": true,
+                "undo": {
+                  "kind": "compensating",
+                  "steps": "Delete the post with delete_post, using its page_id and the post_id in the result."
+                }
+              },
+              {
+                "name": "delete_post",
+                "description": "Deletes a post of a Page for good.",
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "page_id": {
+                      "type": "string",
+                      "description": "The id of the Page, from list_pages."
+                    },
+                    "post_id": {
+                      "type": "string",
+                      "description": "The id of the post."
+                    }
+                  },
+                  "required": [
+                    "page_id",
+                    "post_id"
+                  ],
+                  "additionalProperties": false
+                },
+                "changes": true,
+                "destructive": true,
+                "undo": {
+                  "kind": "irreversible"
+                }
+              }
+            ]
+          },
+          {
+            "key": "instagram",
+            "label": "Instagram",
+            "read": [
+              "instagram_basic",
+              "instagram_manage_insights",
+              "pages_show_list",
+              "pages_read_engagement"
+            ],
+            "change": [
+              "instagram_content_publish"
+            ],
+            "tools": [
+              {
+                "name": "list_accounts",
+                "description": "Lists the Instagram business and creator accounts, with their ids.",
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "after": {
+                      "type": "string",
+                      "description": "Where the page before ended: `after` in its answer."
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "list_media",
+                "description": "Lists what an Instagram account posted, newest first.",
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "account_id": {
+                      "type": "string",
+                      "description": "The id of the account, from list_accounts."
+                    },
+                    "limit": {
+                      "type": "integer",
+                      "description": "How many. 25 if left out.",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "after": {
+                      "type": "string",
+                      "description": "Where the page before ended: `after` in its answer."
+                    }
+                  },
+                  "required": [
+                    "account_id"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "media_insights",
+                "description": "How often a post was seen, liked, saved and shared.",
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "media_id": {
+                      "type": "string",
+                      "description": "The id of the post, from list_media."
+                    },
+                    "metrics": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 20,
+                      "description": "Other metrics by Meta's names, in place of the usual ones."
+                    }
+                  },
+                  "required": [
+                    "media_id"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "publish_photo",
+                "description": "Posts a photo on Instagram, for everyone to see. It can’t be deleted from here afterwards.",
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "account_id": {
+                      "type": "string",
+                      "description": "The id of the account, from list_accounts."
+                    },
+                    "image_url": {
+                      "type": "string",
+                      "description": "The public web address of a JPEG, at most 8 MB."
+                    },
+                    "caption": {
+                      "type": "string",
+                      "description": "The text below it.",
+                      "maxLength": 2200
+                    },
+                    "alt_text": {
+                      "type": "string",
+                      "description": "What is in the photo, for people who can’t see it."
+                    }
+                  },
+                  "required": [
+                    "account_id",
+                    "image_url"
+                  ],
+                  "additionalProperties": false
+                },
+                "changes": true,
+                "undo": {
+                  "kind": "irreversible",
+                  "steps": "Only in the Instagram app."
+                }
+              },
+              {
+                "name": "finish_photo",
+                "description": "Posts a photo that publish_photo said was still being prepared.",
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "account_id": {
+                      "type": "string",
+                      "description": "The id of the account."
+                    },
+                    "container_id": {
+                      "type": "string",
+                      "description": "The container_id from publish_photo."
+                    }
+                  },
+                  "required": [
+                    "account_id",
+                    "container_id"
+                  ],
+                  "additionalProperties": false
+                },
+                "changes": true,
+                "undo": {
+                  "kind": "irreversible",
+                  "steps": "Only in the Instagram app."
+                }
+              }
+            ]
+          },
+          {
+            "key": "ads",
+            "label": "Ads",
+            "hint": "Through Meta’s own tool server. It only reads, so it can’t spend anything.",
+            "read": [
+              "ads_read",
+              "ads_mcp_management"
+            ],
+            "server": "https://mcp.facebook.com/ads"
+          }
+        ]
+      }
+    }
+  }
+}
