@@ -33,6 +33,22 @@ function walkFiles(dir, out = []) {
   return out;
 }
 
+/** Every file that the plugin catalogue names has to be there, and it must not run out soon. */
+function checkMarket(dir) {
+  const envelope = JSON.parse(fs.readFileSync(path.join(dir, "catalog.json"), "utf8"));
+  const { plugins, expiresAt } = JSON.parse(Buffer.from(envelope.payload, "base64").toString("utf8"));
+  for (const { name, digest } of plugins) {
+    const release = path.join(dir, "releases", `${digest}.json`);
+    const files = fs.existsSync(release) ? JSON.parse(fs.readFileSync(release, "utf8")) : null;
+    if (!files?.every(({ sha256 }) => fs.existsSync(path.join(dir, "files", sha256)))) {
+      throw new Error(`Deploy check failed: files of the plugin ${name} are missing in market/`);
+    }
+  }
+  const days = Math.floor((expiresAt - Date.now()) / 86_400_000);
+  if (days < 0) throw new Error("Deploy check failed: the plugin catalogue has run out. Sign a new one.");
+  if (days < 60) console.warn(`The plugin catalogue runs out in ${days} days. Sign a new one soon.`);
+}
+
 function main() {
   // 1. Verify copy checks before assembling deploy artifact
   run("python3", ["lang/check_lang.py"], REPO_ROOT, true);
@@ -63,6 +79,8 @@ function main() {
     }
     copyIfExists(path.join(REPO_ROOT, "auth"), path.join(siteDir, "auth"));
     copyIfExists(path.join(REPO_ROOT, "assets", "fonts"), path.join(siteDir, "assets", "fonts"));
+    // Vicaro's plugin catalogue. Every Hub asks for it, so a deploy must never drop it.
+    copyIfExists(path.join(REPO_ROOT, "market"), path.join(siteDir, "market"));
 
     // 3. Overlay all built SSG output from landing/dist/
     const distFiles = [
@@ -122,12 +140,14 @@ function main() {
       "docs/overview/index.html",
       "docs/mcp-skills/index.html",
       "docs/phone-access/index.html",
+      "market/catalog.json",
     ];
     for (const rel of required) {
       if (!fs.existsSync(path.join(siteDir, rel))) {
         throw new Error(`Deploy check failed: missing ${rel}`);
       }
     }
+    checkMarket(path.join(siteDir, "market"));
     const cname = fs.readFileSync(path.join(siteDir, "CNAME"), "utf8").trim();
     if (cname !== "vicaro.tech") {
       throw new Error(`Deploy check failed: unexpected CNAME "${cname}"`);

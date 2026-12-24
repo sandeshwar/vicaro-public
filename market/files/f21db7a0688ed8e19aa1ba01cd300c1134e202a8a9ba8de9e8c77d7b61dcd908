@@ -1,0 +1,174 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vicaro.themes",
+  "displayName": "Vicaro themes",
+  "version": "1.0.0",
+  "description": "Four looks for the console: Paper, Forest, Midnight and High contrast. Each has light and dark colours.",
+  "author": {
+    "name": "Vicaro"
+  },
+  "keywords": [
+    "look",
+    "colours",
+    "dark"
+  ],
+  "extensions": {
+    "com.vicaro": {
+      "api": 1,
+      "themes": [
+        {
+          "id": "paper",
+          "name": "Paper",
+          "light": {
+            "ground": "#efe8da",
+            "background": "#fbf7ee",
+            "card": "#fffcf5",
+            "popover": "#fffcf5",
+            "muted": "#f5efe2",
+            "accent": "#e7dcc6",
+            "accent-hover": "#dccfb4",
+            "secondary": "#ebe2d0",
+            "foreground": "#2b2218",
+            "muted-foreground": "#655843",
+            "primary": "#7a3e1d",
+            "primary-foreground": "#fffaf0",
+            "ring": "#9a5a2c",
+            "border": "#2b22181f",
+            "input": "#2b221838"
+          },
+          "dark": {
+            "ground": "#17130e",
+            "background": "#1f1a14",
+            "card": "#28221a",
+            "popover": "#2d261d",
+            "muted": "#262019",
+            "accent": "#3a3126",
+            "accent-hover": "#483d30",
+            "secondary": "#362e24",
+            "foreground": "#f3eadb",
+            "muted-foreground": "#b8aa94",
+            "primary": "#e3a874",
+            "primary-foreground": "#22180f",
+            "ring": "#e0a06a",
+            "border": "#f3eadb1a",
+            "input": "#f3eadb33"
+          }
+        },
+        {
+          "id": "forest",
+          "name": "Forest",
+          "light": {
+            "ground": "#e9efe8",
+            "background": "#fafcf9",
+            "card": "#ffffff",
+            "popover": "#ffffff",
+            "muted": "#f1f5f0",
+            "accent": "#dbe6d9",
+            "accent-hover": "#cddccb",
+            "secondary": "#e2ebe0",
+            "foreground": "#13201a",
+            "muted-foreground": "#51605a",
+            "primary": "#1c5f41",
+            "primary-foreground": "#ffffff",
+            "ring": "#2c7a55",
+            "border": "#13201a1a",
+            "input": "#13201a33"
+          },
+          "dark": {
+            "ground": "#0a120e",
+            "background": "#101a15",
+            "card": "#17231d",
+            "popover": "#1b2922",
+            "muted": "#15211b",
+            "accent": "#22352b",
+            "accent-hover": "#2c4437",
+            "secondary": "#21322a",
+            "foreground": "#e8f2ea",
+            "muted-foreground": "#9db3a6",
+            "primary": "#7fd1a4",
+            "primary-foreground": "#0a1a12",
+            "ring": "#6cc395",
+            "border": "#e8f2ea1a",
+            "input": "#e8f2ea30"
+          }
+        },
+        {
+          "id": "midnight",
+          "name": "Midnight",
+          "light": {
+            "ground": "#e8ecf6",
+            "background": "#fafbff",
+            "card": "#ffffff",
+            "popover": "#ffffff",
+            "muted": "#f0f3fb",
+            "accent": "#dae1f2",
+            "accent-hover": "#ccd6ec",
+            "secondary": "#e1e7f5",
+            "foreground": "#131a30",
+            "muted-foreground": "#545d78",
+            "primary": "#33449c",
+            "primary-foreground": "#ffffff",
+            "ring": "#4458b8",
+            "border": "#131a301a",
+            "input": "#131a3033"
+          },
+          "dark": {
+            "ground": "#070a16",
+            "background": "#0d1122",
+            "card": "#141a30",
+            "popover": "#181f38",
+            "muted": "#12182c",
+            "accent": "#212a4a",
+            "accent-hover": "#2b365d",
+            "secondary": "#1f2745",
+            "foreground": "#e9edfb",
+            "muted-foreground": "#a0a9c6",
+            "primary": "#a9b8ff",
+            "primary-foreground": "#0b1130",
+            "ring": "#8fa2f5",
+            "border": "#e9edfb1a",
+            "input": "#e9edfb30"
+          }
+        },
+        {
+          "id": "contrast",
+          "name": "High contrast",
+          "light": {
+            "ground": "#ffffff",
+            "background": "#ffffff",
+            "card": "#ffffff",
+            "popover": "#ffffff",
+            "muted": "#ffffff",
+            "accent": "#e6e6e6",
+            "accent-hover": "#d6d6d6",
+            "secondary": "#ececec",
+            "foreground": "#000000",
+            "muted-foreground": "#2f2f2f",
+            "primary": "#000000",
+            "primary-foreground": "#ffffff",
+            "ring": "#0b46b8",
+            "border": "#000000b3",
+            "input": "#000000"
+          },
+          "dark": {
+            "ground": "#000000",
+            "background": "#000000",
+            "card": "#000000",
+            "popover": "#0a0a0a",
+            "muted": "#000000",
+            "accent": "#262626",
+            "accent-hover": "#363636",
+            "secondary": "#1f1f1f",
+            "foreground": "#ffffff",
+            "muted-foreground": "#dadada",
+            "primary": "#ffffff",
+            "primary-foreground": "#000000",
+            "ring": "#9cc4ff",
+            "border": "#ffffffb3",
+            "input": "#ffffff"
+          }
+        }
+      ]
+    }
+  }
+}

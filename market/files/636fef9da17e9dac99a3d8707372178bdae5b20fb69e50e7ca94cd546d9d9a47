@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vicaro.marketing",
+  "displayName": "Marketing pack",
+  "version": "1.0.0",
+  "description": "The accounts for running your marketing: Google, Facebook, Instagram and Pinterest. You agree to each on its own.",
+  "author": {
+    "name": "Vicaro"
+  },
+  "keywords": [
+    "social",
+    "ads",
+    "mail"
+  ],
+  "extensions": {
+    "com.vicaro": {
+      "api": 1,
+      "includes": [
+        "vicaro.google",
+        "vicaro.meta",
+        "vicaro.pinterest"
+      ]
+    }
+  }
+}
