@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll } from "motion/react";
-import { Lock, ShieldCheck } from "lucide-react";
+import { ChevronDown, Lock, ShieldCheck } from "lucide-react";
 import {
   landing,
   type ShiftBridge,
@@ -8,7 +8,7 @@ import {
   type ShiftItem,
   type ShiftVault,
 } from "../content";
-import { Rich } from "./ui";
+import { InfoTip, Rich, useTabs } from "./ui";
 
 function BridgeCutaway({ item }: { item: ShiftBridge }) {
   return (
@@ -214,6 +214,7 @@ export default function KineticStage() {
   };
 
   const current = shifts.items[active];
+  const tabs = useTabs(active, shifts.items.length, jumpToShift);
 
   return (
     <section className="shifts-section" id="shifts" aria-label={shifts.eyebrow}>
@@ -233,8 +234,7 @@ export default function KineticStage() {
                   <button
                     key={it.id}
                     type="button"
-                    role="tab"
-                    aria-selected={active === idx}
+                    {...tabs.tab(idx)}
                     className={`theater-tab${active === idx ? " is-active" : ""}`}
                     onClick={() => jumpToShift(idx)}
                   >
@@ -249,7 +249,7 @@ export default function KineticStage() {
               <div className="theater-progress-fill" style={{ width: `${Math.max(4, progress * 100)}%` }} />
             </div>
 
-            <div className="theater-grid">
+            <div className="theater-grid" {...tabs.panel}>
               <AnimatePresence mode="wait">
                 <motion.div
                   key={current.id}
@@ -267,14 +267,24 @@ export default function KineticStage() {
                     <Rich html={current.headlineHtml} />
                   </h2>
                   <p className="shift-body">{current.body}</p>
-                  <ul className="shift-bullets">
-                    {current.bullets.map((b) => (
-                      <li key={b}>{b}</li>
-                    ))}
-                  </ul>
-                  {"honesty" in current && current.honesty ? (
-                    <p className="shift-honesty">{current.honesty}</p>
-                  ) : null}
+                  <div className="shift-progressive">
+                    <details className="shift-details">
+                      <summary>
+                        <span>{shifts.detailsLabel}</span>
+                        <ChevronDown size={14} aria-hidden="true" />
+                      </summary>
+                      <ul className="shift-bullets">
+                        {current.bullets.map((b) => (
+                          <li key={b}>{b}</li>
+                        ))}
+                      </ul>
+                    </details>
+                    {"honesty" in current && current.honesty ? (
+                      <InfoTip label={shifts.honestyLabel} tone="dark">
+                        {current.honesty}
+                      </InfoTip>
+                    ) : null}
+                  </div>
                 </motion.div>
               </AnimatePresence>
 
@@ -310,14 +320,24 @@ export default function KineticStage() {
                   <Rich html={item.headlineHtml} />
                 </h2>
                 <p className="shift-body">{item.body}</p>
-                <ul className="shift-bullets">
-                  {item.bullets.map((b) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
-                {"honesty" in item && item.honesty ? (
-                  <p className="shift-honesty">{item.honesty}</p>
-                ) : null}
+                <div className="shift-progressive">
+                  <details className="shift-details">
+                    <summary>
+                      <span>{shifts.detailsLabel}</span>
+                      <ChevronDown size={14} aria-hidden="true" />
+                    </summary>
+                    <ul className="shift-bullets">
+                      {item.bullets.map((b) => (
+                        <li key={b}>{b}</li>
+                      ))}
+                    </ul>
+                  </details>
+                  {"honesty" in item && item.honesty ? (
+                    <InfoTip label={shifts.honestyLabel} tone="dark">
+                      {item.honesty}
+                    </InfoTip>
+                  ) : null}
+                </div>
                 <RenderCutaway item={item} />
               </article>
             ))}

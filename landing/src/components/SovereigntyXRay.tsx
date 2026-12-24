@@ -1,13 +1,16 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Lock, Radio, ShieldCheck } from "lucide-react";
+import { ChevronDown, Lock, Radio, ShieldCheck } from "lucide-react";
 import { landing, type LensId } from "../content";
-import { BrandMark, Reveal, Rich, SurfaceIcon } from "./ui";
+import { BrandMark, CellToggle, InfoTip, Reveal, Rich, SurfaceIcon, useTabs } from "./ui";
 
 export default function SovereigntyXRay() {
   const { xray } = landing;
   const [lensId, setLensId] = useState<LensId>("local");
+  const [openSurface, setOpenSurface] = useState<string | null>(null);
   const activeLens = xray.lenses.find((l) => l.id === lensId) ?? xray.lenses[0];
+  const tabs = useTabs(xray.lenses.indexOf(activeLens), xray.lenses.length, (idx) => setLensId(xray.lenses[idx].id));
+  const cellId = useId();
 
   const lanActive = lensId === "phone";
   const cloudActive = lensId === "api";
@@ -32,12 +35,11 @@ export default function SovereigntyXRay() {
 
         {/* Interactive Boundary Lens Switcher */}
         <div className="lens-bar" role="tablist" aria-label={xray.eyebrow}>
-          {xray.lenses.map((lens) => (
+          {xray.lenses.map((lens, idx) => (
             <button
               key={lens.id}
               type="button"
-              role="tab"
-              aria-selected={lens.id === lensId}
+              {...tabs.tab(idx)}
               className={`lens-btn${lens.id === lensId ? " is-active" : ""}`}
               onClick={() => setLensId(lens.id)}
             >
@@ -51,7 +53,7 @@ export default function SovereigntyXRay() {
         </div>
 
         {/* Physical Bulkhead X-Ray Stage */}
-        <div className="xray-board">
+        <div className="xray-board" {...tabs.panel}>
           {/* Animated Signal Bus */}
           <div className="xray-wire-wrap" aria-hidden="true">
             <svg viewBox="0 0 900 44" preserveAspectRatio="none">
@@ -157,24 +159,40 @@ export default function SovereigntyXRay() {
           </AnimatePresence>
         </div>
 
-        {/* Six Shipped Surfaces Spec Matrix */}
+        {/* Six Shipped Surfaces Spec Matrix (Progressive Hover/Tap Reveal) */}
         <div className="surfaces-block">
-          <p className="mono-stamp warm surfaces-kicker">{xray.surfacesHeading}</p>
-          <div className="surfaces-matrix">
-            {xray.surfaces.map((s) => (
-              <div className="surface-cell" key={s.title}>
-                <div className="surface-cell-top">
-                  <span className="surface-cell-icon">
-                    <SurfaceIcon name={s.icon} size={17} />
-                  </span>
-                  <span className="surface-cell-badge">{xray.shippedBadge}</span>
-                </div>
-                <h4>{s.title}</h4>
-                <p>{s.body}</p>
-              </div>
-            ))}
+          <div className="surfaces-head-row">
+            <p className="mono-stamp warm surfaces-kicker">{xray.surfacesHeading}</p>
+            <InfoTip label={xray.authLabel} tone="dark" align="right">
+              {xray.authDisclosure}
+            </InfoTip>
           </div>
-          <p className="xray-auth-note">{xray.authDisclosure}</p>
+          <div className="surfaces-matrix">
+            {xray.surfaces.map((s, idx) => {
+              const isOpen = openSurface === s.title;
+              return (
+                <div className={`surface-cell is-interactive${isOpen ? " is-open" : ""}`} key={s.title}>
+                  <div className="surface-cell-top">
+                    <span className="surface-cell-icon">
+                      <SurfaceIcon name={s.icon} size={17} />
+                    </span>
+                    <span className="surface-cell-meta">
+                      <span className="surface-cell-badge">{xray.shippedBadge}</span>
+                      <ChevronDown size={13} className="surface-cell-chevron" aria-hidden="true" />
+                    </span>
+                  </div>
+                  <h4>
+                    <CellToggle open={isOpen} controls={`${cellId}-${idx}`} onToggle={() => setOpenSurface(isOpen ? null : s.title)}>
+                      {s.title}
+                    </CellToggle>
+                  </h4>
+                  <div className="surface-cell-detail" id={`${cellId}-${idx}`}>
+                    <p>{s.body}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

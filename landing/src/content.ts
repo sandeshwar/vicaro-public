@@ -157,11 +157,21 @@ export interface Landing {
     docsCue: string;
     canvasOrigin: string;
     canvasBoundary: string;
+    pillars: string[];
+    previews: {
+      id: "chats" | "work" | "automation";
+      num: string;
+      label: string;
+      route: string;
+      note: string;
+    }[];
   };
   showcase: ShowcaseData;
   shifts: {
     eyebrow: string;
     illustrativeBadge: string;
+    detailsLabel: string;
+    honestyLabel: string;
     items: ShiftItem[];
   };
   manifesto: {
@@ -183,6 +193,7 @@ export interface Landing {
     zoneLabels: { machine: string; lan: string; cloud: string };
     surfacesHeading: string;
     shippedBadge: string;
+    authLabel: string;
     surfaces: { icon: string; title: string; body: string }[];
     authDisclosure: string;
   };
@@ -210,6 +221,8 @@ export interface Landing {
     figure: string;
     unit: string;
     pricingBody: string;
+    includedLabel: string;
+    signInNoteLabel: string;
     included: string[];
     honestPricing: string;
     step1Heading: string;

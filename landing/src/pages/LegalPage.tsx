@@ -125,7 +125,7 @@ function RenderBlock({ block }: { block: LegalBlock }) {
     case "contactBand":
       return (
         <div className="legal-contact-band">
-          <h4>{cleanText(block.heading)}</h4>
+          <h3>{cleanText(block.heading)}</h3>
           <p>{cleanText(block.body)}</p>
           <div className="legal-contact-ctas">
             {block.ctas.map((c) => {
@@ -197,7 +197,7 @@ export default function LegalPage({ data }: { data: LegalPageData }) {
               <div className="docs-sections">
                 {data.sections.map((sec) => (
                   <section className="docs-sec" key={sec.id} id={sec.id}>
-                    {sec.heading ? <h3>{cleanText(sec.heading)}</h3> : null}
+                    {sec.heading ? <h2>{cleanText(sec.heading)}</h2> : null}
                     {sec.blocks.map((block, idx) => (
                       <RenderBlock key={`${sec.id}-${idx}`} block={block} />
                     ))}

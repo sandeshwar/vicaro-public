@@ -224,7 +224,7 @@
         ]
       },
       {
-        key: "fill", title: "Job application - Platform Engineer", mode: "Full auto",
+        key: "fill", title: "Job application - Platform Engineer", mode: "Routine actions",
         page: PAGES.fill,
         beats: [
           (ctx) => { push(bubble("Fill this application from ~/Documents/resume.md.")); setStatus("run"); setStats("57 tok/s · prefill 396 tok/s · ctx 8%", true); },
@@ -242,7 +242,7 @@
               title: "Submit application?", risk: "WRITE",
               cmd: 'click_named { name: "Submit application" }',
               target: "Form footer · Submit application",
-              note: "Submit buttons get an extra check, even in Full auto."
+              note: "Submit buttons get an extra check, even in Routine actions."
             });
             if (ctx.cancelled()) return;
             if (res === "allow") {
@@ -395,8 +395,8 @@
       readonly: { hint: "I can read and search pages, but every action that changes one is denied.", out: ["run", "block", "block", "block"], note: "" },
       askfirst: { hint: "I pause before anything that changes a page: clicks, typing, or navigation.", out: ["run", "ask", "ask", "ask"], note: "" },
       light: { hint: "Filling, selecting and scrolling run without a prompt. Clicks and navigation still ask.", out: ["run", "run", "ask", "ask"], note: "" },
-      full: { hint: "Page actions in scope run without a prompt. Code execution, coordinate clicks and uploads still ask. Use Super to remove those stops.", out: ["run", "run", "run", "ask"], note: "Pay, Delete, Send and Submit buttons get an extra check." },
-      super: { hint: "Everything in scope runs, and wider scope is permitted. Save this for unattended work you trust.", out: ["run", "run", "run", "run"], note: "", warn: true }
+      full: { hint: "Routine page actions run without a prompt. Submitting, sending, paying, deleting, code execution, coordinate clicks and uploads still ask. Use Extended to remove most of those stops.", out: ["run", "run", "run", "ask"], note: "Pay, Delete, Send and Submit buttons get an extra check." },
+      super: { hint: "I can go beyond the request, upload files and run enabled commands without asking. Deleting whole folders still asks. So do buttons that pay, send, publish or delete, unless you turn that off.", out: ["run", "run", "run", "ask"], note: "", warn: true }
     };
     dial.addEventListener("change", (e) => {
       const m = MODES[e.target.value];

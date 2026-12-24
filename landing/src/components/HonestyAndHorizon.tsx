@@ -1,10 +1,14 @@
-import { AlertTriangle, Check } from "lucide-react";
+import { useId, useState } from "react";
+import { AlertTriangle, Check, ChevronDown } from "lucide-react";
 import { landing } from "../content";
-import { Reveal, Rich } from "./ui";
+import { CellToggle, Reveal, Rich } from "./ui";
 
 export default function HonestyAndHorizon() {
   const { honesty } = landing;
   const [col0, col1, col2, col3, col4] = honesty.columns;
+  const [openScore, setOpenScore] = useState<string | null>(null);
+  const [openHorizon, setOpenHorizon] = useState<string | null>(null);
+  const cellId = useId();
 
   return (
     <section className="section-daylight honesty-section" id="compare" aria-labelledby="honesty-heading">
@@ -22,17 +26,32 @@ export default function HonestyAndHorizon() {
           <Reveal className="score-col score-wins">
             <p className="score-kicker ok">{honesty.winsTitle}</p>
             <ul className="score-list">
-              {honesty.wins.map((w) => (
-                <li key={w.title}>
-                  <span className="score-icon ok" aria-hidden="true">
-                    <Check size={15} strokeWidth={2.5} />
-                  </span>
-                  <div>
-                    <h3>{w.title}</h3>
-                    <p>{w.body}</p>
-                  </div>
-                </li>
-              ))}
+              {honesty.wins.map((w, idx) => {
+                const key = `win:${w.title}`;
+                const isOpen = openScore === key;
+                return (
+                  <li key={w.title}>
+                    <div className={`score-row-btn${isOpen ? " is-open" : ""}`}>
+                      <span className="score-icon ok" aria-hidden="true">
+                        <Check size={15} strokeWidth={2.5} />
+                      </span>
+                      <div className="score-row-content">
+                        <div className="score-row-head">
+                          <h3 className="score-row-title">
+                            <CellToggle open={isOpen} controls={`${cellId}-win-${idx}`} onToggle={() => setOpenScore(isOpen ? null : key)}>
+                              {w.title}
+                            </CellToggle>
+                          </h3>
+                          <ChevronDown size={14} className="score-row-chevron" aria-hidden="true" />
+                        </div>
+                        <div className="score-row-detail" id={`${cellId}-win-${idx}`}>
+                          <p>{w.body}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           </Reveal>
 
@@ -40,24 +59,42 @@ export default function HonestyAndHorizon() {
           <Reveal delay={0.08} className="score-col score-limits">
             <p className="score-kicker accent">{honesty.limitsTitle}</p>
             <ul className="score-list">
-              {honesty.limits.map((l) => (
-                <li key={l.title}>
-                  <span className="score-icon warn" aria-hidden="true">
-                    <AlertTriangle size={14} strokeWidth={2.2} />
-                  </span>
-                  <div>
-                    <h3>{l.title}</h3>
-                    <p>{l.body}</p>
-                  </div>
-                </li>
-              ))}
+              {honesty.limits.map((l, idx) => {
+                const key = `limit:${l.title}`;
+                const isOpen = openScore === key;
+                return (
+                  <li key={l.title}>
+                    <div className={`score-row-btn${isOpen ? " is-open" : ""}`}>
+                      <span className="score-icon warn" aria-hidden="true">
+                        <AlertTriangle size={14} strokeWidth={2.2} />
+                      </span>
+                      <div className="score-row-content">
+                        <div className="score-row-head">
+                          <h3 className="score-row-title">
+                            <CellToggle open={isOpen} controls={`${cellId}-limit-${idx}`} onToggle={() => setOpenScore(isOpen ? null : key)}>
+                              {l.title}
+                            </CellToggle>
+                          </h3>
+                          <ChevronDown size={14} className="score-row-chevron" aria-hidden="true" />
+                        </div>
+                        <div className="score-row-detail" id={`${cellId}-limit-${idx}`}>
+                          <p>{l.body}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           </Reveal>
         </div>
 
-        {/* Full Category Comparison Matrix */}
-        <div className="matrix-open">
-          <p className="matrix-kicker mono-stamp accent">{honesty.matrixSummary}</p>
+        {/* Full Category Comparison Matrix (Progressive Disclosure) */}
+        <details className="matrix-disclosure">
+          <summary>
+            <span>{honesty.matrixSummary}</span>
+            <ChevronDown size={16} aria-hidden="true" />
+          </summary>
           <div className="matrix-scroll">
             <table className="matrix-table">
               <thead>
@@ -82,9 +119,9 @@ export default function HonestyAndHorizon() {
               </tbody>
             </table>
           </div>
-        </div>
+        </details>
 
-        {/* The Command Center Horizon (Explicitly Badged Roadmap) */}
+        {/* The Command Center Horizon (Explicitly Badged Roadmap, Hover/Tap Details) */}
         <div className="horizon-block" id="roadmap">
           <Reveal className="horizon-head">
             <p className="mono-stamp accent">{honesty.roadmapEyebrow}</p>
@@ -95,16 +132,28 @@ export default function HonestyAndHorizon() {
           </Reveal>
 
           <div className="horizon-rail">
-            {honesty.roadmap.map((r) => (
-              <div className="horizon-cell" key={r.num}>
-                <div className="horizon-cell-top">
-                  <span className="horizon-num">{r.num}</span>
-                  <span className="horizon-badge">{honesty.roadmapBadge}</span>
+            {honesty.roadmap.map((r) => {
+              const isOpen = openHorizon === r.num;
+              return (
+                <div className={`horizon-cell is-interactive${isOpen ? " is-open" : ""}`} key={r.num}>
+                  <div className="horizon-cell-top">
+                    <span className="horizon-num">{r.num}</span>
+                    <span className="horizon-meta">
+                      <span className="horizon-badge">{honesty.roadmapBadge}</span>
+                      <ChevronDown size={13} className="horizon-chevron" aria-hidden="true" />
+                    </span>
+                  </div>
+                  <h4>
+                    <CellToggle open={isOpen} controls={`${cellId}-${r.num}`} onToggle={() => setOpenHorizon(isOpen ? null : r.num)}>
+                      {r.title}
+                    </CellToggle>
+                  </h4>
+                  <div className="horizon-detail" id={`${cellId}-${r.num}`}>
+                    <p>{r.body}</p>
+                  </div>
                 </div>
-                <h4>{r.title}</h4>
-                <p>{r.body}</p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

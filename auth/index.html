@@ -311,15 +311,15 @@
       if (!/^[0-9a-f]{64}$/i.test(ctx.state)) {
         signinView.hidden = true;
         confirmForm.hidden = true;
-        setNotice("Sign-in session is missing or expired. Start sign-in again from Vicaro Helper or Chrome.", "err");
+        setNotice("Sign-in session is missing or expired. Start sign-in again from Vicaro Hub or Chrome.", "err");
         return;
       }
       if (isMobileUa()) {
         signinView.hidden = true;
         confirmForm.hidden = true;
         titleEl.textContent = "Open on your Mac";
-        subEl.textContent = "Vicaro Helper runs locally on your Mac right now.";
-        setNotice("Open this sign-in link on the Mac where Vicaro Helper is running.", "");
+        subEl.textContent = "Vicaro Hub runs locally on your Mac right now.";
+        setNotice("Open this sign-in link on the Mac where Vicaro Hub is running.", "");
         return;
       }
       const idToken = await user.getIdToken(true);
@@ -330,7 +330,7 @@
       signinView.hidden = true;
       confirmForm.hidden = true;
       titleEl.textContent = "Returning to Vicaro…";
-      subEl.textContent = "Completing sign-in with your local Vicaro Helper.";
+      subEl.textContent = "Completing sign-in with your local Vicaro Hub.";
       setNotice("Signed in as " + (user.email || "your account") + ". Redirecting…", "ok");
       window.location.replace(target);
     }
@@ -353,7 +353,7 @@
     async function init() {
       if (!/^[0-9a-f]{64}$/i.test(ctx.state)) {
         signinView.hidden = true;
-        setNotice("Open sign-in from Vicaro Helper or the Vicaro Chrome extension.", "err");
+        setNotice("Open sign-in from Vicaro Hub or the Vicaro Chrome extension.", "err");
         return;
       }
 

@@ -1,13 +1,8 @@
-import { ArrowUp } from "lucide-react";
 import { brand, landing } from "../content";
 import { BrandMark, Reveal } from "./ui";
 
 export default function SiteFooter({ compact = false }: { compact?: boolean }) {
   const { outro } = landing;
-
-  const scrollTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
 
   return (
     <footer className={`outro-footer${compact ? " is-compact" : ""}`}>
@@ -53,24 +48,13 @@ export default function SiteFooter({ compact = false }: { compact?: boolean }) {
               <span className="outro-bar-meta">{outro.metaLine}</span>
             </div>
 
-            <div className="outro-bar-right">
-              <nav className="outro-bar-nav" aria-label="Footer">
-                {outro.links.map((item) => (
-                  <a key={item.href} href={item.href}>
-                    {item.label}
-                  </a>
-                ))}
-              </nav>
-
-              <button
-                type="button"
-                className="outro-top-btn"
-                onClick={scrollTop}
-                aria-label={outro.backToTop}
-              >
-                <ArrowUp size={16} strokeWidth={1.8} aria-hidden="true" />
-              </button>
-            </div>
+            <nav className="outro-bar-nav" aria-label="Footer">
+              {outro.links.map((item) => (
+                <a key={item.href} href={item.href}>
+                  {item.label}
+                </a>
+              ))}
+            </nav>
           </div>
 
           {!compact ? <p className="outro-micro-note">{outro.disclaimer}</p> : null}

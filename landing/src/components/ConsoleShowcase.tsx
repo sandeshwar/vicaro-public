@@ -2,7 +2,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, Moon, Sun } from "lucide-react";
 import { landing } from "../content";
-import { Reveal, Rich } from "./ui";
+import { Reveal, Rich, useTabs } from "./ui";
 
 type ConsoleTheme = "dark" | "light";
 
@@ -14,6 +14,7 @@ export default function ConsoleShowcase() {
   const active = showcase.items[activeIdx] ?? showcase.items[0];
   const imgSrc = `/showcase/${active.id}-${theme}.webp`;
   const imgAlt = theme === "dark" ? active.altDark : active.altLight;
+  const tabs = useTabs(activeIdx, showcase.items.length, setActiveIdx);
 
   return (
     <section
@@ -38,8 +39,7 @@ export default function ConsoleShowcase() {
                 <button
                   key={item.id}
                   type="button"
-                  role="tab"
-                  aria-selected={selected}
+                  {...tabs.tab(idx)}
                   className={`showcase-tab${selected ? " is-active" : ""}`}
                   onClick={() => setActiveIdx(idx)}
                 >
@@ -72,60 +72,62 @@ export default function ConsoleShowcase() {
           </div>
         </div>
 
-        <Reveal delay={0.06} className={`showcase-frame${theme === "light" ? " is-light" : ""}`}>
-          <div className="showcase-chrome">
-            <div className="showcase-dots" aria-hidden="true">
-              <span />
-              <span />
-              <span />
+        <div {...tabs.panel}>
+          <Reveal delay={0.06} className={`showcase-frame${theme === "light" ? " is-light" : ""}`}>
+            <div className="showcase-chrome">
+              <div className="showcase-dots" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </div>
+              <code className="showcase-url">http://127.0.0.1:8792/{active.route}</code>
+              <span className="showcase-live-badge">{showcase.liveBadge}</span>
             </div>
-            <code className="showcase-url">http://127.0.0.1:8792/{active.route}</code>
-            <span className="showcase-live-badge">{showcase.liveBadge}</span>
-          </div>
 
-          <div className="showcase-stage">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.img
-                key={`${active.id}-${theme}`}
-                src={imgSrc}
-                alt={imgAlt}
-                width={1600}
-                height={956}
-                loading={activeIdx === 0 && theme === "dark" ? "eager" : "lazy"}
-                decoding="async"
-                className="showcase-img"
-                initial={{ opacity: 0, scale: 0.992 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.996 }}
-                transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-              />
-            </AnimatePresence>
-          </div>
-        </Reveal>
-
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={active.id}
-            className="showcase-caption"
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.2 }}
-          >
-            <div className="showcase-caption-copy">
-              <h3>{active.title}</h3>
-              <p>{active.caption}</p>
+            <div className="showcase-stage">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.img
+                  key={`${active.id}-${theme}`}
+                  src={imgSrc}
+                  alt={imgAlt}
+                  width={1600}
+                  height={956}
+                  loading={activeIdx === 0 && theme === "dark" ? "eager" : "lazy"}
+                  decoding="async"
+                  className="showcase-img"
+                  initial={{ opacity: 0, scale: 0.992 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.996 }}
+                  transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                />
+              </AnimatePresence>
             </div>
-            <ul className="showcase-highlights">
-              {active.highlights.map((h) => (
-                <li key={h}>
-                  <Check size={14} strokeWidth={2.4} aria-hidden="true" />
-                  <span>{h}</span>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        </AnimatePresence>
+          </Reveal>
+
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={active.id}
+              className="showcase-caption"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.2 }}
+            >
+              <div className="showcase-caption-copy">
+                <h3>{active.title}</h3>
+                <p>{active.caption}</p>
+              </div>
+              <ul className="showcase-highlights">
+                {active.highlights.map((h) => (
+                  <li key={h}>
+                    <Check size={14} strokeWidth={2.4} aria-hidden="true" />
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          </AnimatePresence>
+        </div>
 
         <div className="showcase-stats">
           {showcase.stats.map((st) => (

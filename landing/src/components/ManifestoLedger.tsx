@@ -5,7 +5,7 @@ import { Reveal } from "./ui";
 
 export default function ManifestoLedger() {
   const { manifesto } = landing;
-  const [openIdx, setOpenIdx] = useState<number>(0);
+  const [openIdx, setOpenIdx] = useState<number>(-1);
 
   return (
     <section className="section-daylight manifesto-section" id="jobs" aria-labelledby="manifesto-heading">

@@ -1,17 +1,17 @@
 #!/bin/sh
-# Vicaro helper installer (macOS & Linux). Reads like a script, because you should read it:
+# Vicaro Hub installer (macOS & Linux). Reads like a script, because you should read it:
 #   curl -fsSL https://vicaro.tech/install.sh | sh
 #
 # What it does, in order:
 #   macOS: download the app tarball, verify its SHA-256, replace
-#          ~/Applications/Vicaro Helper.app, register the LaunchAgent, and start it.
+#          ~/Applications/Vicaro Helper.app (shown as Vicaro Hub), register the LaunchAgent, and start it.
 #   Linux: download the Linux tarball, verify its SHA-256, install into
 #          ~/.local/share/vicaro/app, link ~/.local/bin/vicaro-helper, register
 #          the systemd --user service, XDG autostart tray agent and vicaro://
-#          desktop handler, and start the helper.
+#          desktop handler, and start Vicaro Hub.
 #
 # It does not install the Chrome extension: Vicaro comes from the Chrome Web
-# Store. MCP host wiring is done later from the helper web console, not by this installer.
+# Store. MCP host wiring is done later from the Vicaro Hub web console, not by this installer.
 #
 #   --no-agent       do not register the login agent / systemd user service
 #   --no-extension   accepted for older commands; this build never stages one
@@ -215,7 +215,7 @@ if [ "$DRY" = "1" ]; then
   echo "  platform: $OS ($ARCH)"
   echo "  would install into $APP"
   echo "  would register login agent: $([ "$NO_AGENT" = "1" ] && echo no || echo yes)"
-  echo "  would start the helper now: yes"
+  echo "  would start Vicaro Hub now: yes"
   echo "  the Chrome extension is installed separately: $STORE_URL"
   exit 0
 fi
@@ -282,9 +282,9 @@ PL
 
   # ---- start it now ----
   if up; then
-    echo "  helper: already running"
+    echo "  hub: already running"
   else
-    echo "  helper: starting"
+    echo "  hub: starting"
     opened=0
     n=0
     while [ "$n" -lt 15 ]; do
@@ -299,9 +299,9 @@ PL
       sleep 1
     done
     if up; then
-      echo "  helper: running on ${VICARO_PORT:-8792}"
+      echo "  hub: running on ${VICARO_PORT:-8792}"
     else
-      echo "  helper: started, not answering yet - open Vicaro Helper from Applications"
+      echo "  hub: started, not answering yet - open Vicaro Hub from Applications"
     fi
   fi
 else
@@ -336,8 +336,8 @@ else
   cat > "$DESKTOP" <<DT
 [Desktop Entry]
 Type=Application
-Name=Vicaro Helper
-Comment=Self-hosted browser agent helper for Chrome
+Name=Vicaro Hub
+Comment=Self-hosted personal AI hub and browser agent
 Exec=$APP/vicaro-helper-ctl open-uri %u
 Icon=vicaro-helper
 Terminal=false
@@ -362,7 +362,7 @@ DT
     mkdir -p "$XDG_CONFIG/systemd/user" "$XDG_CONFIG/autostart"
     cat > "$SERVICE" <<UNIT
 [Unit]
-Description=Vicaro Helper (local browser agent service)
+Description=Vicaro Hub (local personal AI hub service)
 After=network.target
 
 [Service]
@@ -378,8 +378,8 @@ UNIT
     cat > "$AUTOSTART" <<AUTO
 [Desktop Entry]
 Type=Application
-Name=Vicaro Helper Tray
-Comment=Vicaro Helper desktop notifications, account link prompts, and tray menu
+Name=Vicaro Hub Tray
+Comment=Vicaro Hub desktop notifications, account link prompts, and tray menu
 Exec=$APP/vicaro-helper-ctl tray
 Icon=vicaro-helper
 Terminal=false
@@ -393,15 +393,15 @@ AUTO
         echo "  systemd service: enabled and started"
       fi
     else
-      echo "  systemd user session not available - will start helper directly"
+      echo "  systemd user session not available - will start Vicaro Hub directly"
     fi
   fi
 
   # ---- start it now ----
   if up; then
-    echo "  helper: already running"
+    echo "  hub: already running"
   else
-    echo "  helper: starting"
+    echo "  hub: starting"
     if [ "$SYSTEMD_OK" = "0" ]; then
       nohup "$APP/vicaro-helper-run" >/dev/null 2>&1 &
     fi
@@ -412,9 +412,9 @@ AUTO
       sleep 1
     done
     if up; then
-      echo "  helper: running on ${VICARO_PORT:-8792}"
+      echo "  hub: running on ${VICARO_PORT:-8792}"
     else
-      echo "  helper: started, not answering yet - check $XDG_STATE/vicaro/helper.log"
+      echo "  hub: started, not answering yet - check $XDG_STATE/vicaro/helper.log"
     fi
   fi
 
@@ -427,17 +427,17 @@ AUTO
 fi
 
 # ---- AI tools ----
-# MCP host registration is part of the helper, but this installer does not write
+# MCP host registration is part of Vicaro Hub, but this installer does not write
 # other applications' config files. --mcp is accepted so older commands do not
 # fail; host setup now lives in the web console either way.
 if [ "$WANT_MCP" = "1" ]; then
-  echo "  AI tools: open the helper web UI -> Connections -> MCP hosts"
+  echo "  AI tools: open the Vicaro Hub web UI -> Apps & Tools -> AI apps that use Vicaro"
 else
-  echo "  AI tools: available in the helper web UI -> Connections -> MCP hosts"
+  echo "  AI tools: available in the Vicaro Hub web UI -> Apps & Tools -> AI apps that use Vicaro"
 fi
 
 echo
-echo "Vicaro Helper is installed."
+echo "Vicaro Hub is installed."
 echo
 echo "Add Vicaro to Chrome:"
 echo "  $STORE_URL"

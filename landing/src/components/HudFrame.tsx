@@ -1,21 +1,25 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll } from "motion/react";
-import { ArrowDown, ArrowUpRight, BookOpen, Grid, X } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpRight, BookOpen, Grid, X } from "lucide-react";
 import { brand, landing, links } from "../content";
 import { BrandMark } from "./ui";
 
 export default function HudFrame({ isSubpage = false }: { isSubpage?: boolean }) {
-  const { hud } = landing;
+  const { hud, outro } = landing;
   const [open, setOpen] = useState(false);
   const [pct, setPct] = useState(0);
   const [scrolled, setScrolled] = useState(isSubpage);
+  const [showTop, setShowTop] = useState(false);
   const { scrollYProgress } = useScroll();
 
   useEffect(() => {
     const unsub = scrollYProgress.on("change", (v) => {
       setPct(Math.round(Math.min(1, Math.max(0, v)) * 100));
     });
-    const onScroll = () => setScrolled(isSubpage || window.scrollY > 36);
+    const onScroll = () => {
+      setScrolled(isSubpage || window.scrollY > 36);
+      setShowTop(window.scrollY > 520);
+    };
     onScroll();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
@@ -88,7 +92,6 @@ export default function HudFrame({ isSubpage = false }: { isSubpage?: boolean })
             type="button"
             className="hud-index-btn"
             aria-expanded={open}
-            aria-label="Menu"
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X size={15} aria-hidden="true" /> : <Grid size={15} aria-hidden="true" />}
@@ -151,6 +154,25 @@ export default function HudFrame({ isSubpage = false }: { isSubpage?: boolean })
               </div>
             </div>
           </motion.div>
+        ) : null}
+      </AnimatePresence>
+
+      {/* Floating bottom-right Back to Top button (appears only after scrolling) */}
+      <AnimatePresence>
+        {showTop && !open ? (
+          <motion.button
+            type="button"
+            className="floating-top-btn"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            aria-label={outro.backToTop}
+            title={outro.backToTop}
+            initial={{ opacity: 0, y: 12, scale: 0.92 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 10, scale: 0.92 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <ArrowUp size={16} strokeWidth={2} aria-hidden="true" />
+          </motion.button>
         ) : null}
       </AnimatePresence>
     </>

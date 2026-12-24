@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Support: Vicaro</title>
-<meta name="description" content="Setup and troubleshooting for Vicaro: helper connection, model endpoint, page access, account sign-in, and best practices.">
+<meta name="description" content="Setup and troubleshooting for Vicaro: Vicaro Hub connection, model endpoint, page access, account sign-in, and best practices.">
 <link rel="canonical" href="https://vicaro.tech/support.html">
 <meta property="og:title" content="Support: Vicaro">
-<meta property="og:description" content="Setup and troubleshooting for the Vicaro helper, model connection, page access, and account sign-in.">
+<meta property="og:description" content="Setup and troubleshooting for Vicaro Hub, model connection, page access, and account sign-in.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vicaro.tech/support.html">
 <meta property="og:image" content="https://vicaro.tech/og.png">
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Support: Vicaro">
-<meta name="twitter:description" content="Setup and troubleshooting for the Vicaro helper, model connection, page access, and account sign-in.">
+<meta name="twitter:description" content="Setup and troubleshooting for Vicaro Hub, model connection, page access, and account sign-in.">
 <meta name="twitter:image" content="https://vicaro.tech/og.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -38,7 +38,7 @@
       "@id": "https://vicaro.tech/support.html#webpage",
       "url": "https://vicaro.tech/support.html",
       "name": "Support",
-      "description": "Setup and troubleshooting for the Vicaro helper, model connection, page access, and account sign-in.",
+      "description": "Setup and troubleshooting for Vicaro Hub, model connection, page access, and account sign-in.",
       "inLanguage": "en",
       "dateModified": "2026-11-29",
       "isPartOf": {
@@ -112,7 +112,7 @@
     <div class="wrap">
       <p class="eyebrow">Support <span class="sep">/</span> Vicaro</p>
       <h1>Get unstuck.</h1>
-      <p class="lede">The helper, the extension, the model and the permissions. Start with the symptom you have. If the answer is not here, the issue tracker is open.</p>
+      <p class="lede">Vicaro Hub, the extension, the model and the permissions. Start with the symptom you have. If the answer is not here, the issue tracker is open.</p>
     </div>
   </section>
 
@@ -120,7 +120,7 @@
     <aside class="toc" aria-label="On this page">
       <b>On this page</b>
       <a href="#install">Install</a>
-      <a href="#connect">Helper connection</a>
+      <a href="#connect">Vicaro Hub connection</a>
       <a href="#model">Model errors</a>
       <a href="#long-tasks">Long tasks</a>
       <a href="#access">Page access</a>
@@ -132,7 +132,7 @@
 
     <div class="legal">
       <div class="summary-card">
-        <p><strong>Most fixes are one of three things:</strong> the helper is not running, the model endpoint is wrong, or the site has not been granted access yet. The panel tells you which one it is on the status line.</p>
+        <p><strong>Most fixes are one of three things:</strong> Vicaro Hub is not running, the model endpoint is wrong, or the site has not been granted access yet. The panel tells you which one it is on the status line.</p>
       </div>
 
       <section id="install">
@@ -146,8 +146,8 @@ https://vicaro.tech/install.sh \
         <p style="margin-top:14px"><strong>Windows:</strong> open PowerShell (<span class="mono">Win+X</span> → Terminal / PowerShell) and run:</p>
         <div class="code"><div class="code-bar"><button class="copy" type="button" aria-live="polite" data-copy="support-install-win">COPY</button></div><code id="support-install-win">irm https://vicaro.tech/install.ps1 | iex</code></div>
         <p style="margin-top:14px">On macOS it installs into <span class="mono">~/Applications</span>; on Windows into <span class="mono">%LOCALAPPDATA%\Vicaro\app</span> with a system tray icon, Start Menu shortcut, and login startup entry. Neither requires <span class="mono">sudo</span> or admin privileges. Next, sign in with Google or an email magic link in the setup tab to connect your browser automatically.</p>
-        <p>From version 1.5.0 onward (1.5.1+ on Windows), Vicaro Helper checks GitHub Releases automatically, verifies the SHA-256 checksum, and installs helper updates in place without touching your chats or settings. Open the menu bar or system tray icon to <strong>Check for updates…</strong> or toggle <strong>Auto-update: On (Pause)</strong> / <strong>Auto-update: Paused (Resume)</strong> anytime.</p>
-        <div class="callout">Note on OS verification: Vicaro Helper is currently installed from the command line on both platforms while code signing and GUI installers are in progress. On macOS, <span class="mono">curl</span> avoids Gatekeeper quarantine; on Windows, <span class="mono">install.ps1</span> in PowerShell verifies the zip SHA-256 directly and works even when Windows 11 Smart App Control blocks unsigned installers.</div>
+        <p>From version 1.5.0 onward (1.5.1+ on Windows), Vicaro Hub checks GitHub Releases automatically, verifies the SHA-256 checksum, and installs updates in place without touching your chats or settings. Open the menu bar or system tray icon to <strong>Check for updates…</strong> or toggle <strong>Auto-update: On (Pause)</strong> / <strong>Auto-update: Paused (Resume)</strong> anytime.</p>
+        <div class="callout">Note on OS verification: Vicaro Hub is currently installed from the command line on both platforms while code signing and GUI installers are in progress. On macOS, <span class="mono">curl</span> avoids Gatekeeper quarantine; on Windows, <span class="mono">install.ps1</span> in PowerShell verifies the zip SHA-256 directly and works even when Windows 11 Smart App Control blocks unsigned installers.</div>
         <p>If the setup tab is closed, open <span class="mono">chrome://extensions</span>, choose <strong>Details</strong> for Vicaro, then <strong>Extension options</strong>.</p>
         <p style="margin-top:18px"><strong>Want the newest extension build?</strong> The Chrome Web Store can trail the latest release while a new version is in review. For the newest extension:</p>
         <ol>
@@ -155,32 +155,32 @@ https://vicaro.tech/install.sh \
           <li>Unzip it.</li>
           <li>Open <span class="mono">chrome://extensions</span> and turn on Developer mode.</li>
           <li>Click <strong>Load unpacked</strong> and choose the unzipped folder.</li>
-          <li>Sign in in the new extension to connect it to your helper.</li>
+          <li>Sign in in the new extension to connect it to Vicaro Hub.</li>
         </ol>
-        <p>Unpacked builds do not update themselves, so download the zip again for each release. Use either the store version or the zip, not both. Your model settings and chats live in the helper, so switching keeps them.</p>
+        <p>Unpacked builds do not update themselves, so download the zip again for each release. Use either the store version or the zip, not both. Your model settings and chats live in Vicaro Hub, so switching keeps them.</p>
       </section>
 
       <section id="connect">
-        <h2>Helper connection</h2>
-        <p>The panel talks to the helper over loopback, by default at <span class="mono">ws://127.0.0.1:8792/chrome</span>. If the panel says it cannot reach the helper:</p>
+        <h2>Vicaro Hub connection</h2>
+        <p>The panel talks to Vicaro Hub over loopback, by default at <span class="mono">ws://127.0.0.1:8792/chrome</span>. If the panel says it cannot reach Vicaro Hub:</p>
         <ul>
-          <li>Check that the Vicaro Helper icon is running in the menu bar (macOS) or system tray (Windows). If it is not, open Vicaro Helper from Applications or the Start Menu.</li>
-          <li>Open Settings, Helper in the panel and confirm the address. Use Save &amp; reconnect after the helper starts.</li>
-          <li>If the panel asks you to sign in, sign in with Google or an email magic link using the same account linked to Vicaro Helper.</li>
-          <li>If this is the first time claiming this computer's helper from Chrome, click <strong>Allow</strong> on the one-time Vicaro Helper confirmation prompt. Any additional browser signed into the same account connects automatically with no pairing code.</li>
+          <li>Check that the Vicaro Hub icon is running in the menu bar (macOS) or system tray (Windows). If it is not, open Vicaro Hub from Applications or the Start Menu.</li>
+          <li>Open Settings, General in the panel and confirm the address of Vicaro Hub. Use Save &amp; reconnect after Vicaro Hub starts.</li>
+          <li>If the panel asks you to sign in, sign in with Google or an email magic link using the same account linked to Vicaro Hub.</li>
+          <li>If this is the first time claiming this computer's Vicaro Hub from Chrome, click <strong>Allow</strong> on the one-time Vicaro Hub confirmation prompt. Any additional browser signed into the same account connects automatically with no pairing code.</li>
         </ul>
-        <div class="callout">If Chrome's console shows <span class="mono">WebSocket connection to 'ws://127.0.0.1:8792/chrome' failed: HTTP Authentication failed</span> on a new browser, the helper is refusing an unauthenticated socket - not failing to start. Sign in from the side panel or setup tab and the message stops once the browser enrolls.</div>
-        <p>The helper binds to loopback only in this build. It is not reachable from another machine; keep the panel on the same computer as the helper.</p>
+        <div class="callout">If Chrome's console shows <span class="mono">WebSocket connection to 'ws://127.0.0.1:8792/chrome' failed: HTTP Authentication failed</span> on a new browser, Vicaro Hub is refusing an unauthenticated socket - not failing to start. Sign in from the side panel or setup tab and the message stops once the browser enrolls.</div>
+        <p>Keep the panel on the same computer as Vicaro Hub. Other devices can't reach Vicaro Hub unless you turn that on in the web console, in Settings under Devices and sign-ins.</p>
       </section>
 
       <section id="model">
         <h2>Model errors</h2>
-        <p>The helper does not ship a model. Open Settings, Model and point it at an OpenAI-compatible endpoint. This can be a local server such as Ollama, LM Studio, mlx or vLLM, or a hosted provider you already use.</p>
+        <p>Vicaro Hub does not ship a model. Open Settings, Model and point it at the Anthropic API or an OpenAI-compatible endpoint. This can be a local server such as Ollama, LM Studio, mlx or vLLM, or a hosted provider you already use.</p>
         <ul>
           <li>Include <span class="mono">/v1</span> in the base URL if your server expects it. For Ollama the common base is <span class="mono">http://127.0.0.1:11434</span>.</li>
           <li>For a model on another machine on your network, use its private address (for example <span class="mono">http://192.168.1.40:11434/v1</span>) and start Ollama with <span class="mono">OLLAMA_HOST=0.0.0.0:11434</span>. Plain HTTP is allowed for loopback, private and link-local addresses; public hosts must use HTTPS.</li>
-          <li>Use Fetch models to check that the helper can reach the endpoint and read its model list.</li>
-          <li>A 401 or 403 means the API key is missing or wrong. A timeout usually means the helper and the model are on different networks, or a local model is still reading a large prompt. The helper waits up to five minutes for local endpoints; retry once the model server is idle.</li>
+          <li>Use Fetch models to check that Vicaro Hub can reach the endpoint and read its model list.</li>
+          <li>A 401 or 403 means the API key is missing or wrong. A timeout usually means Vicaro Hub and the model are on different networks, or a local model is still reading a large prompt. Vicaro Hub waits up to five minutes for local endpoints; retry once the model server is idle.</li>
           <li>Context errors mean the model window is smaller than the conversation. Lower the context budget in Settings, Model, Advanced.</li>
         </ul>
         <p>If the provider returns 429 or an overload message, the endpoint is rate limiting you. Wait or switch models. The panel keeps the failed turn so you can retry.</p>
@@ -192,7 +192,7 @@ https://vicaro.tech/install.sh \
         <ul>
           <li>Above roughly 70% of the model window, the model can ask Vicaro to fold older work into a written handoff for itself when that context is no longer useful. Vicaro also compacts automatically near the window limit. The handoff keeps the goal, constraints, decisions, current page state, evidence and open steps.</li>
           <li>Recent messages stay exact. Older messages are summarized, and the full transcript remains in the encrypted local store.</li>
-          <li>The compacted checkpoint survives a helper restart, so a long task can resume after the helper is reopened.</li>
+          <li>The compacted checkpoint survives a Vicaro Hub restart, so a long task can resume after Vicaro Hub is reopened.</li>
           <li>If a model call fails before producing output, Vicaro retries it twice. An unknown tool or malformed arguments are returned to the model so it can correct itself instead of ending the turn.</li>
         </ul>
         <p>The model window and the 64 MB model request body limit (plus the 2 MB WebSocket frame cap) are physical limits; Vicaro compacts before it reaches them. A very large single prompt or screenshot can still be rejected by the model provider.</p>
@@ -211,20 +211,20 @@ https://vicaro.tech/install.sh \
 
       <section id="google">
         <h2>Account sign-in</h2>
-        <p>Signing in with Google or an email magic link connects your Chrome profiles, local web workspace, and future devices to your helper automatically without pairing codes. It does not upload chats, pages, or memories.</p>
+        <p>Signing in with Google or an email magic link connects your Chrome profiles, local web workspace, and future devices to Vicaro Hub automatically without pairing codes. It does not upload chats, pages, or memories.</p>
         <ul>
           <li><strong>Two ways to link a new computer:</strong> choose <strong>Sign in to Vicaro…</strong> in the menu bar / system tray (or the local web UI), or sign in from Chrome first and approve the one-time confirmation dialog on your computer.</li>
-          <li><strong>Email magic link:</strong> open the emailed sign-in link on the computer where Vicaro Helper is running. If it opens in another browser instead of Chrome, confirm your email address if prompted; the helper still completes sign-in and connects Chrome automatically.</li>
-          <li><strong>Adding another browser profile:</strong> if Vicaro Helper is already signed in on this computer, click <strong>Request approval in Vicaro Helper</strong> on the setup tab and approve the local prompt without signing in again.</li>
-          <li><strong>Wrong account or mismatch:</strong> only one account owns a helper at a time. Sign in with the matching account, or choose <strong>Sign out…</strong> in the menu bar / system tray (or <strong>Switch helper account</strong> in Settings, General, Account) to switch.</li>
-          <li><strong>Revoking a browser:</strong> open the menu bar / system tray or the web UI Connections page and click <strong>Revoke</strong> next to any device to disconnect it immediately.</li>
+          <li><strong>Email magic link:</strong> open the emailed sign-in link on the computer where Vicaro Hub is running. If it opens in another browser instead of Chrome, confirm your email address if prompted; Vicaro Hub still completes sign-in and connects Chrome automatically.</li>
+          <li><strong>Adding another browser profile:</strong> if Vicaro Hub is already signed in on this computer, click <strong>Request approval in Vicaro Hub</strong> on the setup tab and approve the local prompt without signing in again.</li>
+          <li><strong>Wrong account or mismatch:</strong> only one account owns Vicaro Hub at a time. Sign in with the matching account, or choose <strong>Sign out…</strong> in the menu bar / system tray (or <strong>Switch Vicaro Hub account</strong> in the panel, in Settings, General) to switch.</li>
+          <li><strong>Revoking a browser:</strong> click <strong>Revoke</strong> next to it in the menu bar / system tray, or <strong>Block</strong> under Apps &amp; Tools in the web UI. It is disconnected immediately.</li>
         </ul>
       </section>
 
       <section id="uninstall">
         <h2>Uninstall</h2>
-        <p>On macOS, choose <strong>Uninstall Vicaro Helper</strong> from the menu bar; on Windows, choose <strong>Uninstall Vicaro Helper…</strong> from the system tray menu, remove <strong>Vicaro Helper</strong> from <strong>Windows Settings &rarr; Installed apps</strong>, or run <span class="mono">vicaro-helper uninstall</span> in PowerShell. Your chats, memories, settings, model configuration and account link stay in <span class="mono">~/Library/Application Support/Vicaro</span> (macOS) or <span class="mono">%LOCALAPPDATA%\Vicaro\helper</span> (Windows), so a reinstall finds them intact.</p>
-        <p>To remove the extension too, open <span class="mono">chrome://extensions</span> and remove Vicaro there. The helper never deletes your data folder during uninstall.</p>
+        <p>On macOS, choose <strong>Uninstall Vicaro Hub</strong> from the menu bar; on Windows, choose <strong>Uninstall Vicaro Hub…</strong> from the system tray menu, remove <strong>Vicaro Hub</strong> from <strong>Windows Settings &rarr; Installed apps</strong>, or run <span class="mono">vicaro-helper uninstall</span> in PowerShell. Your chats, memories, settings, model configuration and account link stay in <span class="mono">~/Library/Application Support/Vicaro</span> (macOS) or <span class="mono">%LOCALAPPDATA%\Vicaro\helper</span> (Windows), so a reinstall finds them intact.</p>
+        <p>To remove the extension too, open <span class="mono">chrome://extensions</span> and remove Vicaro there. Vicaro Hub never deletes your data folder during uninstall.</p>
       </section>
 
       <section id="safety">
@@ -290,7 +290,7 @@ https://vicaro.tech/install.sh \
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Vicaro. Built by Creative Ducks.</span>
-      <span class="fine">Vicaro 1.5.4.2 &middot; macOS 13.5+ &amp; Windows 10/11 &middot; Chrome 116+</span>
+      <span class="fine">Vicaro 1.6.0 &middot; macOS 13.5+ &amp; Windows 10/11 &middot; Chrome 116+</span>
     </div>
   </div>
 </footer>

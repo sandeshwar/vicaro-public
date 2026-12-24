@@ -114,7 +114,7 @@ export default function FaqPage() {
                       <div
                         id={`${it.id}-panel`}
                         className={`faq-panel${isOpen ? " is-open" : ""}`}
-                        aria-hidden={!isOpen}
+                        inert={!isOpen}
                       >
                         <div className="faq-panel-inner">
                           <Rich html={it.answerHtml} />

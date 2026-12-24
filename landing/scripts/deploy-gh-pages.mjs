@@ -140,6 +140,9 @@ function main() {
       "docs/overview/index.html",
       "docs/mcp-skills/index.html",
       "docs/phone-access/index.html",
+      "docs/plugins/index.html",
+      "docs/backups/index.html",
+      "showcase/marketplace-dark.webp",
       "market/catalog.json",
     ];
     for (const rel of required) {

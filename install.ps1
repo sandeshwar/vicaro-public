@@ -1,9 +1,9 @@
-# Vicaro helper installer (Windows). Reads like a script, because you should read it:
+# Vicaro Hub installer (Windows). Reads like a script, because you should read it:
 #   irm https://vicaro.tech/install.ps1 | iex
 #
 # What it does, in order: download the Windows zip, verify its SHA-256, install
 # into %LOCALAPPDATA%\Vicaro\app, add vicaro-helper to your user PATH, register
-# the vicaro:// URL scheme and login startup item, and start the helper + tray.
+# the vicaro:// URL scheme and login startup item, and start Vicaro Hub + tray.
 # It asks for no Administrator privileges and keeps user data in
 # %LOCALAPPDATA%\Vicaro\helper.
 #
@@ -76,7 +76,7 @@ try {
         Write-Host "  platform: windows ($Arch)"
         Write-Host "  would install into $AppDir"
         Write-Host "  would register login startup: $(if ($NoAgent) { 'no' } else { 'yes' })"
-        Write-Host "  would start the helper now: yes"
+        Write-Host "  would start Vicaro Hub now: yes"
         Write-Host "  the Chrome extension is installed separately: $StoreUrl"
         return
     }
@@ -88,7 +88,7 @@ try {
         throw "archive did not contain vicaro-helper\vicaro-helper.exe"
     }
 
-    # Stop any running Vicaro Helper / MCP / tray processes from this installation.
+    # Stop any running Vicaro Hub / MCP / tray processes from this installation.
     $appRoot = [System.IO.Path]::GetFullPath($AppDir).TrimEnd('\')
     $appPrefix = ($appRoot + '\').ToLowerInvariant()
     $appRootLower = $appRoot.ToLowerInvariant()
@@ -217,10 +217,15 @@ try {
     $ProtoCmd = if ($UseTrayExe) { "`"$TrayExe`" open-uri `"%1`"" } else { "wscript.exe `"$AppDir\vicaro-tray.vbs`" open-uri `"%1`"" }
     Set-ItemProperty -Path "$ProtoKey\shell\open\command" -Name "(Default)" -Value $ProtoCmd
 
-    # Create Start Menu shortcut.
+    # Create Start Menu shortcut (retiring legacy Vicaro Helper shortcut if present).
     try {
+        $StartMenuDir = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs"
+        $OldLinkPath = Join-Path $StartMenuDir "Vicaro Helper.lnk"
+        if (Test-Path -LiteralPath $OldLinkPath) {
+            Remove-Item -LiteralPath $OldLinkPath -Force -ErrorAction SilentlyContinue
+        }
         $Wsh = New-Object -ComObject WScript.Shell
-        $LinkPath = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\Vicaro Helper.lnk"
+        $LinkPath = Join-Path $StartMenuDir "Vicaro Hub.lnk"
         $Shortcut = $Wsh.CreateShortcut($LinkPath)
         if ($UseTrayExe) {
             $Shortcut.TargetPath = $TrayExe
@@ -230,7 +235,7 @@ try {
             $Shortcut.Arguments = "`"$AppDir\vicaro-tray.vbs`" tray"
         }
         $Shortcut.WorkingDirectory = $AppDir
-        $Shortcut.Description = "Vicaro Helper (local browser agent)"
+        $Shortcut.Description = "Vicaro Hub (local personal AI hub)"
         if (Test-Path -LiteralPath $IconIco) {
             $Shortcut.IconLocation = "$IconIco,0"
         }
@@ -247,8 +252,8 @@ try {
         Write-Host "  login startup: registered"
     }
 
-    # Start tray + helper silently.
-    Write-Host "  helper: starting"
+    # Start tray + Vicaro Hub silently.
+    Write-Host "  hub: starting"
     if ($UseTrayExe) {
         Start-Process -FilePath $TrayExe -ArgumentList "tray"
     } else {
@@ -266,13 +271,13 @@ try {
         Start-Sleep -Seconds 1
     }
     if ($Up) {
-        Write-Host "  helper: running on $Port"
+        Write-Host "  hub: running on $Port"
     } else {
-        Write-Host "  helper: started, not answering yet - check $LogDir\helper.log"
+        Write-Host "  hub: started, not answering yet - check $LogDir\helper.log"
     }
 
     Write-Host ""
-    Write-Host "Vicaro Helper is installed."
+    Write-Host "Vicaro Hub is installed."
     Write-Host ""
     Write-Host "Add Vicaro to Chrome:"
     Write-Host "  $StoreUrl"

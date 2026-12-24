@@ -10,8 +10,10 @@ const DIST_DIR = path.join(LANDING_DIR, "dist");
 const SSR_DIR = path.join(LANDING_DIR, ".ssr-tmp");
 const ORIGIN = "https://vicaro.tech";
 const PUBLISHED_DATE = "2026-12-02";
-const UPDATED_DATE = "2026-12-19";
+const UPDATED_DATE = "2026-12-24";
 const PRIVACY_DATE = "2026-11-29";
+// The date that the policy itself shows.
+const PRIVACY_UPDATED = "2026-12-24";
 const OG_CACHE_VER = "20261219";
 
 function versionedOg(url) {
@@ -29,6 +31,8 @@ const GUIDE_TAGS = {
   governance: ["AI Approvals", "Autonomy Modes", "Connector Reversals", "AI Safety"],
   "phone-access": ["Phone PWA", "Tailscale", "Private Network", "Zero Cloud Relay"],
   "mcp-skills": ["Model Context Protocol", "vicaro-mcp", "ClawHub Skills", "OAuth 2.1"],
+  plugins: ["Plugin Marketplace", "Connected Services", "Gmail", "Themes"],
+  backups: ["Encrypted Backup", "Google Drive", "S3 Storage", "Recovery Code"],
   observability: ["SHA-256 Audit Ledger", "Causal Traces", "AI Observability"],
   "chrome-surface": ["Chrome Extension", "Browser Automation", "Local AI"],
 };
@@ -119,7 +123,7 @@ function softwareNode() {
     applicationCategory: "ProductivityApplication",
     applicationSubCategory: "Self-hosted personal AI assistant and operational command center",
     operatingSystem: "macOS 13.5+ (arm64, x86_64), Windows 10/11 (x86_64, arm64)",
-    softwareVersion: "1.5.4.2",
+    softwareVersion: "1.6.0",
     datePublished: PUBLISHED_DATE,
     dateModified: UPDATED_DATE,
     description: en.landing.meta.description,
@@ -132,18 +136,18 @@ function softwareNode() {
       "@type": "Offer",
       price: "0",
       priceCurrency: "USD",
-      description: "Free to install. Bring your own local model (Ollama, LM Studio, mlx, vLLM) or OpenAI-compatible API key.",
+      description: "Free to install. Bring your own local model (Ollama, LM Studio, mlx, vLLM), Anthropic Claude API, or OpenAI-compatible API key.",
     },
     featureList: [
-      "Self-hosted Rust central intelligence hub and local Web Command Center at 127.0.0.1:8792 with Light/Dark themes, 7 configurable accent colors, centralized motion toggle, and ⌘K command palette",
+      "Self-hosted Rust central intelligence hub (Vicaro Hub 1.6) and live-pushed local Web Command Center at 127.0.0.1:8792 with Light/Dark themes, 7 configurable accent colors, centralized motion toggle, and ⌘K command palette",
       "Chats with collapsible reasoning traces, live tool call outputs, code blocks, markdown tables, drag-and-drop image attachments, Deep Research and Web Search modes",
-      "Wide 4-column Kanban Work board for planned tasks, projects, goals, execution history, and one-click delegation",
+      "Multi-step Missions with planning, check-ins, metrics, and pause/resume alongside a wide 4-column Kanban Work board, projects, goals, per-agent tool scopes, and one-click delegation",
       "Strictly isolated workspaces with 20+ custom icons and colors, encrypted hybrid memory (graph, FTS5, cosine) with local Model2Vec semantic search, Capture inbox, and Charters",
       "Watchers (monitors) with shadow dry-runs, honest sleep-gap coverage reporting, QoS compute classes (P0 to P3), and opt-in reconciled daily briefings",
       "Five explicit autonomy modes, DOM-bound exact-argument approval cards, Needs You urgency lanes, declared connector reversals, causal traces, and SHA-256 hash-chained JSONL audit ledger",
-      "Installable Phone PWA over private Wi-Fi or Tailscale HTTPS via one-use QR code with computer-controlled device approval authority",
+      "Installable Phone PWA over private Wi-Fi or Tailscale HTTPS via one-use QR code with computer-controlled device approval authority and multi-device coordination",
       "Opt-in folder-scoped local files and shell, two-way MCP (vicaro-mcp for 9 AI IDEs plus external stdio and Streamable HTTP OAuth 2.1 servers), and SHA-256 verified ClawHub skills",
-      "Optional Chrome extension pairing 75+ live browser tools inside your existing signed-in Chrome profile",
+      "Background-first execution that delegates to the optional Chrome extension (75+ live browser tools inside your existing signed-in Chrome profile) only when a live browser session is required",
     ],
     publisher: { "@id": `${ORIGIN}/#organization` },
   };
@@ -174,14 +178,14 @@ function homeGraph() {
       },
       speakable: {
         "@type": "SpeakableSpecification",
-        cssSelector: [".poster-title", ".poster-lede", ".manifesto-display"],
+        cssSelector: [".hero-headline", ".hero-lede", ".manifesto-display"],
       },
     },
     {
       "@type": "HowTo",
       "@id": `${ORIGIN}/#howto-install`,
       name: "How to install Vicaro on macOS or Windows",
-      description: "Install Vicaro Helper (the local Rust hub), open your local Command Center, connect your model, and pair optional surfaces.",
+      description: "Install Vicaro Hub (the local Rust hub), open your local Command Center, connect your model, and pair optional surfaces.",
       totalTime: "PT2M",
       tool: [
         { "@type": "HowToTool", name: "macOS 13.5+ or Windows 10/11" },
@@ -415,7 +419,7 @@ function buildSitemapXml() {
     })),
     { loc: `${ORIGIN}/faq.html`, lastmod: UPDATED_DATE, changefreq: "monthly", priority: "0.8" },
     { loc: `${ORIGIN}/support.html`, lastmod: UPDATED_DATE, changefreq: "monthly", priority: "0.7" },
-    { loc: `${ORIGIN}/privacy.html`, lastmod: PRIVACY_DATE, changefreq: "yearly", priority: "0.5" },
+    { loc: `${ORIGIN}/privacy.html`, lastmod: PRIVACY_UPDATED, changefreq: "yearly", priority: "0.5" },
   ];
 
   const rows = urls
@@ -440,7 +444,7 @@ function buildLlmsTxt() {
     "## Core Facts",
     "",
     "- Category: Self-hosted personal AI assistant and operational command center (not just a Chrome extension).",
-    "- Architecture: One local Rust hub (Vicaro Helper at 127.0.0.1:8792) owning encrypted SQLite state, isolated workspaces, hybrid memory, watchers, schedules, QoS compute classes, causal traces, and a SHA-256 hash-chained audit ledger.",
+    "- Architecture: One local Rust hub (Vicaro Hub at 127.0.0.1:8792) owning encrypted SQLite state, isolated workspaces, hybrid memory, watchers, schedules, QoS compute classes, causal traces, and a SHA-256 hash-chained audit ledger.",
     "- Platforms: macOS 13.5+ (arm64, x86_64) and Windows 10/11 (x86_64, arm64). Linux packaging exists in repo; release tarballs pending.",
     "- Pricing: $0 (free to install). Bring your own model (local models via Ollama, LM Studio, mlx, or vLLM run free on your hardware; OpenAI-compatible cloud APIs bill directly through your chosen provider with zero Vicaro markup).",
     "- Licensing: Closed source, self-hosted.",
@@ -464,7 +468,7 @@ function buildLlmsTxt() {
     `- [Full Markdown Corpus for LLMs](${ORIGIN}/llms-full.txt): Single-file complete documentation, trade-offs, and FAQ.`,
     `- [Home](${ORIGIN}/): Product overview, live console showcase, data sovereignty X-ray, comparison, and setup.`,
     `- [FAQ](${ORIGIN}/faq.html): Honest answers on setup, models, privacy, safety, and pricing.`,
-    `- [Support](${ORIGIN}/support.html): Troubleshooting helper connection, models, permissions, and uninstall.`,
+    `- [Support](${ORIGIN}/support.html): Troubleshooting Vicaro Hub connection, models, permissions, and uninstall.`,
     `- [Privacy Policy](${ORIGIN}/privacy.html): Exact data flow, permissions, and local storage details.`,
     "- [GitHub Releases](https://github.com/sandeshwar/vicaro-public/releases): Release binaries and SHA-256 checksums.",
     "- Support & security contact: hello@creativeducks.com",
@@ -705,7 +709,7 @@ async function main() {
           articleTags: GUIDE_TAGS[guide.id] ?? ["Vicaro", "Self-Hosted AI"],
           slackMeta: [
             ["Section", guide.category],
-            ["Status", `${guide.status} (v1.5.4.2)`],
+            ["Status", `${guide.status} (v1.6.0)`],
           ],
           graph: guideGraph,
         }),
@@ -754,7 +758,7 @@ async function main() {
       description: privacyDesc,
       inLanguage: "en",
       datePublished: PRIVACY_DATE,
-      dateModified: PRIVACY_DATE,
+      dateModified: PRIVACY_UPDATED,
       isPartOf: { "@id": `${ORIGIN}/#website` },
       primaryImageOfPage: {
         "@type": "ImageObject",
@@ -782,7 +786,7 @@ async function main() {
         canonical: `${ORIGIN}/privacy.html`,
         ogImage: privacyOgImg,
         ogImageAlt: "Vicaro Privacy Policy: Your data stays on your machine with zero cloud relay and zero telemetry.",
-        updatedDate: PRIVACY_DATE,
+        updatedDate: PRIVACY_UPDATED,
         publishedDate: PRIVACY_DATE,
         slackMeta: [
           ["Cloud Relay", "None (Local Loopback Only)"],
@@ -832,12 +836,12 @@ async function main() {
     injectRootHtml(
       injectHeadMeta(supportTpl, {
         title: "Support | Vicaro",
-        socialTitle: "Vicaro Support | Helper, Models & Troubleshooting",
+        socialTitle: "Vicaro Support | Vicaro Hub, Models & Troubleshooting",
         description: supportDesc,
         socialDescription: clampSocial(supportDesc, 155),
         canonical: `${ORIGIN}/support.html`,
         ogImage: supportOgImg,
-        ogImageAlt: "Vicaro Support: Troubleshooting guide for the local Rust helper, model endpoints, permissions, and uninstall.",
+        ogImageAlt: "Vicaro Support: Troubleshooting guide for Vicaro Hub, model endpoints, permissions, and uninstall.",
         slackMeta: [
           ["Local Hub", "127.0.0.1:8792"],
           ["Contact", "hello@creativeducks.com"],
@@ -869,7 +873,7 @@ async function main() {
   fs.rmSync(SSR_DIR, { recursive: true, force: true });
 
   console.log(
-    `SSG prerendered 15 HTML routes + bespoke OG metadata + robots.txt, sitemap.xml, llms.txt, llms-full.txt (${(llmsFullTxt.length / 1024).toFixed(1)} KB).`,
+    `SSG prerendered ${en.docs.guides.length + 5} HTML routes + bespoke OG metadata + robots.txt, sitemap.xml, llms.txt, llms-full.txt (${(llmsFullTxt.length / 1024).toFixed(1)} KB).`,
   );
 }
 

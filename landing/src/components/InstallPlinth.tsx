@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, BookOpen, Check, Copy, FileCode2, Share2 } from "lucide-react";
+import { ArrowUpRight, BookOpen, Check, ChevronDown, Copy, FileCode2, Share2 } from "lucide-react";
 import {
   brand,
   copiedLabel,
@@ -10,7 +10,7 @@ import {
   landing,
   links,
 } from "../content";
-import { Reveal, Rich } from "./ui";
+import { InfoTip, Reveal, Rich } from "./ui";
 
 function CopyBtn({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
@@ -94,14 +94,20 @@ export default function InstallPlinth() {
               <span className="deploy-unit">{deploy.unit}</span>
             </div>
             <p className="deploy-price-body">{deploy.pricingBody}</p>
-            <ul className="deploy-included">
-              {deploy.included.map((item) => (
-                <li key={item}>
-                  <Check size={14} strokeWidth={2.5} aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+            <details className="deploy-included-disclosure">
+              <summary>
+                <span>{deploy.includedLabel}</span>
+                <ChevronDown size={14} aria-hidden="true" />
+              </summary>
+              <ul className="deploy-included">
+                {deploy.included.map((item) => (
+                  <li key={item}>
+                    <Check size={14} strokeWidth={2.5} aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
             <p className="deploy-honest">{deploy.honestPricing}</p>
           </Reveal>
         </div>
@@ -190,12 +196,6 @@ export default function InstallPlinth() {
                 <li><strong>03</strong> Opens <code>127.0.0.1:8792</code></li>
               </ol>
 
-              {(helperStep.notesHtml ?? []).map((n) => (
-                <p className="track-note" key={n}>
-                  <Rich html={n} />
-                </p>
-              ))}
-
               {helperStep.details ? (
                 <details className="track-details">
                   <summary>{helperStep.details.summary}</summary>
@@ -206,6 +206,11 @@ export default function InstallPlinth() {
                       </li>
                     ))}
                   </ul>
+                  {(helperStep.notesHtml ?? []).map((n) => (
+                    <p className="track-note" key={n}>
+                      <Rich html={n} />
+                    </p>
+                  ))}
                   {helperStep.details.previewLabel ? (
                     <p className="track-foot">{helperStep.details.previewLabel}</p>
                   ) : null}
@@ -241,7 +246,11 @@ export default function InstallPlinth() {
               <p>
                 <Rich html={deploy.step2BodyHtml} />
               </p>
-              <p className="track-note">{deploy.step2Note}</p>
+              <div className="track-tip-row">
+                <InfoTip label={deploy.signInNoteLabel} tone="dark">
+                  {deploy.step2Note}
+                </InfoTip>
+              </div>
             </div>
           </div>
 

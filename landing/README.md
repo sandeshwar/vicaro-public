@@ -1,6 +1,6 @@
 # Vicaro Public Website (React + Vite + SSG)
 
-Kinetic architectural launch site, operator documentation portal, and legal/support pages for [vicaro.tech](https://vicaro.tech/), designed around Vicaro Helper (the self-hosted Rust Central Intelligence Hub at `127.0.0.1:8792`) with full build-time static site generation (SSG) for SEO, AEO, and GEO.
+Kinetic architectural launch site, operator documentation portal, and legal/support pages for [vicaro.tech](https://vicaro.tech/), designed around Vicaro Hub (the self-hosted Rust Central Intelligence Hub at `127.0.0.1:8792`) with full build-time static site generation (SSG) for SEO, AEO, and GEO.
 
 ## Highlights
 
