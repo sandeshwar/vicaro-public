@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-yiJ5hLqnx1CUZW19Sb8LNelJUYQXJnfYkzx+iNqnhos='; style-src 'sha256-IY+ylRD8OFha60fsTbkiGumhLNzTeNgklFx++p37m+8='; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Back to Vicaro</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    :root { --bg: #fafbf9; --surface: #fff; --ink: #192c38; --muted: #596c77; --line: #dce5e4; --btn: #244f78; --btn-ink: #fff; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #101a22; --surface: #182630; --ink: #eff4f2; --muted: #b0c0c5; --line: #31434a; --btn: #d7e8f3; --btn-ink: #19354b; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--bg); color: var(--ink); font: 15px/1.6 "Avenir Next", Avenir, "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif; }
+    main { width: 100%; max-width: 430px; padding: 32px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+    h1 { margin: 0 0 8px; font-size: 22px; line-height: 1.25; }
+    p { margin: 0; color: var(--muted); }
+    a { display: inline-block; margin-top: 20px; padding: 10px 20px; border-radius: 8px; background: var(--btn); color: var(--btn-ink); font-weight: 650; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="title">Back to Vicaro</h1>
+    <p id="text" role="status">This page needs JavaScript to finish your sign-in. Turn it on for this page and reload.</p>
+    <a id="go" href="#" hidden>Continue to Vicaro</a>
+  </main>
+  <script>
+    // A service that only takes https addresses sends people here after a sign-in. This
+    // passes its answer on to Vicaro Hub on the same computer, and keeps or sends nothing.
+    // The state is "<port of the Hub>.<random>". The Hub checks all of it.
+    (function () {
+      var asked = new URLSearchParams(location.search), one = function (key) {
+        var all = asked.getAll(key);
+        return all.length === 1 ? all[0] : "";
+      };
+      var state = one("state"), found = /^([1-9]\d{0,4})\.[\w-]{43}$/.exec(state), port = found ? Number(found[1]) : 0;
+      var title = document.getElementById("title"), text = document.getElementById("text"), go = document.getElementById("go");
+      // The code doesn't stay in the address bar or the history.
+      history.replaceState(null, "", location.pathname);
+      if (port < 1 || port > 65535 || (!one("code") && !one("error")) || window.top !== window.self) {
+        title.textContent = "Nothing to finish here";
+        text.textContent = "This page only brings you back from a sign-in. Go back to Vicaro and start it again.";
+        return;
+      }
+      var answer = new URLSearchParams();
+      ["code", "state", "error", "error_description"].forEach(function (key) {
+        if (one(key)) answer.set(key, one(key));
+      });
+      go.href = "http://localhost:" + port + "/oauth/service/callback?" + answer;
+      go.hidden = false;
+      text.textContent = "Taking you back. If nothing happens, check that Vicaro Hub is running on this computer, then continue.";
+      location.replace(go.href);
+    })();
+  </script>
+</body>
+</html>
