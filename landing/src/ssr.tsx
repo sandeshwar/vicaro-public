@@ -4,7 +4,7 @@ import App from "./App";
 import DocsPage from "./pages/DocsPage";
 import FaqPage from "./pages/FaqPage";
 import LegalPage from "./pages/LegalPage";
-import { privacyData, supportData } from "./content";
+import { metaDeletionData, privacyData, supportData } from "./content";
 
 export function renderHome(): string {
   return renderToString(
@@ -34,6 +34,14 @@ export function renderPrivacy(): string {
   return renderToString(
     <MotionConfig reducedMotion="user">
       <LegalPage data={privacyData} />
+    </MotionConfig>,
+  );
+}
+
+export function renderMetaDeletion(): string {
+  return renderToString(
+    <MotionConfig reducedMotion="user">
+      <LegalPage data={metaDeletionData} />
     </MotionConfig>,
   );
 }

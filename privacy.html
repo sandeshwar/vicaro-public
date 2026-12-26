@@ -40,7 +40,7 @@
       "name": "Privacy",
       "description": "How Vicaro handles page content, tabs, accounts and local data.",
       "inLanguage": "en",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-26",
       "isPartOf": {
         "@type": "WebSite",
         "name": "Vicaro",
@@ -112,7 +112,7 @@
       <p class="eyebrow">Legal <span class="sep">/</span> Privacy</p>
       <h1>Privacy, in plain language.</h1>
       <p class="lede">Vicaro is a self-hosted personal assistant. There is no Vicaro backend server for your chats or pages, and no telemetry. Signing in with Google or an email magic link connects your browsers and devices automatically; the only remote service that sees your pages is the model endpoint you choose.</p>
-      <p class="meta">Last updated 24 December 2026</p>
+      <p class="meta">Last updated 26 December 2026</p>
     </div>
   </section>
 
@@ -124,6 +124,7 @@
       <a href="#see">What it can see</a>
       <a href="#permissions">Permissions</a>
       <a href="#google">Account sign-in</a>
+      <a href="#connect">Connect with Vicaro</a>
       <a href="#goes">Where data goes</a>
       <a href="#stored">What is stored</a>
       <a href="#site">This website</a>
@@ -164,11 +165,23 @@
       <p>Signing in is required to connect browsers, the local web UI, and future devices to Vicaro Hub automatically without manual pairing codes. You can sign in with Google or with a passwordless email magic link through Firebase Authentication. Vicaro Hub verifies your Firebase ID token against Google's public signing keys and stores your account's Firebase user id, email address, and display name (if provided) locally in <span class="mono">account.json</span>. The ID token itself is not stored.</p>
       <p>Each enrolled browser receives a local, revocable device credential stored (hashed) in <span class="mono">devices.json</span> so reconnects continue working offline and individual devices can be revoked. While signed in, your account name and email are included in the assistant context sent to your model endpoint. Google and Firebase receive only the authentication request (and send the sign-in email when you choose email magic link). Signing in sends no chats, pages, screenshots, or memories to Google or Firebase. Signing out clears the local account link and disconnects enrolled devices on Vicaro Hub.</p>
 
+      <h2 id="connect">Connect with Vicaro (optional)</h2>
+      <p>You can connect services such as Facebook, Instagram, Google or Pinterest through a developer app of your own. Vicaro Hub then signs in with the service directly. Where it is offered, you can choose <strong>Connect with Vicaro</strong> instead. The sign-in then passes through our server at <span class="mono">oauth.vicaro.tech</span>, which handles:</p>
+      <ul>
+        <li>The service and the permissions you chose, a temporary cookie in the browser where you sign in, your network address, and the local port that Vicaro Hub uses.</li>
+        <li>The sign-in code and the access tokens that the service issues. For Google and Pinterest it also handles them each time access is renewed.</li>
+        <li>For Facebook and Instagram, a check with Facebook that the token is valid. The answer can include your Facebook account ID, the permissions and when access ends.</li>
+      </ul>
+      <p>Until you finish, the sign-in is kept encrypted in that cookie, for ten minutes at most. Tokens pass through the server and are not saved there. Our logs note the service, the step and error codes. They do not contain tokens, account IDs or network addresses.</p>
+      <p>The server runs on Google Firebase. To deliver each request, Google handles your network address and the web address, which can include a short-lived sign-in code that is useless without our app's secret. Google may keep technical records of this for a limited time, under its own privacy policy.</p>
+      <p>After the sign-in, Vicaro Hub talks to the service directly. Your posts, messages and statistics do not pass through our server. The sign-in itself is stored encrypted on your computer, and in your encrypted backups if you turn them on.</p>
+
       <h2 id="goes">Where your data goes</h2>
       <ul>
         <li><strong>Your model endpoint.</strong> Messages, page text and tool results are sent to the model server you configure: a local server, your LAN, or a hosted provider. That server's privacy policy applies to it. Vicaro has no default provider and no fallback.</li>
         <li><strong>Firebase Authentication (Google / email sign-in).</strong> Receives only the sign-in request needed to verify your identity (and deliver email sign-in links). No page or chat content is included.</li>
         <li><strong>Services and tools you connect.</strong> If you connect an account (such as Google, Facebook, Instagram or Pinterest), an external tool, or an embeddings server for memory search, Vicaro Hub sends it what your request needs. Its own privacy policy applies. You choose what each account may do, and can disconnect it at any time.</li>
+        <li><strong>Vicaro's sign-in server, only if you choose Connect with Vicaro.</strong> It handles the sign-in to that service, as described under Connect with Vicaro. It runs on Google Firebase and gets no chats, pages, memories or posts.</li>
         <li><strong>Web search and web pages.</strong> When a task searches the web, the search words go to the search service you set up, or to a public one (Brave, DuckDuckGo or Bing). When it reads a page without Chrome, that website sees a request from your computer.</li>
         <li><strong>Backups, if you turn them on.</strong> They are encrypted on your computer before they go to the storage you choose, such as Google Drive or S3. Neither that service nor we can read them. Only your recovery code opens them.</li>
         <li><strong>Updates, plugins and catalogues.</strong> Vicaro Hub looks for updates on GitHub and for newer plugins on vicaro.tech, about once a day. When you look for plugins, tools or skills, it asks the places that list them, such as GitHub, the MCP Registry or ClawHub, and sends your search words. The built-in memory search downloads its model from Hugging Face. None of these requests contain chats, pages, memories or account details.</li>
@@ -191,6 +204,7 @@
       <ul>
         <li>Revoke page access or the optional permissions in <span class="mono">chrome://extensions</span>, or in Settings, Access.</li>
         <li>Disconnect a single browser from the Vicaro Hub menu bar / system tray or under Apps &amp; Tools in the local web UI. Sign out a phone or another device there in Settings, under Devices and sign-ins.</li>
+        <li>Disconnect a connected account under Apps &amp; Tools, Service accounts, and remove Vicaro's access in the settings of the service. For Facebook and Instagram, follow <a href="https://vicaro.tech/meta-data-deletion.html">these steps</a>.</li>
         <li>Delete Vicaro Hub's data directory to erase history, tasks and memories. The built-in uninstall (menu bar on macOS, system tray or <span class="mono">vicaro-helper uninstall</span> on Windows) keeps it on purpose.</li>
         <li>Sign out in the Vicaro Hub menu bar / system tray, the web UI, or Settings, General, Account to disconnect your account.</li>
         <li>Uninstall the extension and Vicaro Hub to remove everything.</li>

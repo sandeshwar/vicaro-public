@@ -16,6 +16,7 @@ export default defineConfig({
         docs: fromHere("./docs/index.html"),
         faq: fromHere("./faq.html"),
         privacy: fromHere("./privacy.html"),
+        metaDeletion: fromHere("./meta-data-deletion.html"),
         support: fromHere("./support.html"),
       },
     },

@@ -13,7 +13,7 @@ const PUBLISHED_DATE = "2026-12-02";
 const UPDATED_DATE = "2026-12-24";
 const PRIVACY_DATE = "2026-11-29";
 // The date that the policy itself shows.
-const PRIVACY_UPDATED = "2026-12-24";
+const PRIVACY_UPDATED = "2026-12-26";
 const OG_CACHE_VER = "20261219";
 
 function versionedOg(url) {
@@ -420,6 +420,7 @@ function buildSitemapXml() {
     { loc: `${ORIGIN}/faq.html`, lastmod: UPDATED_DATE, changefreq: "monthly", priority: "0.8" },
     { loc: `${ORIGIN}/support.html`, lastmod: UPDATED_DATE, changefreq: "monthly", priority: "0.7" },
     { loc: `${ORIGIN}/privacy.html`, lastmod: PRIVACY_UPDATED, changefreq: "yearly", priority: "0.5" },
+    { loc: `${ORIGIN}/meta-data-deletion.html`, lastmod: PRIVACY_UPDATED, changefreq: "yearly", priority: "0.3" },
   ];
 
   const rows = urls
@@ -799,6 +800,42 @@ async function main() {
     "utf8",
   );
 
+  // The page that Meta links to for people who want their data removed.
+  const deletionUrl = `${ORIGIN}/meta-data-deletion.html`;
+  const deletionTitle = "Remove Facebook and Instagram data | Vicaro";
+  const deletionDesc = stripHtml(en.metaDeletion.hero.lede);
+  fs.writeFileSync(
+    path.join(DIST_DIR, "meta-data-deletion.html"),
+    injectRootHtml(
+      injectHeadMeta(fs.readFileSync(path.join(DIST_DIR, "meta-data-deletion.html"), "utf8"), {
+        title: deletionTitle,
+        description: deletionDesc,
+        canonical: deletionUrl,
+        ogImage: privacyOgImg,
+        ogImageAlt: "Vicaro Privacy Policy: Your data stays on your machine with zero cloud relay and zero telemetry.",
+        updatedDate: PRIVACY_UPDATED,
+        publishedDate: PRIVACY_UPDATED,
+        graph: [
+          orgNode(),
+          websiteNode(),
+          {
+            "@type": "WebPage",
+            "@id": `${deletionUrl}#webpage`,
+            url: deletionUrl,
+            name: deletionTitle,
+            description: deletionDesc,
+            inLanguage: "en",
+            datePublished: PRIVACY_UPDATED,
+            dateModified: PRIVACY_UPDATED,
+            isPartOf: { "@id": `${ORIGIN}/#website` },
+          },
+        ],
+      }),
+      ssr.renderMetaDeletion(),
+    ),
+    "utf8",
+  );
+
   // 6. Prerender Support (dist/support.html)
   const supportTpl = fs.readFileSync(path.join(DIST_DIR, "support.html"), "utf8");
   const supportOgImg = `${ORIGIN}/og/support.png`;
@@ -873,7 +910,7 @@ async function main() {
   fs.rmSync(SSR_DIR, { recursive: true, force: true });
 
   console.log(
-    `SSG prerendered ${en.docs.guides.length + 5} HTML routes + bespoke OG metadata + robots.txt, sitemap.xml, llms.txt, llms-full.txt (${(llmsFullTxt.length / 1024).toFixed(1)} KB).`,
+    `SSG prerendered ${en.docs.guides.length + 6} HTML routes + bespoke OG metadata + robots.txt, sitemap.xml, llms.txt, llms-full.txt (${(llmsFullTxt.length / 1024).toFixed(1)} KB).`,
   );
 }
 

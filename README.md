@@ -233,6 +233,7 @@ proprietary software and the Vicaro Hub source stays private.
 | `/auth/` | Hosted Google & email magic link sign-in page (`auth/index.html`) |
 | `/support.html` | Support and troubleshooting |
 | `/privacy.html` | Privacy policy |
+| `/meta-data-deletion.html` | How to remove Facebook and Instagram data (Meta requires this address) |
 | `/install.sh` | macOS & Linux installer |
 | `/install.ps1` | Windows PowerShell installer |
 | `/assets/shots/` | Screenshots used by the site and store listing |

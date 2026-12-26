@@ -304,6 +304,7 @@ interface EnFile {
   landing: Landing;
   docs: DocsData;
   privacy: LegalPageData;
+  metaDeletion: LegalPageData;
   support: LegalPageData;
   links: Record<string, string>;
   brand: { name: string; version: string; shortDescription: string };
@@ -332,6 +333,7 @@ const en = enJson as unknown as EnFile;
 export const landing = en.landing;
 export const docsData = en.docs;
 export const privacyData = en.privacy;
+export const metaDeletionData = en.metaDeletion;
 export const supportData = en.support;
 export const links = en.links;
 export const brand = en.brand;

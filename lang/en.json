@@ -1466,7 +1466,7 @@
           "id": "faq-servers",
           "topic": "privacy",
           "question": "Does it send my pages to your servers?",
-          "answerHtml": "No. Vicaro has no servers. Page text, tool results and messages go to the model endpoint you configure, and to the services and tools you connect yourself. That endpoint may be local, on your LAN, or a hosted provider you chose.",
+          "answerHtml": "No. Vicaro has no server for your pages or chats. Page text, tool results and messages go to the model endpoint you configure, and to the services and tools you connect yourself. That endpoint may be local, on your LAN, or a hosted provider you chose. If you choose Connect with Vicaro, our server handles only that sign-in.",
           "sources": [
             {
               "label": "Your model",
@@ -1719,7 +1719,7 @@
       "eyebrow": "Legal / Privacy",
       "heading": "Privacy, in plain language.",
       "lede": "Vicaro is a self-hosted personal assistant. There is no Vicaro backend server for your chats or pages, and no telemetry. Signing in with Google or an email magic link connects your browsers and devices automatically; the only remote service that sees your pages is the model endpoint you choose.",
-      "lastUpdated": "Last updated 24 December 2026"
+      "lastUpdated": "Last updated 26 December 2026"
     },
     "toc": [
       {
@@ -1741,6 +1741,10 @@
       {
         "anchor": "google",
         "label": "Account sign-in"
+      },
+      {
+        "anchor": "connect",
+        "label": "Connect with Vicaro"
       },
       {
         "anchor": "goes",
@@ -1854,6 +1858,36 @@
         ]
       },
       {
+        "id": "connect",
+        "heading": "Connect with Vicaro (optional)",
+        "blocks": [
+          {
+            "type": "p",
+            "html": "You can connect services such as Facebook, Instagram, Google or Pinterest through a developer app of your own. Vicaro Hub then signs in with the service directly. Where it is offered, you can choose <strong>Connect with Vicaro</strong> instead. The sign-in then passes through our server at <code>oauth.vicaro.tech</code>, which handles:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "The service and the permissions you chose, a temporary cookie in the browser where you sign in, your network address, and the local port that Vicaro Hub uses.",
+              "The sign-in code and the access tokens that the service issues. For Google and Pinterest it also handles them each time access is renewed.",
+              "For Facebook and Instagram, a check with Facebook that the token is valid. The answer can include your Facebook account ID, the permissions and when access ends."
+            ]
+          },
+          {
+            "type": "p",
+            "html": "Until you finish, the sign-in is kept encrypted in that cookie, for ten minutes at most. Tokens pass through the server and are not saved there. Our logs note the service, the step and error codes. They do not contain tokens, account IDs or network addresses."
+          },
+          {
+            "type": "p",
+            "html": "The server runs on Google Firebase. To deliver each request, Google handles your network address and the web address, which can include a short-lived sign-in code that is useless without our app's secret. Google may keep technical records of this for a limited time, under its own privacy policy."
+          },
+          {
+            "type": "p",
+            "html": "After the sign-in, Vicaro Hub talks to the service directly. Your posts, messages and statistics do not pass through our server. The sign-in itself is stored encrypted on your computer, and in your encrypted backups if you turn them on."
+          }
+        ]
+      },
+      {
         "id": "goes",
         "heading": "Where your data goes",
         "blocks": [
@@ -1863,6 +1897,7 @@
               "<strong>Your model endpoint.</strong> Messages, page text and tool results are sent to the model server you configure: a local server, your LAN, or a hosted provider. That server's privacy policy applies to it. Vicaro has no default provider and no fallback.",
               "<strong>Firebase Authentication (Google / email sign-in).</strong> Receives only the sign-in request needed to verify your identity (and deliver email sign-in links). No page or chat content is included.",
               "<strong>Services and tools you connect.</strong> If you connect an account (such as Google, Facebook, Instagram or Pinterest), an external tool, or an embeddings server for memory search, Vicaro Hub sends it what your request needs. Its own privacy policy applies. You choose what each account may do, and can disconnect it at any time.",
+              "<strong>Vicaro's sign-in server, only if you choose Connect with Vicaro.</strong> It handles the sign-in to that service, as described under Connect with Vicaro. It runs on Google Firebase and gets no chats, pages, memories or posts.",
               "<strong>Web search and web pages.</strong> When a task searches the web, the search words go to the search service you set up, or to a public one (Brave, DuckDuckGo or Bing). When it reads a page without Chrome, that website sees a request from your computer.",
               "<strong>Backups, if you turn them on.</strong> They are encrypted on your computer before they go to the storage you choose, such as Google Drive or S3. Neither that service nor we can read them. Only your recovery code opens them.",
               "<strong>Updates, plugins and catalogues.</strong> Vicaro Hub looks for updates on GitHub and for newer plugins on vicaro.tech, about once a day. When you look for plugins, tools or skills, it asks the places that list them, such as GitHub, the MCP Registry or ClawHub, and sends your search words. The built-in memory search downloads its model from Hugging Face. None of these requests contain chats, pages, memories or account details.",
@@ -1906,6 +1941,7 @@
             "items": [
               "Revoke page access or the optional permissions in <code>chrome://extensions</code>, or in Settings, Access.",
               "Disconnect a single browser from the Vicaro Hub menu bar / system tray or under Apps & Tools in the local web UI. Sign out a phone or another device there in Settings, under Devices and sign-ins.",
+              "Disconnect a connected account under Apps & Tools, Service accounts, and remove Vicaro's access in the settings of the service. For Facebook and Instagram, follow <a href=\"https://vicaro.tech/meta-data-deletion.html\">these steps</a>.",
               "Delete Vicaro Hub's data directory to erase history, tasks and memories. The built-in uninstall (menu bar on macOS, system tray or <code>vicaro-helper uninstall</code> on Windows) keeps it on purpose.",
               "Sign out in the Vicaro Hub menu bar / system tray, the web UI, or Settings, General, Account to disconnect your account.",
               "Uninstall the extension and Vicaro Hub to remove everything."
@@ -1940,6 +1976,89 @@
           {
             "type": "p",
             "html": "Questions about this policy: <a href=\"mailto:hello@creativeducks.com\">hello@creativeducks.com</a>. For setup help, read <a href=\"support.html\">Support</a>."
+          }
+        ]
+      }
+    ]
+  },
+  "metaDeletion": {
+    "hero": {
+      "eyebrow": "Legal / Facebook and Instagram",
+      "heading": "Remove your Facebook and Instagram data.",
+      "lede": "Disconnect Facebook and Instagram from Vicaro, remove its access and delete what is saved on your computer. Your Pages, profiles and published posts stay on Facebook and Instagram.",
+      "lastUpdated": "Last updated 26 December 2026"
+    },
+    "toc": [
+      {
+        "anchor": "disconnect",
+        "label": "Disconnect"
+      },
+      {
+        "anchor": "copies",
+        "label": "Delete saved copies"
+      },
+      {
+        "anchor": "server",
+        "label": "Our sign-in server"
+      },
+      {
+        "anchor": "help",
+        "label": "Ask us"
+      }
+    ],
+    "sections": [
+      {
+        "id": "disconnect",
+        "heading": "Disconnect and remove access",
+        "blocks": [
+          {
+            "type": "ol",
+            "items": [
+              "On each computer with Vicaro Hub, open <strong>Apps & Tools</strong>, then <strong>Service accounts</strong>. Open the menu of the Facebook and Instagram account, choose <strong>Disconnect</strong> and confirm. Vicaro can't use the account any more.",
+              "In your Facebook settings, open <strong>Business integrations</strong> or <strong>Apps and websites</strong>. Remove Vicaro, or the developer app you used. Facebook then stops accepting the sign-in everywhere, so any copy that is left stops working."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "copies",
+        "heading": "Delete saved copies",
+        "blocks": [
+          {
+            "type": "p",
+            "html": "Everything Vicaro read from Facebook and Instagram is on your computer, not with us. Delete what you no longer want:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "Chats, tasks, memories and exported files with content from your Pages or profiles.",
+              "Older encrypted backups. Restoring one can bring deleted data back.",
+              "Copies at your model provider, if you use a hosted model. Use the deletion options of that provider."
+            ]
+          },
+          {
+            "type": "p",
+            "html": "After you disconnect, an encrypted copy of the old sign-in can stay in Vicaro Hub's data folder and in its backups. To erase that too, delete the data folder. This also deletes all your chats, tasks, memories and settings in Vicaro."
+          }
+        ]
+      },
+      {
+        "id": "server",
+        "heading": "Our sign-in server",
+        "blocks": [
+          {
+            "type": "p",
+            "html": "If you used Connect with Vicaro, our server only passed the sign-in on. It does not save tokens, account details or content, so we have nothing to delete there. The server runs on Google Firebase, and Google may keep technical records of requests for a limited time. The <a href=\"https://vicaro.tech/privacy.html#connect\">privacy policy</a> has the details."
+          }
+        ]
+      },
+      {
+        "id": "help",
+        "heading": "Ask us",
+        "blocks": [
+          {
+            "type": "p",
+            "html": "If you need help, or want us to delete an email you sent us, write to <a href=\"mailto:hello@creativeducks.com?subject=Facebook%20and%20Instagram%20data\">hello@creativeducks.com</a>. Never send passwords, tokens, app secrets or recovery codes."
           }
         ]
       }
