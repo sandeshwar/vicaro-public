@@ -1863,7 +1863,7 @@
         "blocks": [
           {
             "type": "p",
-            "html": "You can connect services such as Facebook, Instagram, Google or Pinterest through a developer app of your own. Vicaro Hub then signs in with the service directly. Where it is offered, you can choose <strong>Connect with Vicaro</strong> instead. The sign-in then passes through our server at <code>oauth.vicaro.tech</code>, which handles:"
+            "html": "You can connect services such as Facebook, Instagram, Google or Pinterest through a developer app of your own. Vicaro Hub then signs in with the service directly. Facebook and Instagram first send your browser to a page on vicaro.tech, which passes the answer on to Vicaro Hub on the same computer and saves nothing. GitHub hosts that page and handles your network address and the web address, which includes a short-lived sign-in code that is useless without the secret of your app. Where it is offered, you can choose <strong>Connect with Vicaro</strong> instead. The sign-in then passes through our server at <code>oauth.vicaro.tech</code>, which handles:"
           },
           {
             "type": "ul",
