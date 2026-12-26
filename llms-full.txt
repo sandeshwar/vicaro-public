@@ -287,7 +287,7 @@ Depending on the mode you choose, Vicaro stops before actions that change a page
 It can try. A page can put text in front of the model, but it cannot call a tool. Vicaro Hub checks every proposed action against your mode, binds approvals to the exact action, and cancels a card if the page changes while it is open. That does not stop everything: in Full auto a page could still persuade the model into a harmless-looking action, and no browser agent today is immune to prompt injection. Use Ask first on sites you don't trust.
 
 ### Does it send my pages to your servers?
-No. Vicaro has no servers. Page text, tool results and messages go to the model endpoint you configure, and nowhere else. That endpoint may be local, on your LAN, or a hosted provider you chose.
+No. Vicaro has no server for your pages or chats. Page text, tool results and messages go to the model endpoint you configure, and to the services and tools you connect yourself. That endpoint may be local, on your LAN, or a hosted provider you chose. If you choose Connect with Vicaro, our server handles only that sign-in.
 
 ### Why do I need to sign in?
 Signing in connects your Chrome profiles and the local web workspace to Vicaro Hub automatically, without pairing codes, and lets you revoke a browser from the menu bar or system tray. It verifies who you are. It does not upload chats, pages or memories.
