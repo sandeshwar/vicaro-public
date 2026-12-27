@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LANG = ROOT / "lang" / "en.json"
-HTML_FILES = ["index.html", "privacy.html", "support.html", "uninstall.html", "auth/index.html"]
+HTML_FILES = ["index.html", "privacy.html", "support.html", "uninstall.html", "auth/index.html", "auth/return.html"]
 JS_FILES = ["home.js", "faq.js", "site.js"]
 
 # JS literals that are identifiers/selectors, not displayed text.

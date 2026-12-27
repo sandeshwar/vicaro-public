@@ -106,6 +106,9 @@ export interface ShowcaseItem {
 }
 
 export interface ShowcaseData {
+  expand: string;
+  previous: string;
+  next: string;
   eyebrow: string;
   headingHtml: string;
   intro: string;
@@ -153,8 +156,7 @@ export interface Landing {
     cmdLabelWin: string;
     macCmd: string;
     winCmd: string;
-    specLine: string;
-    docsCue: string;
+    watchCue: string;
     canvasOrigin: string;
     canvasBoundary: string;
     pillars: string[];
@@ -166,6 +168,7 @@ export interface Landing {
       note: string;
     }[];
   };
+  examples: { eyebrow: string; heading: string; setup: string; quickstart: string };
   showcase: ShowcaseData;
   shifts: {
     eyebrow: string;
@@ -225,6 +228,15 @@ export interface Landing {
     signInNoteLabel: string;
     included: string[];
     honestPricing: string;
+    verifyNote: string;
+    releaseLink: string;
+    shareTitle: string;
+    sendLabel: string;
+    inspectMac: string;
+    inspectWin: string;
+    downloadX64: string;
+    downloadArm: string;
+    powerShellAlternative: string;
     step1Heading: string;
     step1Body: string;
     step2Heading: string;
@@ -237,6 +249,9 @@ export interface Landing {
   };
   faq: {
     eyebrow: string;
+    topicsLabel: string;
+    resetLabel: string;
+    helpLink: string;
     topics: { id: string; label: string }[];
   };
   outro: {
@@ -263,6 +278,7 @@ export interface DocSection {
 
 export interface DocGuide {
   id: string;
+  example?: boolean;
   category: string;
   title: string;
   status: string;
@@ -289,7 +305,7 @@ export type LegalBlock =
   | { type: "callout"; html: string }
   | { type: "ul"; items: string[] }
   | { type: "ol"; items: string[] }
-  | { type: "code"; id?: string; code: string }
+  | { type: "code"; id?: string; label: string; code: string }
   | { type: "cta"; href: string; label: string }
   | { type: "contactBand"; heading: string; body: string; ctas: { href: string; label: string }[] };
 
@@ -308,7 +324,7 @@ interface EnFile {
   support: LegalPageData;
   links: Record<string, string>;
   brand: { name: string; version: string; shortDescription: string };
-  global: { footer: FooterData; skipToContent?: string; copyButton?: string; copiedButton?: string };
+  global: { footer: FooterData; skipToContent?: string; copyButton?: string; copiedButton?: string; copyFailedButton: string };
   home: {
     install: {
       kicker: string;
@@ -348,6 +364,7 @@ export const faqHead = {
   noResults: en.home.faq.noResults,
 };
 export const copyLabel = en.global.copyButton ?? "Copy";
+export const copyFailedLabel = en.global.copyFailedButton;
 export const copiedLabel = en.global.copiedButton ?? "Copied";
 export const skipLabel = en.global.skipToContent ?? "Skip to content";
 

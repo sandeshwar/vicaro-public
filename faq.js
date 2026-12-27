@@ -13,7 +13,6 @@
   if (!panel || !thread || !input || !allWrap) return;
 
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const CWS = "https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok?utm_source=website&utm_medium=faq";
   const TOPICS = { safety: "Safety", privacy: "Privacy", models: "Models", setup: "Setup", pricing: "Pricing & license" };
   const LINK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>';
 
@@ -285,21 +284,20 @@
 
   async function detectCompat() {
     const rows = [];
-    let plat = "", platVer = null, arch = null, brands = [], winFlag = false;
+    let plat = "", platVer = null, arch = null;
     const ua = navigator.userAgent;
     try {
       const uad = navigator.userAgentData;
       if (uad) {
         plat = uad.platform || "";
-        const hi = await uad.getHighEntropyValues(["platformVersion", "architecture", "fullVersionList"]).catch(() => null);
-        if (hi) { platVer = hi.platformVersion; arch = hi.architecture; brands = hi.fullVersionList || []; }
-        if (!brands.length) brands = uad.brands || [];
+        const hi = await uad.getHighEntropyValues(["platformVersion", "architecture"]).catch(() => null);
+        if (hi) { platVer = hi.platformVersion; arch = hi.architecture; }
       }
     } catch (e) {}
     plat = plat || navigator.platform || "";
 
     let isMac = false, isLinux = false, isWin = false;
-    if (/Android|iPhone|iPad|iPod/.test(ua) || /android|ios/i.test(plat)) rows.push(["bad", "Open this page on macOS, Linux, or Windows."]);
+    if (/Android|iPhone|iPad|iPod/.test(ua) || /android|ios/i.test(plat)) rows.push(["bad", "Open this page on macOS or Windows."]);
     else if (/mac/i.test(plat)) {
       isMac = true;
       if (platVer) {
@@ -309,21 +307,15 @@
     }
     else if (/win/i.test(plat)) { isWin = true; rows.push(["ok", "Windows"]); }
     else if (/cros/i.test(plat)) rows.push(["bad", "ChromeOS — not supported yet."]);
-    else if (/linux/i.test(plat)) { isLinux = true; rows.push(["ok", "Linux"]); }
+    else if (/linux/i.test(plat)) { isLinux = true; rows.push(["bad", "Linux release packages are coming soon."]); }
     else rows.push(["warn", "Could not detect your OS."]);
-
-    const gc = brands.find(b => b.brand === "Google Chrome");
-    const chromium = brands.some(b => /Chrom/.test(b.brand)) || /Chrome|CriOS|Edg|Brave|OPR/.test(ua);
-    if (gc) rows.push(parseInt(gc.version, 10) >= 116 ? ["ok", `Chrome ${gc.version}`] : ["bad", `Chrome ${gc.version} — update Chrome`]);
-    else if (chromium) rows.push(["warn", "Vicaro is built and tested for Chrome"]);
-    else rows.push(["bad", "Vicaro needs Chrome 116+"]);
 
     if (arch === "arm") rows.push(["ok", isMac ? "Apple Silicon" : "arm64"]);
     else if (arch === "x86") rows.push(["ok", isMac ? "Intel" : "x86_64"]);
-    else rows.push(["warn", (isLinux || isWin) ? "x86_64 and arm64 are both supported" : "macOS, Linux, and Windows (x86_64 / arm64) are supported"]);
+    else rows.push(["warn", (isLinux || isWin) ? "x86_64 and arm64 are both supported" : "Check that your computer supports x86_64 or arm64."]);
 
     const hasBad = rows.some(r => r[0] === "bad"), hasWarn = rows.some(r => r[0] === "warn");
-    if (!hasBad && !hasWarn) return { rows, verdict: "Looks good.", cta: ["Add to Chrome", CWS] };
+    if (!hasBad && !hasWarn) return { rows, verdict: "Looks good.", cta: ["Install Vicaro Hub", "#install"] };
     if (hasBad) return { rows, verdict: "Not on this computer yet.", cta: ["Follow releases", "https://github.com/sandeshwar/vicaro-public/releases"] };
     return { rows, verdict: "Probably fine. Check the items above.", cta: null };
   }

@@ -1,3 +1,4 @@
+import CompactSection from "./CompactSection";
 import { useId, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown, Lock, Radio, ShieldCheck } from "lucide-react";
@@ -159,41 +160,42 @@ export default function SovereigntyXRay() {
           </AnimatePresence>
         </div>
 
-        {/* Six Shipped Surfaces Spec Matrix (Progressive Hover/Tap Reveal) */}
-        <div className="surfaces-block">
-          <div className="surfaces-head-row">
-            <p className="mono-stamp warm surfaces-kicker">{xray.surfacesHeading}</p>
-            <InfoTip label={xray.authLabel} tone="dark" align="right">
-              {xray.authDisclosure}
-            </InfoTip>
-          </div>
-          <div className="surfaces-matrix">
-            {xray.surfaces.map((s, idx) => {
-              const isOpen = openSurface === s.title;
-              return (
-                <div className={`surface-cell is-interactive${isOpen ? " is-open" : ""}`} key={s.title}>
-                  <div className="surface-cell-top">
-                    <span className="surface-cell-icon">
-                      <SurfaceIcon name={s.icon} size={17} />
-                    </span>
-                    <span className="surface-cell-meta">
-                      <span className="surface-cell-badge">{xray.shippedBadge}</span>
-                      <ChevronDown size={13} className="surface-cell-chevron" aria-hidden="true" />
-                    </span>
+        <CompactSection title={xray.surfacesHeading}>
+          <div className="surfaces-block">
+            <div className="surfaces-head-row">
+              <p className="mono-stamp warm surfaces-kicker">{xray.surfacesHeading}</p>
+              <InfoTip label={xray.authLabel} tone="dark" align="right">
+                {xray.authDisclosure}
+              </InfoTip>
+            </div>
+            <div className="surfaces-matrix">
+              {xray.surfaces.map((s, idx) => {
+                const isOpen = openSurface === s.title;
+                return (
+                  <div className={`surface-cell is-interactive${isOpen ? " is-open" : ""}`} key={s.title}>
+                    <div className="surface-cell-top">
+                      <span className="surface-cell-icon">
+                        <SurfaceIcon name={s.icon} size={17} />
+                      </span>
+                      <span className="surface-cell-meta">
+                        <span className="surface-cell-badge">{xray.shippedBadge}</span>
+                        <ChevronDown size={13} className="surface-cell-chevron" aria-hidden="true" />
+                      </span>
+                    </div>
+                    <h4>
+                      <CellToggle open={isOpen} controls={`${cellId}-${idx}`} onToggle={() => setOpenSurface(isOpen ? null : s.title)}>
+                        {s.title}
+                      </CellToggle>
+                    </h4>
+                    <div className="surface-cell-detail" id={`${cellId}-${idx}`}>
+                      <p>{s.body}</p>
+                    </div>
                   </div>
-                  <h4>
-                    <CellToggle open={isOpen} controls={`${cellId}-${idx}`} onToggle={() => setOpenSurface(isOpen ? null : s.title)}>
-                      {s.title}
-                    </CellToggle>
-                  </h4>
-                  <div className="surface-cell-detail" id={`${cellId}-${idx}`}>
-                    <p>{s.body}</p>
-                  </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
-        </div>
+        </CompactSection>
       </div>
     </section>
   );

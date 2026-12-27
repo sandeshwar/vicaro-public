@@ -23,6 +23,9 @@ function versionedOg(url) {
 const en = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "lang", "en.json"), "utf8"));
 
 const GUIDE_TAGS = {
+  "track-prices": ["Price Tracking", "Watchers", "Price Alerts"],
+  "compare-vendors": ["Vendor Comparison", "Chrome", "Research"],
+  "meeting-tasks": ["Meeting Notes", "Capture", "Task Management"],
   overview: ["Self-Hosted AI", "Local AI Assistant", "Rust Hub", "Personal Command Center"],
   quickstart: ["Vicaro Install", "macOS", "Windows", "Local AI Setup"],
   models: ["Ollama", "LM Studio", "mlx", "vLLM", "BYO Model", "QoS Scheduling"],
@@ -39,7 +42,7 @@ const GUIDE_TAGS = {
 
 function stripHtml(html = "") {
   return html
-    .replace(/<[^>]+>/g, " ")
+    .replace(/<[^>]+>/g, "")
     .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
@@ -449,7 +452,7 @@ function buildLlmsTxt() {
     "- Platforms: macOS 13.5+ (arm64, x86_64) and Windows 10/11 (x86_64, arm64). Linux packaging exists in repo; release tarballs pending.",
     "- Pricing: $0 (free to install). Bring your own model (local models via Ollama, LM Studio, mlx, or vLLM run free on your hardware; OpenAI-compatible cloud APIs bill directly through your chosen provider with zero Vicaro markup).",
     "- Licensing: Closed source, self-hosted.",
-    "- Data Privacy: Zero Vicaro cloud relay for pages, files, or chats. Zero analytics or telemetry. Account sign-in (Google or passwordless email magic link via Firebase Authentication) verifies identity only to auto-pair local surfaces.",
+    "- Data Privacy: Vicaro does not relay pages, files or chats. It collects no telemetry. Configured models and connected tools can receive task data. Firebase Authentication verifies Google or email sign-in. The optional Connect with Vicaro service handles sign-in and token exchange.",
     "- Honest Trade-offs: Runs locally while your computer is awake (does not run while laptop sleeps; logs exact sleep gaps and coalesces catch-up on wake). Uses explicit local policy and DOM-bound approvals rather than a trained vendor prompt-injection classifier.",
     "",
     "## Install",
@@ -593,9 +596,13 @@ async function main() {
   );
   fs.writeFileSync(path.join(DIST_DIR, "index.html"), homeHtml, "utf8");
 
-  // 3. Prerender Docs Hub (dist/docs/index.html) + 10 dedicated guide pages (dist/docs/<id>/index.html)
+  // 3. Prerender the docs hub and each guide.
   const docsTpl = fs.readFileSync(path.join(DIST_DIR, "docs", "index.html"), "utf8");
   const docsOgImg = `${ORIGIN}/og/docs.png`;
+  const guideImage = (id) => {
+    const image = `og/docs-${id}.png`;
+    return fs.existsSync(path.join(DIST_DIR, image)) ? `${ORIGIN}/${image}` : docsOgImg;
+  };
   const docsHubGraph = [
     orgNode(),
     websiteNode(),
@@ -620,7 +627,7 @@ async function main() {
         name: g.title,
         description: g.summary,
         url: `${ORIGIN}/docs/${g.id}/`,
-        image: `${ORIGIN}/og/docs-${g.id}.png`,
+        image: guideImage(g.id),
       })),
     },
     {
@@ -639,18 +646,18 @@ async function main() {
         socialTitle: "Vicaro Documentation | Self-Hosted AI Operator Manual",
         description: en.docs.meta.description,
         socialDescription:
-          "10 shipped operator manuals covering the local Rust hub, quickstart, BYO models, workspaces, Watchers, Phone PWA, two-way MCP, audit ledger, and Chrome.",
+          "Set up Vicaro Hub, choose a model and try step-by-step guides to tracking prices, comparing vendors and turning notes into tasks.",
         canonical: `${ORIGIN}/docs/`,
         ogType: "website",
         ogImage: docsOgImg,
-        ogImageAlt: "Vicaro Operator Manual: 10 shipped guides covering the local Rust AI hub, workspaces, Watchers, Phone PWA, and two-way MCP.",
+        ogImageAlt: "Vicaro Operator Manual",
         slackMeta: [
-          ["Manuals", "10 Shipped Guides"],
+          ["Guides", String(en.docs.guides.length)],
           ["Runtime", "Local Rust Hub (127.0.0.1:8792)"],
         ],
         graph: docsHubGraph,
       }),
-      ssr.renderDocs(en.docs.guides[0].id),
+      ssr.renderDocs(),
     ),
     "utf8",
   );
@@ -660,7 +667,7 @@ async function main() {
     fs.mkdirSync(dir, { recursive: true });
     const guideTitle = `${guide.title} | Vicaro Docs`;
     const guideUrl = `${ORIGIN}/docs/${guide.id}/`;
-    const guideOgImg = `${ORIGIN}/og/docs-${guide.id}.png`;
+    const guideOgImg = guideImage(guide.id);
     const guideGraph = [
       orgNode(),
       websiteNode(),
@@ -705,12 +712,12 @@ async function main() {
           canonical: guideUrl,
           ogType: "article",
           ogImage: guideOgImg,
-          ogImageAlt: `${guide.title}: Vicaro documentation guide (${guide.category}, ${guide.status}).`,
+          ogImageAlt: guideOgImg === docsOgImg ? "Vicaro Operator Manual" : `${guide.title} | Vicaro Docs`,
           articleSection: guide.category,
           articleTags: GUIDE_TAGS[guide.id] ?? ["Vicaro", "Self-Hosted AI"],
           slackMeta: [
             ["Section", guide.category],
-            ["Status", `${guide.status} (v1.6.0)`],
+            guide.example ? ["Feature", guide.status] : ["Status", `${guide.status} (v1.6.0)`],
           ],
           graph: guideGraph,
         }),
@@ -727,7 +734,7 @@ async function main() {
     injectRootHtml(
       injectHeadMeta(faqTpl, {
         title: "FAQ | Vicaro",
-        socialTitle: "Vicaro FAQ | Honest Answers on Setup, Models & Privacy",
+        socialTitle: "Vicaro FAQ | Setup, models and privacy",
         description: en.home.faq.sub,
         socialDescription: clampSocial(en.home.faq.sub, 155),
         canonical: `${ORIGIN}/faq.html`,
@@ -781,16 +788,16 @@ async function main() {
     injectRootHtml(
       injectHeadMeta(privacyTpl, {
         title: "Privacy | Vicaro",
-        socialTitle: "Vicaro Privacy | Zero Cloud Relay, Zero Telemetry",
+        socialTitle: "Vicaro privacy | Local storage and data sharing",
         description: privacyDesc,
         socialDescription: clampSocial(privacyDesc, 155),
         canonical: `${ORIGIN}/privacy.html`,
         ogImage: privacyOgImg,
-        ogImageAlt: "Vicaro Privacy Policy: Your data stays on your machine with zero cloud relay and zero telemetry.",
+        ogImageAlt: "Vicaro privacy policy and data controls",
         updatedDate: PRIVACY_UPDATED,
         publishedDate: PRIVACY_DATE,
         slackMeta: [
-          ["Cloud Relay", "None (Local Loopback Only)"],
+          ["Chat storage", "Local"],
           ["Telemetry", "Zero Analytics"],
         ],
         graph: privacyGraph,
@@ -812,7 +819,7 @@ async function main() {
         description: deletionDesc,
         canonical: deletionUrl,
         ogImage: privacyOgImg,
-        ogImageAlt: "Vicaro Privacy Policy: Your data stays on your machine with zero cloud relay and zero telemetry.",
+        ogImageAlt: "Vicaro privacy policy and data controls",
         updatedDate: PRIVACY_UPDATED,
         publishedDate: PRIVACY_UPDATED,
         graph: [

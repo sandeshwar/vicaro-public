@@ -119,6 +119,7 @@ function main() {
       "install.sh",
       "install.ps1",
       "auth/index.html",
+      "auth/return.html",
       "uninstall.html",
       "index.html",
       "faq.html",
@@ -153,6 +154,7 @@ function main() {
       }
     }
     checkMarket(path.join(siteDir, "market"));
+    run("python3", ["landing/scripts/check_content.py", siteDir], REPO_ROOT, true);
     const cname = fs.readFileSync(path.join(siteDir, "CNAME"), "utf8").trim();
     if (cname !== "vicaro.tech") {
       throw new Error(`Deploy check failed: unexpected CNAME "${cname}"`);

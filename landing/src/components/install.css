@@ -1,0 +1,71 @@
+.hero-cmd-box .hero-cmd-row code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: visible;
+  user-select: all;
+}
+
+.hero-copy .install-utility-row {
+  margin-top: 6px;
+}
+
+.hero-copy .install-util-link {
+  min-height: 32px;
+}
+
+.windows-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+@media (max-width: 680px) {
+  .hero-copy .hero-actions {
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .hero-actions .hero-primary-cta,
+  .hero-actions .hero-secondary-cta {
+    justify-content: center;
+    padding-inline: 10px;
+    font-size: 14px;
+    flex: 1 0 auto;
+    min-height: 48px;
+  }
+
+  .hero-copy .install-utility-row {
+    justify-content: space-between;
+    column-gap: 8px;
+  }
+
+  .hero-copy .install-util-link {
+    font-size: 10.5px;
+    letter-spacing: 0;
+    min-height: 40px;
+  }
+
+  .hero-cmd-top .hero-os-toggle {
+    flex-shrink: 0;
+  }
+
+  .os-switch button[aria-pressed],
+  .hero-os-toggle button[aria-pressed],
+  .hero-cmd-row .plinth-copy {
+    min-height: 44px;
+  }
+}
+
+.track-body .install-verification {
+  margin-top: 14px;
+  color: var(--dark-ink-2);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.install-verification a {
+  color: var(--vermilion-bright);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

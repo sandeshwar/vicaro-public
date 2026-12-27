@@ -1,10 +1,8 @@
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, BookOpen, Check, ChevronDown, Copy, FileCode2, Share2 } from "lucide-react";
+import CopyButton from "./CopyButton";
+import { InstallUtilities, PlatformSwitch, usePlatform } from "./Platform";
+import { ArrowUpRight, BookOpen, Check, ChevronDown } from "lucide-react";
 import {
   brand,
-  copiedLabel,
-  copyLabel,
   cwsUrl,
   install,
   landing,
@@ -12,63 +10,10 @@ import {
 } from "../content";
 import { InfoTip, Reveal, Rich } from "./ui";
 
-function CopyBtn({ text }: { text: string }) {
-  const [copied, setCopied] = useState(false);
-
-  const onCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      /* clipboard may be unavailable */
-    }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
-  };
-
-  return (
-    <button
-      type="button"
-      className={`plinth-copy${copied ? " is-copied" : ""}`}
-      onClick={onCopy}
-      aria-live="polite"
-    >
-      {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
-      <span>{copied ? copiedLabel : copyLabel}</span>
-    </button>
-  );
-}
-
-type Platform = "mac" | "windows";
-
 export default function InstallPlinth() {
   const { deploy } = landing;
-  const [platform, setPlatform] = useState<Platform>("mac");
-
-  useEffect(() => {
-    if (/Win/i.test(navigator.userAgent)) setPlatform("windows");
-  }, []);
-
-  const [extStep, helperStep] = install.steps;
-  const activeCmd = platform === "mac"
-    ? (helperStep.macCommand ?? "").replace(/\\\n/g, " ")
-    : (helperStep.windowsCommand ?? "");
-  const activeScriptUrl = platform === "mac" ? links.installMacShell : links.installWindowsPowerShell;
-  const activeScriptName = platform === "mac" ? "install.sh" : "install.ps1";
-
-  const onSendToDesktop = async () => {
-    const shareText = `Install Vicaro (${platform === "mac" ? "macOS" : "Windows"}):\n${activeCmd}\n\nhttps://vicaro.tech/#install`;
-    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
-      try {
-        await navigator.share({ title: "Install Vicaro", text: shareText, url: "https://vicaro.tech/#install" });
-        return;
-      } catch {
-        /* user dismissed share sheet or share unavailable; fall back to mailto */
-      }
-    }
-    const subject = encodeURIComponent("Install Vicaro on my computer");
-    const body = encodeURIComponent(shareText);
-    window.location.href = `mailto:?subject=${subject}&body=${body}`;
-  };
+  const { platform, isWin, cmd } = usePlatform();
+  const [helperStep, , extStep] = install.steps;
 
   return (
     <section
@@ -123,78 +68,35 @@ export default function InstallPlinth() {
             <div className="track-body">
               <p>{deploy.step1Body}</p>
 
-              <div className="os-switch" role="group" aria-label="Platform">
-                <button
-                  type="button"
-                  aria-pressed={platform === "mac"}
-                  onClick={() => setPlatform("mac")}
-                >
-                  macOS
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={platform === "windows"}
-                  onClick={() => setPlatform("windows")}
-                >
-                  Windows
-                </button>
+              <PlatformSwitch />
+
+              {isWin && (
+                <div className="windows-downloads">
+                  <a className="btn-vermilion" href={links.windowsInstallerX64}>
+                    {deploy.downloadX64}
+                  </a>
+                  <a className="btn-ghost-dark" href={links.windowsInstallerArm64}>
+                    {deploy.downloadArm}
+                  </a>
+                </div>
+              )}
+
+              <div className="os-pane">
+                <p className="cmd-caption">{isWin ? deploy.powerShellAlternative : helperStep.macLabel}</p>
+                <div className="term-bar">
+                  <code>{cmd}</code>
+                  <CopyButton key={cmd} text={cmd} />
+                </div>
               </div>
 
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={platform}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.2 }}
-                  className="os-pane"
-                >
-                  {platform === "mac" ? (
-                    <>
-                      <p className="cmd-caption">{helperStep.macLabel}</p>
-                      <div className="term-bar">
-                        <code>{helperStep.macCommand}</code>
-                        <CopyBtn text={(helperStep.macCommand ?? "").replace(/\\\n/g, " ")} />
-                      </div>
-                    </>
-                  ) : (
-                    <>
-                      <p className="cmd-caption">{helperStep.windowsLabel}</p>
-                      <div className="term-bar">
-                        <code>{helperStep.windowsCommand}</code>
-                        <CopyBtn text={helperStep.windowsCommand ?? ""} />
-                      </div>
-                    </>
-                  )}
-                </motion.div>
-              </AnimatePresence>
+              <InstallUtilities />
 
-              <div className="install-utility-row">
-                <a
-                  className="install-util-link"
-                  href={activeScriptUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <FileCode2 size={14} aria-hidden="true" />
-                  <span>Inspect {activeScriptName}</span>
-                  <ArrowUpRight size={13} aria-hidden="true" />
+              <p className="install-verification">
+                {deploy.verifyNote}{" "}
+                <a href={links.githubReleasesLatest} target="_blank" rel="noopener noreferrer">
+                  {deploy.releaseLink}
                 </a>
-                <button
-                  type="button"
-                  className="install-util-link"
-                  onClick={() => { void onSendToDesktop(); }}
-                >
-                  <Share2 size={14} aria-hidden="true" />
-                  <span>Send to desktop</span>
-                </button>
-              </div>
-
-              <ol className="install-flow-strip" aria-label="What happens next">
-                <li><strong>01</strong> Verifies SHA-256 checksum</li>
-                <li><strong>02</strong> Adds menu bar / tray icon</li>
-                <li><strong>03</strong> Opens <code>127.0.0.1:8792</code></li>
-              </ol>
+              </p>
 
               {helperStep.details ? (
                 <details className="track-details">
@@ -217,13 +119,13 @@ export default function InstallPlinth() {
                   {platform === "mac" && helperStep.details.dryRunCommand ? (
                     <div className="term-bar compact">
                       <code>{helperStep.details.dryRunCommand}</code>
-                      <CopyBtn text={helperStep.details.dryRunCommand} />
+                      <CopyButton text={helperStep.details.dryRunCommand} />
                     </div>
                   ) : null}
                   {platform === "windows" && helperStep.details.dryRunCommandWin ? (
                     <div className="term-bar compact">
                       <code>{helperStep.details.dryRunCommandWin}</code>
-                      <CopyBtn text={helperStep.details.dryRunCommandWin} />
+                      <CopyButton text={helperStep.details.dryRunCommandWin} />
                     </div>
                   ) : null}
                   {helperStep.details.scriptLinksHtml ? (

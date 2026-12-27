@@ -1,9 +1,8 @@
 # Vicaro
 
-**A self-hosted browser assistant for Chrome.** Vicaro lives in the side panel, reads
-the tabs you already have open, clicks and types when you ask it to, and offers
-five autonomy modes that control when it must ask first. Models run on your machine,
-your LAN, or an endpoint you choose.
+**A self-hosted personal assistant for macOS and Windows.** Vicaro Hub runs
+your web console, tasks and schedules on your computer. Choose a local or hosted
+model and add the optional Chrome extension to work in your signed-in tabs.
 
 [Website](https://vicaro.tech) · [Add to Chrome](https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok?utm_source=github&utm_medium=readme) · [Support](https://vicaro.tech/support.html) · [Privacy](https://vicaro.tech/privacy.html)
 
@@ -15,7 +14,7 @@ your LAN, or an endpoint you choose.
 
 ## What it does
 
-- **Works in the browser you already use.** It sees open tabs, page content and the
+- **Works with your browser.** The optional extension sees open tabs, page content and the
   interactive elements on the current page, with the logins already in Chrome.
 - **Acts, then checks.** It clicks, types, scrolls and navigates, then verifies the page
   before answering.
@@ -25,7 +24,8 @@ your LAN, or an endpoint you choose.
 - **Uses your model.** Point Vicaro Hub at Ollama, LM Studio, mlx, vLLM, or any
   OpenAI-compatible endpoint. There is no default provider and no fallback.
 - **Keeps data local.** No analytics, telemetry, or sale of data. Chat, tasks and
-  memories are stored locally by Vicaro Hub.
+  memories are stored locally by Vicaro Hub. Your configured model endpoint
+  receives messages and task context. A hosted provider may charge for API usage.
 - **Sign in once, auto-connect.** Sign in with Google or a passwordless email magic
   link (via Firebase Authentication) so your browsers, local web workspace, and
   devices connect automatically without pairing codes. No chats or pages are sent
@@ -34,7 +34,7 @@ your LAN, or an endpoint you choose.
   checks GitHub Releases automatically, verifies SHA-256 checksums, and updates itself
   in place — with a menu bar / system tray toggle to pause or resume auto-updates anytime.
 
-Vicaro is panel-first. Vicaro Hub 1.5+ also ships `vicaro-mcp`, an MCP server that
+Vicaro Hub 1.5+ also ships `vicaro-mcp`, an MCP server that
 exposes Vicaro's browser tools to other apps: open the web console, go to
 **Apps & Tools**, and under **AI apps that use Vicaro** connect Antigravity, Claude Code,
 Claude Desktop, Cursor, Codex CLI, Grok Build, VS Code, Devin, or opencode. Vicaro Hub
@@ -45,7 +45,7 @@ can also consume external stdio and Streamable HTTP MCP servers you configure.
 | | |
 |---|---|
 | OS | macOS 13.5+ (Apple Silicon or Intel) or Windows 10/11 (`x86_64` or `arm64`); Linux tarballs coming soon |
-| Browser | Chrome 116 or newer |
+| Optional browser extension | Chrome 116 or newer for browser automation |
 | Hardware | Apple Silicon, Intel, or `x86_64` / `arm64` |
 | Model | A local OpenAI-compatible server, or a hosted endpoint with an API key |
 
@@ -53,22 +53,7 @@ The extension is live on the Chrome Web Store.
 
 ## Get started
 
-### 1. Add the extension
-
-Install **[Vicaro](https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok?utm_source=github&utm_medium=readme)**
-from the Chrome Web Store. Its setup tab opens automatically and shows the Terminal
-command below (and prompts you to run it if an older pre-1.5.0 version is detected).
-
-The store can trail the latest release while a new version is in review. For the
-newest extension, download
-[`Vicaro-extension.zip`](https://github.com/sandeshwar/vicaro-public/releases/latest/download/Vicaro-extension.zip)
-from the [latest GitHub release](https://github.com/sandeshwar/vicaro-public/releases/latest),
-unzip it, open `chrome://extensions`, turn on Developer mode and click
-**Load unpacked**, then sign in in the new extension. Unpacked builds do not update
-themselves, so download the zip again for each release; use either the store version
-or the zip, not both.
-
-### 2. Install Vicaro Hub
+### 1. Install Vicaro Hub
 
 **macOS** — open Terminal and run:
 
@@ -86,24 +71,25 @@ irm https://vicaro.tech/install.ps1 | iex
 
 The installer downloads the matching architecture archive, verifies its SHA-256 checksum,
 installs Vicaro Hub (`~/Applications/Vicaro Helper.app` on disk on macOS, `%LOCALAPPDATA%\Vicaro\app`
-on Windows), registers login startup, and starts Vicaro Hub on `ws://127.0.0.1:8792/chrome`.
+on Windows), registers login startup, and starts the local console at `http://127.0.0.1:8792`.
 It asks for no password, `sudo`, or Administrator privileges, and does not modify the extension.
 
-On macOS, the supported path uses no disk image: while Vicaro Hub is ad-hoc signed and
-not notarized, a browser download would trigger macOS Gatekeeper, whereas `curl` does
-not set the quarantine flag. The setup tab watches for Vicaro Hub and prompts you to
-sign in as soon as it starts.
+The macOS app is ad-hoc signed and Apple has not yet notarized it. Downloading
+with `curl` skips the quarantine flag that triggers Gatekeeper checks.
+Review the [macOS script](install.sh)
+or [Windows script](install.ps1) before running it.
 
-### 3. Sign in to connect
+### 2. Sign in to connect
 
-Sign in with Google or an email magic link in the setup tab (or choose **Sign in to
-Vicaro…** in the Vicaro Hub menu bar / system tray). If you sign in from Chrome first, click
-**Allow** on the one-time confirmation dialog on your computer. Any additional browser or
-device signed into the same account connects automatically with no pairing code.
+Choose **Open web UI** from the Vicaro Hub menu bar or system tray icon.
+Sign in with Google or a passwordless email link. Open the link on the computer
+running Vicaro Hub. You can also choose **Sign in to Vicaro…** in the menu bar
+or system tray. If you start in Chrome, confirm the one-time **Allow** prompt
+on your computer.
 
-### 4. Pick a model
+### 3. Pick a model
 
-Open **Settings, Model** and enter the base URL and model id for your endpoint. Use
+Open **Settings → Models** and enter the base URL and model id for your endpoint. Use
 **Fetch models** to check the connection. For Ollama the common base is
 `http://127.0.0.1:11434`. A model on another machine on your LAN works too, for
 example `http://192.168.1.40:11434/v1`; start Ollama there with
@@ -115,10 +101,28 @@ context before they stream anything. Vicaro Hub gives local endpoints up to five
 minutes of silence before it reports a timeout. If a turn times out, wait for the
 model server to go idle and press Retry; the prompt is usually cached by then.
 
+### 4. Add the Chrome extension (optional)
+
+Install **[Vicaro](https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok?utm_source=github&utm_medium=readme)**
+from the Chrome Web Store. The setup tab opens automatically and prompts you
+to update the Hub if it detects a version older than 1.5.0. Sign in with the same
+account as Vicaro Hub, or choose **Request approval in Vicaro Hub** and approve
+the prompt on your computer if the Hub is already signed in. The extension
+connects locally at `ws://127.0.0.1:8792/chrome`.
+
+The store can trail the latest release while a new version is in review. For the
+newest extension, download
+[`Vicaro-extension.zip`](https://github.com/sandeshwar/vicaro-public/releases/latest/download/Vicaro-extension.zip)
+from the [latest GitHub release](https://github.com/sandeshwar/vicaro-public/releases/latest),
+unzip it, open `chrome://extensions`, turn on Developer mode and click
+**Load unpacked**, then sign in to the new extension. Unpacked builds do not update
+themselves, so download the zip again for each release; use either the store version
+or the zip, not both.
+
 ### 5. Ask
 
-Try a read-only request first: "summarize this page" or "what changed in my other
-tabs?". Then move to actions when you are comfortable with the approval mode.
+Try a read-only request first. Ask the web console to summarize text you paste,
+or ask the optional Chrome extension to summarize the current page.
 
 Long tasks do not have a fixed message or step limit. When the turn approaches
 the model window, Vicaro folds older work into a written handoff that preserves
@@ -159,7 +163,7 @@ On macOS, use **Uninstall Vicaro Hub** in the menu bar. On Windows, use
 **Uninstall Vicaro Hub…** from the system tray menu, remove **Vicaro Hub** from
 **Windows Settings → Installed apps**, or run `vicaro-helper uninstall` in PowerShell.
 Both remove the app and its login startup entry while keeping chats, memories, settings,
-model configuration and the account link in `~/Library/Application Support/Vicaro` (macOS)
+model configuration and the account link in `~/Library/Application Support/Vicaro/helper` (macOS)
 or `%LOCALAPPDATA%\Vicaro\helper` (Windows). Reinstalling finds them intact. Remove the
 extension separately from `chrome://extensions` if you want it gone too.
 
@@ -229,8 +233,9 @@ proprietary software and the Vicaro Hub source stays private.
 
 | Path | What |
 |---|---|
-| `/` | Landing page (`index.html`) |
-| `/auth/` | Hosted Google & email magic link sign-in page (`auth/index.html`) |
+| `/landing/` | React site, documentation, legal pages and static build scripts |
+| `/index.html` | Classic homepage |
+| `/auth/` | Google and email link sign-in (`index.html`) and service sign-in return page (`return.html`) |
 | `/support.html` | Support and troubleshooting |
 | `/privacy.html` | Privacy policy |
 | `/meta-data-deletion.html` | How to remove Facebook and Instagram data (Meta requires this address) |
@@ -238,7 +243,7 @@ proprietary software and the Vicaro Hub source stays private.
 | `/install.ps1` | Windows PowerShell installer |
 | `/assets/shots/` | Screenshots used by the site and store listing |
 | `/lang/` | Shared website wording (`en.json`) consumed by both site designs, plus `check_lang.py` coverage check |
-| `/redesign/` | Living Command Center redesign prototype (real product IA + interactive trust demos), rendered from `/lang/en.json` |
+| `/market/` | Plugin catalogue, release manifests and plugin files used by the Hub |
 | `/llms.txt` | Concise product facts and canonical links for AI crawlers |
 | `/site.css`, `/site.js` | Shared page styles and small enhancements |
 
@@ -249,19 +254,24 @@ zip live on [GitHub Releases](https://github.com/sandeshwar/vicaro-public/releas
 
 ### Deploy the site
 
-GitHub Pages builds this repository on every push to `main`. The custom domain is
-`vicaro.tech`; `CNAME` holds the name and `install.sh` is served from
-the same root.
+Follow the [site build and deployment guide](landing/README.md) for the
+`gh-pages` branch. Run `npm run deploy:dry` from `landing/` to verify the
+assembled site locally. The published site includes the generated pages,
+`CNAME` for `vicaro.tech`, the root installers, sign-in and uninstall pages,
+and the plugin catalogue.
 
 ### Preview locally
+
+For the current site, run `npm run build` and `npm run preview` from `landing/`.
+To inspect the classic HTML pages separately, serve the repository root.
 
 ```sh
 python3 -m http.server 8088
 # open http://127.0.0.1:8088/
 ```
 
-There is no build step. `site.js` is optional: the copy button falls back to selecting
-the command, and the mobile menu is a native `<details>` element.
+The classic pages work without a build step. Their copy button falls back to
+selecting the command, and the mobile menu uses a native `<details>` element.
 
 ### Publish a release
 

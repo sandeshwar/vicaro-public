@@ -6,7 +6,21 @@ const fromHere = (rel: string) => decodeURIComponent(new URL(rel, import.meta.ur
 // Multi-page Vite build for vicaro.tech (Home, Docs Portal, Privacy, Support).
 // Imports shared copy from ../lang/en.json.
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: "docs-guide-routes",
+      // Production has a prerendered entry for each guide. In dev they share one shell.
+      configureServer(server) {
+        server.middlewares.use((req, _res, next) => {
+          if ("url" in req && typeof req.url === "string") {
+            req.url = req.url.replace(/^\/docs\/[a-z0-9-]+\/?(?=\?|$)/, "/docs/index.html");
+          }
+          next();
+        });
+      },
+    },
+  ],
   base: "/",
   build: {
     assetsDir: "landing-assets",

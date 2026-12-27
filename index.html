@@ -147,7 +147,7 @@
           "name": "Is Vicaro only a Chrome extension?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Vicaro is a private personal assistant ecosystem built around Vicaro Hub on your computer. Today that includes the Chrome side panel, a full local web console for approvals, schedules, skills and audit logs, opt-in local file and shell tools, two-way MCP integration, a marketplace for plugins, connected services, and encrypted backups. Dedicated desktop and mobile apps are on the roadmap so one private assistant follows you everywhere."
+            "text": "No. Vicaro Hub runs on your computer. You can use the web console to manage tasks, schedules and approvals. Add the optional Chrome extension to work with your signed-in tabs."
           }
         },
         {
@@ -155,7 +155,7 @@
           "name": "Will it run on my computer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Vicaro needs macOS 13.5 or newer (Apple Silicon or Intel) or Windows 10/11 (x86_64 or arm64), plus Chrome 116 or newer. Linux release tarballs are coming soon."
+            "text": "Vicaro Hub runs on macOS 13.5 or newer (Apple Silicon or Intel) and Windows 10/11 (x86_64 or arm64). Chrome 116 or newer is only required for the optional extension. Linux release packages are coming soon."
           }
         },
         {
@@ -163,7 +163,7 @@
           "name": "Is it safe to use?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Vicaro gives you five autonomy modes and exact-argument approval cards so you stay in control. As a good practice, start new workflows in Read only or Ask first, review the exact action shown on approval cards, and keep Ask first on billing or account settings pages."
+            "text": "Vicaro has five autonomy modes. Start with Read only or Ask first. Check the exact action on each approval card. Keep Ask first on billing and account settings pages."
           }
         },
         {
@@ -171,7 +171,7 @@
           "name": "What happens if it makes a mistake?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Depending on the mode you choose, Vicaro stops before actions that change a page and shows the exact action on an approval card. Deny it and the action does not run. Every action leaves a receipt in the thread, and if Vicaro Hub restarts mid-task, a run that already changed the page waits for you to Resume or Stop instead of replaying it. Some actions cannot be undone once approved, so read the card before you allow it."
+            "text": "In Ask first mode, review the proposed action and deny it if it looks wrong. Some actions cannot be undone. Check the receipt in the thread to see what ran. If the Hub restarts after changing a page, it waits for you to resume or stop the task."
           }
         },
         {
@@ -179,7 +179,7 @@
           "name": "Can a website trick it?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It can try. A page can put text in front of the model, but it cannot call a tool. Vicaro Hub checks every proposed action against your mode, binds approvals to the exact action, and cancels a card if the page changes while it is open. That does not stop everything: in Routine actions a page could still persuade the model into a harmless-looking action, and no browser agent today is immune to prompt injection. Use Ask first on sites you don't trust."
+            "text": "Yes. A page can mislead the model, even in Routine actions mode. The Hub checks permissions, ties each approval to the exact action and cancels it if the page changes. These checks cannot prevent every prompt injection. Use Ask first on unfamiliar sites."
           }
         },
         {
@@ -187,7 +187,7 @@
           "name": "Does it send my pages to your servers?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Vicaro has no server for your pages or chats. Page text, tool results and messages go to the model endpoint you configure, and to the services and tools you connect yourself. That endpoint may be local, on your LAN, or a hosted provider you chose. If you choose Connect with Vicaro, our server handles only that sign-in."
+            "text": "No. Vicaro’s servers do not receive your pages or chats. Your chosen model and connected tools can receive page text and tool results. If you choose Connect with Vicaro, our server handles the service sign-in and token exchange."
           }
         },
         {
@@ -195,7 +195,7 @@
           "name": "Why do I need to sign in?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Signing in connects your Chrome profiles and the local web workspace to Vicaro Hub automatically, without pairing codes, and lets you revoke a browser from the menu bar or system tray. It verifies who you are. It does not upload chats, pages or memories."
+            "text": "Sign-in links browsers and the web console to your Hub without pairing codes. Firebase Authentication verifies your identity without receiving chats, pages or memories. While signed in, your name and email are included in the context sent to your model. You can revoke a browser from the menu bar or system tray."
           }
         },
         {
@@ -203,7 +203,7 @@
           "name": "Do I need a Google account?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No, a Google account is not required. You can sign in with Google or with a passwordless email magic link (via Firebase Authentication) so your browsers, local web UI and devices connect automatically without pairing codes. No chats, pages or memories are sent to Google or Firebase."
+            "text": "No. Choose Google or a passwordless email link. Open the link on the computer running Vicaro Hub. If the Hub is already signed in, choose Request approval in Vicaro Hub in the extension and approve the local prompt."
           }
         },
         {
@@ -219,7 +219,7 @@
           "name": "Can I use it from Cursor or Claude Code?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Vicaro works both ways over MCP: install Vicaro as an MCP server for Antigravity, Claude Code, Claude Desktop, Cursor, Codex CLI, Grok Build, VS Code, Devin, or opencode from Apps & Tools in the local web console, and connect external stdio or Streamable HTTP MCP servers from the Official MCP Registry straight into Vicaro."
+            "text": "Yes. In the web console, open Apps & Tools to connect Vicaro to Cursor, Claude Code or another MCP client. You can also add external stdio or Streamable HTTP MCP servers from the Official MCP Registry."
           }
         },
         {
@@ -235,7 +235,7 @@
           "name": "Is there a web app?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Vicaro Hub includes a web console that runs locally on your computer. Open it with Open web UI in the menu bar / system tray or from the side panel. It has an inbox for approvals, delegated tasks and schedules, saved chats, the activity audit, tools, skills, MCP servers, connections, models and autonomy settings."
+            "text": "Yes. Choose Open web UI from the menu bar or system tray. The console runs on your computer. Use it to review approvals, schedule tasks and manage models and tools."
           }
         },
         {
@@ -243,7 +243,7 @@
           "name": "Can I add plugins and themes?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Open Marketplace in the web console. It has Vicaro's own plugins, themes, and packs, and you can add signed marketplaces or lists on GitHub. Vicaro shows what a plugin may do before you add it. Nobody checks the lists on GitHub, so add only what you trust."
+            "text": "Yes. Open Marketplace to add plugins, themes and packs. Review permissions before you install anything. You can add signed marketplaces or lists from GitHub. Anyone can publish a GitHub list, so only use sources you trust."
           }
         },
         {
@@ -251,7 +251,7 @@
           "name": "Can it use my Google, Facebook, or Pinterest account?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, if you connect it. You choose for each part, such as Gmail or Calendar, whether it is off, can be read, or can also be changed, and in which workspaces. Vicaro can write email drafts but not send them through a connected Google account. Each service asks for an app ID of your own, and Vicaro shows you how to get one."
+            "text": "Yes. Use your own app ID or choose Connect with Vicaro where available. Choose which services each workspace can read or change. Vicaro can draft Gmail messages but cannot send them through a connected Google account."
           }
         },
         {
@@ -259,15 +259,15 @@
           "name": "Can I back up my data or move to a new computer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Turn it on in Settings → General → Backup and choose Google Drive or S3 storage. Backups are encrypted on your computer. To move, open one on the new computer with your recovery code. Nobody can replace that code, so keep it somewhere safe outside the computer."
+            "text": "Yes. In Settings → General → Backup, choose Google Drive or S3. Backups are encrypted on your computer. Keep your recovery code somewhere safe outside that computer. You need it to restore on another computer, and nobody can replace it."
           }
         },
         {
           "@type": "Question",
-          "name": "Why do I have to use Terminal?",
+          "name": "What do the installation commands do?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "On macOS, Vicaro Hub is not notarized by Apple yet, so a browser download would be blocked by Gatekeeper; the curl command avoids quarantine, verifies the SHA-256 checksum, and installs without sudo. On Windows, we currently offer CLI installation only via install.ps1 in PowerShell (verifies the zip SHA-256 directly, no admin privileges required) while signed GUI installers are in progress."
+            "text": "The Terminal and PowerShell scripts check the downloaded archive against its published SHA-256 checksum, install the Hub without administrator access and start it at login. On macOS, the app is ad-hoc signed and Apple has not notarized it. Downloads via curl skip the quarantine flag that triggers Gatekeeper checks. Review the script before running it."
           }
         },
         {
@@ -275,7 +275,7 @@
           "name": "Does it work while my computer is asleep?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Vicaro Hub runs locally on your computer, so it needs to be awake and Vicaro Hub running."
+            "text": "No. Your computer must be awake and Vicaro Hub must be running."
           }
         },
         {
@@ -283,7 +283,7 @@
           "name": "How do I uninstall it?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "On macOS, choose Uninstall Vicaro Hub from the menu bar; on Windows, choose Uninstall Vicaro Hub... from the system tray, use Windows Settings -> Installed apps, or run vicaro-helper uninstall in PowerShell. All remove the app and its login startup entry while leaving your chats, memories and settings in ~/Library/Application Support/Vicaro (macOS) or %LOCALAPPDATA%\\Vicaro\\helper (Windows) so a reinstall finds them. To remove the extension, open chrome://extensions and remove Vicaro."
+            "text": "Choose Uninstall Vicaro Hub from the macOS menu bar or Windows system tray. On Windows you can also use Settings → Installed apps or run vicaro-helper uninstall in PowerShell. Remove the extension separately at chrome://extensions. Uninstalling removes login startup and keeps your chats, memories and settings for a reinstall."
           }
         },
         {
@@ -291,7 +291,7 @@
           "name": "What does it cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Vicaro is free to use. You bring your own model (local or API)."
+            "text": "Vicaro is free to install and use with your own model. You can run a local model on your hardware. If you choose a hosted model, its provider may charge you for API usage."
           }
         },
         {
@@ -299,7 +299,7 @@
           "name": "Is it open source?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Vicaro is closed-source software, and Vicaro Hub is self-hosted: it runs on your machine and keeps its data in a local database you can inspect or delete."
+            "text": "No. Vicaro is closed source. It runs on your computer and stores its data in a local database you can inspect or delete."
           }
         }
       ]
@@ -325,7 +325,7 @@
       <a href="#compare">Compare</a>
       <a href="support.html">Support</a>
     </nav>
-    <a class="btn small header-cta" href="https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok?utm_source=website&utm_medium=header">Add to Chrome</a>
+    <a class="btn small header-cta" href="#install">Install Vicaro Hub</a>
     <details class="menu">
       <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
       <div class="menu-panel">
@@ -337,7 +337,7 @@
         <a href="#install">Install</a>
         <a href="support.html">Support</a>
         <a href="privacy.html">Privacy</a>
-        <a class="btn small" href="https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok?utm_source=website&utm_medium=nav_menu">Add to Chrome</a>
+        <a class="btn small" href="#install">Install Vicaro Hub</a>
       </div>
     </details>
   </div>
@@ -349,12 +349,12 @@
       <div class="hero-copy">
         <p class="eyebrow">Self-hosted personal assistant <span class="sep">/</span> macOS &amp; Windows</p>
         <h1>Your assistant. Your model. <em>Your rules.</em></h1>
-        <p class="lede">Vicaro is one private personal assistant running on your own machine, built to handle real work across your browser, your local files, and your tools. Start in Chrome's side panel and local web console today, with native desktop and mobile apps on the way.</p>
+        <p class="lede">Vicaro is one private personal assistant running on your own machine, built to handle real work across your browser, your local files, and your tools. Start in the local web console. Add the Chrome extension if you want Vicaro to work in your signed-in tabs.</p>
         <div class="cta">
-          <a class="btn arrow" href="https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok?utm_source=website&utm_medium=hero">Add to Chrome, it's free</a>
+          <a class="btn arrow" href="#install">Install Vicaro Hub for free</a>
           <a class="btn ghost" href="#ecosystem">Explore the ecosystem</a>
         </div>
-        <p class="hero-req">macOS 13.5+ &amp; Windows 10/11 · Chrome 116+ · one command installs Vicaro Hub</p>
+        <p class="hero-req">macOS 13.5+ &amp; Windows 10/11 · Optional Chrome extension (116+) · one command installs Vicaro Hub</p>
         <ul class="hero-meta">
           <li>Local models or any OpenAI-compatible API</li>
           <li>Two-way MCP &amp; scheduled runs</li>
@@ -945,41 +945,22 @@
         <div>
           <p class="kicker">Install</p>
           <h2>Start in a few minutes.</h2>
-          <p class="sub">macOS 13.5+ (Apple Silicon &amp; Intel), Windows 10/11 (x86_64 &amp; arm64), and Chrome 116+. Linux tarballs coming soon.</p>
+          <p class="sub">macOS 13.5+ (Apple Silicon &amp; Intel), Windows 10/11 (x86_64 &amp; arm64). Chrome 116+ is optional. Linux tarballs coming soon.</p>
         </div>
       </div>
       <div class="install-grid">
         <div class="install-card">
           <span class="istep">1</span>
-          <h3>Add Vicaro to Chrome</h3>
-          <p>Install the extension from the Chrome Web Store. Its setup tab opens as soon as it is added, and the store keeps it updated.</p>
-          <p><a class="btn arrow" href="https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok?utm_source=website&utm_medium=install_section">Add to Chrome</a></p>
-          <p class="install-note">Chrome 116+.</p>
-          <details class="script-details">
-            <summary>Want the newest build?</summary>
-            <p>The Chrome Web Store can trail the latest release while a new version is in review. For the newest extension:</p>
-            <ol>
-              <li><a href="https://github.com/sandeshwar/vicaro-public/releases/latest/download/Vicaro-extension.zip">Download <span class="mono">Vicaro-extension.zip</span></a> from the latest GitHub release (<a href="https://github.com/sandeshwar/vicaro-public/releases/latest">release notes</a>).</li>
-              <li>Unzip it.</li>
-              <li>Open <span class="mono">chrome://extensions</span> and turn on Developer mode.</li>
-              <li>Click <strong>Load unpacked</strong> and choose the unzipped folder.</li>
-              <li>Sign in in the new extension to connect it to Vicaro Hub.</li>
-            </ol>
-            <p>Unpacked builds don't update themselves, so download the zip again for each release. Use either the store version or the zip, not both. Your model settings and chats live in Vicaro Hub, so switching keeps them.</p>
-          </details>
-        </div>
-        <div class="install-card">
-          <span class="istep">2</span>
           <h3>Install Vicaro Hub</h3>
-          <p>The setup tab shows this command and advances automatically as soon as Vicaro Hub starts. Once installed, Vicaro Hub updates itself automatically with SHA-256 verification, and you can pause updates anytime from the menu bar or system tray.</p>
+          <p>Run the command for your operating system. Once installed, Vicaro Hub updates itself automatically with SHA-256 verification, and you can pause updates anytime from the menu bar or system tray.</p>
           <p class="install-note"><strong>macOS (Terminal):</strong></p>
           <div class="code scope-dark"><div class="code-bar"><button class="copy" type="button" aria-live="polite" data-copy="install-command">COPY</button></div><code id="install-command" class="multiline">curl -fsSL \
 https://vicaro.tech/install.sh \
 | sh</code></div>
           <p class="install-note"><strong>Windows (PowerShell):</strong></p>
           <div class="code scope-dark"><div class="code-bar"><button class="copy" type="button" aria-live="polite" data-copy="install-command-win">COPY</button></div><code id="install-command-win">irm https://vicaro.tech/install.ps1 | iex</code></div>
-          <p class="install-note">No <span class="mono">sudo</span> or admin privileges. Chats stay under <span class="mono">~/Library/Application Support/Vicaro</span> (macOS) or <span class="mono">%LOCALAPPDATA%\Vicaro\helper</span> (Windows).</p>
-          <p class="install-note">No disk image on macOS yet: Vicaro Hub downloads via <span class="mono">curl</span> so macOS does not show the unidentified-developer dialog. We will notarize before offering a macOS GUI installer.</p>
+          <p class="install-note">No <span class="mono">sudo</span> or admin privileges. Chats stay under <span class="mono">~/Library/Application Support/Vicaro/helper</span> (macOS) or <span class="mono">%LOCALAPPDATA%\Vicaro\helper</span> (Windows).</p>
+          <p class="install-note">Vicaro Hub is not yet notarized by Apple. Review the installation script before running it.</p>
           <details class="script-details">
             <summary>What do these installers do?</summary>
             <ul>
@@ -994,10 +975,29 @@ https://vicaro.tech/install.sh \
           </details>
         </div>
         <div class="install-card">
-          <span class="istep">3</span>
+          <span class="istep">2</span>
           <h3>Sign in and pick a model</h3>
-          <p>Sign in with Google or an email link (or click <strong>Request approval in Vicaro Hub</strong> if Vicaro Hub is already signed in), pick Ollama, LM Studio, or any OpenAI-compatible provider, and hand off your first task.</p>
-          <p class="install-note">Sign-in verifies identity only. No chats, pages or memories go to Google or Firebase.</p>
+          <p>Choose <strong>Open web UI</strong> from the Vicaro Hub menu bar or system tray icon. Sign in with Google or an email link, then open <strong>Settings → Models</strong> and choose a local or hosted model.</p>
+          <p class="install-note">Sign-in verifies identity only. Your chosen model endpoint receives your prompts and any context included in the request.</p>
+        </div>
+        <div class="install-card">
+          <span class="istep">3</span>
+          <h3>Add Vicaro to Chrome</h3>
+          <p>To work with signed-in tabs, install the optional extension from the Chrome Web Store. Sign in with the same account as Vicaro Hub.</p>
+          <p><a class="btn arrow" href="https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok?utm_source=website&utm_medium=install_section">Add to Chrome</a></p>
+          <p class="install-note">Chrome 116+.</p>
+          <details class="script-details">
+            <summary>Want the newest build?</summary>
+            <p>The Chrome Web Store can trail the latest release while a new version is in review. For the newest extension:</p>
+            <ol>
+              <li><a href="https://github.com/sandeshwar/vicaro-public/releases/latest/download/Vicaro-extension.zip">Download <span class="mono">Vicaro-extension.zip</span></a> from the latest GitHub release (<a href="https://github.com/sandeshwar/vicaro-public/releases/latest">release notes</a>).</li>
+              <li>Unzip it.</li>
+              <li>Open <span class="mono">chrome://extensions</span> and turn on Developer mode.</li>
+              <li>Click <strong>Load unpacked</strong> and choose the unzipped folder.</li>
+              <li>Sign in to the new extension to connect it to Vicaro Hub.</li>
+            </ol>
+            <p>Unpacked builds don't update themselves, so download the zip again for each release. Use either the store version or the zip, not both. Your model settings and chats live in Vicaro Hub, so switching keeps them.</p>
+          </details>
         </div>
       </div>
       <p class="fine" style="margin-top:18px">Need help? Read <a href="support.html">Support</a> or open an issue on <a href="https://github.com/sandeshwar/vicaro-public/issues">GitHub</a>.</p>
@@ -1046,8 +1046,8 @@ https://vicaro.tech/install.sh \
       <div class="faq-layout">
         <div class="faq-side">
           <p class="kicker">Questions</p>
-          <h2>Ask, or <em>browse.</em></h2>
-          <p class="faq-sub">Pick a question or type your own. The answers below are the same ones support uses.</p>
+          <h2>Frequently asked questions</h2>
+          <p class="faq-sub">Find answers about setup, models, privacy and pricing.</p>
           <div class="faq-chips" id="faq-chips" role="group" aria-label="Filter by topic">
             <button type="button" class="faq-chip" data-topic="all" aria-pressed="true">All</button>
             <button type="button" class="faq-chip" data-topic="safety" aria-pressed="false">Best practices</button>
@@ -1085,45 +1085,45 @@ https://vicaro.tech/install.sh \
       <details class="faq-all" open>
         <summary>Read all answers as a list</summary>
         <div class="faq">
-          <details id="faq-ecosystem" name="faq" data-topic="setup" data-sources="Ecosystem|#ecosystem,Web console|#console">
+          <details id="faq-ecosystem" name="faq" data-topic="setup" data-sources="Ecosystem|#ecosystem,Web console|#console,Features and roadmap|/docs/overview/#surfaces-table">
             <summary>Is Vicaro only a Chrome extension?</summary>
-            <p>No. Vicaro is a private personal assistant ecosystem built around Vicaro Hub on your computer. Today that includes the Chrome side panel, a full local web console for approvals, schedules, skills and audit logs, opt-in local file and shell tools, two-way MCP integration, a marketplace for plugins, connected services, and encrypted backups. Dedicated desktop and mobile apps are on the roadmap so one private assistant follows you everywhere.</p>
+            <p>No. Vicaro Hub runs on your computer. You can use the web console to manage tasks, schedules and approvals. Add the optional Chrome extension to work with your signed-in tabs.</p>
           </details>
           <details id="faq-compat" name="faq" data-topic="setup" data-sources="Install|#install">
             <summary>Will it run on my computer?</summary>
-            <p>Vicaro needs macOS 13.5 or newer (Apple Silicon or Intel) or Windows 10/11 (x86_64 or arm64), plus Chrome 116 or newer. Linux release tarballs are coming soon.</p>
+            <p>Vicaro Hub runs on macOS 13.5 or newer (Apple Silicon or Intel) and Windows 10/11 (x86_64 or arm64). Chrome 116 or newer is only required for the optional extension. Linux release packages are coming soon.</p>
           </details>
-          <details id="faq-safe" name="faq" data-topic="safety" data-sources="Best practices|#safety,Autonomy modes|#autonomy">
+          <details id="faq-safe" name="faq" data-topic="safety" data-sources="Best practices|#safety,Autonomy modes|#autonomy,Approval rules|/docs/governance/#five-modes">
             <summary>Is it safe to use?</summary>
-            <p>Vicaro gives you five autonomy modes and exact-argument approval cards so you stay in control. As a good practice, start new workflows in Read only or Ask first, review the exact action shown on approval cards, and keep Ask first on billing or account settings pages.</p>
+            <p>Vicaro has five autonomy modes. Start with Read only or Ask first. Check the exact action on each approval card. Keep Ask first on billing and account settings pages.</p>
           </details>
           <details id="faq-mistake" name="faq" data-topic="safety" data-sources="Autonomy modes|#autonomy,Receipts|#receipts">
             <summary>What happens if it makes a mistake?</summary>
-            <p>Depending on the mode you choose, Vicaro stops before actions that change a page and shows the exact action on an approval card. Deny it and the action does not run. Every action leaves a receipt in the thread, and if Vicaro Hub restarts mid-task, a run that already changed the page waits for you to Resume or Stop instead of replaying it. Some actions cannot be undone once approved, so read the card before you allow it.</p>
+            <p>In Ask first mode, review the proposed action and deny it if it looks wrong. Some actions cannot be undone. Check the receipt in the thread to see what ran. If the Hub restarts after changing a page, it waits for you to resume or stop the task.</p>
           </details>
-          <details id="faq-inject" name="faq" data-topic="safety" data-sources="Autonomy modes|#autonomy,Best practices|support.html#safety">
+          <details id="faq-inject" name="faq" data-topic="safety" data-sources="Autonomy modes|#autonomy,Best practices|support.html#safety,Prompt injection|/docs/governance/#prompt-injection-truth">
             <summary>Can a website trick it?</summary>
-            <p>It can try. A page can put text in front of the model, but it cannot call a tool. Vicaro Hub checks every proposed action against your mode, binds approvals to the exact action, and cancels a card if the page changes while it is open. That does not stop everything: in Routine actions a page could still persuade the model into a harmless-looking action, and no browser agent today is immune to prompt injection. Use Ask first on sites you don't trust.</p>
+            <p>Yes. A page can mislead the model, even in Routine actions mode. The Hub checks permissions, ties each approval to the exact action and cancels it if the page changes. These checks cannot prevent every prompt injection. Use Ask first on unfamiliar sites.</p>
           </details>
-          <details id="faq-servers" name="faq" data-topic="privacy" data-sources="Your model|#models,Privacy|privacy.html">
+          <details id="faq-servers" name="faq" data-topic="privacy" data-sources="Your model|#models,Privacy|privacy.html,Service sign-in|privacy.html#connect">
             <summary>Does it send my pages to your servers?</summary>
-            <p>No. Vicaro has no server for your pages or chats. Page text, tool results and messages go to the model endpoint you configure, and to the services and tools you connect yourself. That endpoint may be local, on your LAN, or a hosted provider you chose. If you choose Connect with Vicaro, our server handles only that sign-in.</p>
+            <p>No. Vicaro’s servers do not receive your pages or chats. Your chosen model and connected tools can receive page text and tool results. If you choose <strong>Connect with Vicaro</strong>, our server handles the service sign-in and token exchange.</p>
           </details>
           <details id="faq-signin" name="faq" data-topic="privacy" data-sources="Account sign-in|support.html#google,Privacy|privacy.html">
             <summary>Why do I need to sign in?</summary>
-            <p>Signing in connects your Chrome profiles and the local web workspace to Vicaro Hub automatically, without pairing codes, and lets you revoke a browser from the menu bar or system tray. It verifies who you are. It does not upload chats, pages or memories.</p>
+            <p>Sign-in links browsers and the web console to your Hub without pairing codes. Firebase Authentication verifies your identity without receiving chats, pages or memories. While signed in, your name and email are included in the context sent to your model. You can revoke a browser from the menu bar or system tray.</p>
           </details>
           <details id="faq-account" name="faq" data-topic="privacy" data-sources="Account sign-in|support.html#google">
             <summary>Do I need a Google account?</summary>
-            <p>No, a Google account is not required. You can sign in with Google or with a passwordless email magic link (via Firebase Authentication) so your browsers, local web UI and devices connect automatically without pairing codes. No chats, pages or memories are sent to Google or Firebase.</p>
+            <p>No. Choose Google or a passwordless email link. Open the link on the computer running Vicaro Hub. If the Hub is already signed in, choose <strong>Request approval in Vicaro Hub</strong> in the extension and approve the local prompt.</p>
           </details>
           <details id="faq-model" name="faq" data-topic="models" data-sources="Your model|#models">
             <summary>Which model should I use?</summary>
             <p>Any OpenAI-compatible model that supports tool calling. Vision support lets Vicaro use screenshots, and a larger context window helps on long pages. Local options include Ollama, LM Studio, mlx and vLLM.</p>
           </details>
-          <details id="faq-cursor" name="faq" data-topic="setup" data-sources="Web console|#console">
+          <details id="faq-cursor" name="faq" data-topic="setup" data-sources="Web console|#console,MCP setup|/docs/mcp-skills/">
             <summary>Can I use it from Cursor or Claude Code?</summary>
-            <p>Yes. Vicaro works both ways over MCP: install Vicaro as an MCP server for Antigravity, Claude Code, Claude Desktop, Cursor, Codex CLI, Grok Build, VS Code, Devin, or opencode from Apps &amp; Tools in the local web console, and connect external stdio or Streamable HTTP MCP servers from the Official MCP Registry straight into Vicaro.</p>
+            <p>Yes. In the web console, open <strong>Apps &amp; Tools</strong> to connect Vicaro to Cursor, Claude Code or another MCP client. You can also add external stdio or Streamable HTTP MCP servers from the Official MCP Registry.</p>
           </details>
           <details id="faq-logins" name="faq" data-topic="setup" data-sources="Best practices|#safety">
             <summary>Does it work with my existing logins and extensions?</summary>
@@ -1131,39 +1131,39 @@ https://vicaro.tech/install.sh \
           </details>
           <details id="faq-console" name="faq" data-topic="setup" data-sources="Web console|#console">
             <summary>Is there a web app?</summary>
-            <p>Yes. Vicaro Hub includes a web console that runs locally on your computer. Open it with Open web UI in the menu bar / system tray or from the side panel. It has an inbox for approvals, delegated tasks and schedules, saved chats, the activity audit, tools, skills, MCP servers, connections, models and autonomy settings.</p>
+            <p>Yes. Choose <strong>Open web UI</strong> from the menu bar or system tray. The console runs on your computer. Use it to review approvals, schedule tasks and manage models and tools.</p>
           </details>
           <details id="faq-plugins" name="faq" data-topic="setup" data-sources="Plugins guide|/docs/plugins/">
             <summary>Can I add plugins and themes?</summary>
-            <p>Yes. Open <strong>Marketplace</strong> in the web console. It has Vicaro's own plugins, themes, and packs, and you can add signed marketplaces or lists on GitHub. Vicaro shows what a plugin may do before you add it. Nobody checks the lists on GitHub, so add only what you trust.</p>
+            <p>Yes. Open <strong>Marketplace</strong> to add plugins, themes and packs. Review permissions before you install anything. You can add signed marketplaces or lists from GitHub. Anyone can publish a GitHub list, so only use sources you trust.</p>
           </details>
           <details id="faq-services" name="faq" data-topic="privacy" data-sources="Plugins guide|/docs/plugins/,Privacy|privacy.html">
             <summary>Can it use my Google, Facebook, or Pinterest account?</summary>
-            <p>Yes, if you connect it. You choose for each part, such as Gmail or Calendar, whether it is off, can be read, or can also be changed, and in which workspaces. Vicaro can write email drafts but not send them through a connected Google account. Each service asks for an app ID of your own, and Vicaro shows you how to get one.</p>
+            <p>Yes. Use your own app ID or choose <strong>Connect with Vicaro</strong> where available. Choose which services each workspace can read or change. Vicaro can draft Gmail messages but cannot send them through a connected Google account.</p>
           </details>
           <details id="faq-backup" name="faq" data-topic="privacy" data-sources="Backup guide|/docs/backups/">
             <summary>Can I back up my data or move to a new computer?</summary>
-            <p>Yes. Turn it on in <strong>Settings &rarr; General &rarr; Backup</strong> and choose Google Drive or S3 storage. Backups are encrypted on your computer. To move, open one on the new computer with your recovery code. Nobody can replace that code, so keep it somewhere safe outside the computer.</p>
+            <p>Yes. In <strong>Settings → General → Backup</strong>, choose Google Drive or S3. Backups are encrypted on your computer. Keep your recovery code somewhere safe outside that computer. You need it to restore on another computer, and nobody can replace it.</p>
           </details>
           <details id="faq-terminal" name="faq" data-topic="setup" data-sources="Install|#install,Install help|support.html#install">
-            <summary>Why do I have to use Terminal?</summary>
-            <p>On macOS, Vicaro Hub is not notarized by Apple yet, so a browser download would be blocked by Gatekeeper; the <span class="mono">curl</span> command avoids quarantine, verifies the SHA-256 checksum, and installs without <span class="mono">sudo</span>. On Windows, we currently offer CLI installation only via <span class="mono">install.ps1</span> in PowerShell (verifies the zip SHA-256 directly, no admin privileges required) while signed GUI installers are in progress.</p>
+            <summary>What do the installation commands do?</summary>
+            <p>The Terminal and PowerShell scripts check the downloaded archive against its published SHA-256 checksum, install the Hub without administrator access and start it at login. On macOS, the app is ad-hoc signed and Apple has not notarized it. Downloads via <code>curl</code> skip the quarantine flag that triggers Gatekeeper checks. Review the script before running it.</p>
           </details>
           <details id="faq-asleep" name="faq" data-topic="setup" data-sources="">
             <summary>Does it work while my computer is asleep?</summary>
-            <p>No. Vicaro Hub runs locally on your computer, so it needs to be awake and Vicaro Hub running.</p>
+            <p>No. Your computer must be awake and Vicaro Hub must be running.</p>
           </details>
           <details id="faq-uninstall" name="faq" data-topic="setup" data-sources="Uninstall|support.html#uninstall">
             <summary>How do I uninstall it?</summary>
-            <p>On macOS, choose <strong>Uninstall Vicaro Hub</strong> from the menu bar; on Windows, choose <strong>Uninstall Vicaro Hub…</strong> from the system tray, uninstall via <strong>Windows Settings &rarr; Installed apps</strong>, or run <span class="mono">vicaro-helper uninstall</span> in PowerShell. All remove the app and login startup entry while leaving your chats, memories and settings in <span class="mono">~/Library/Application Support/Vicaro</span> (macOS) or <span class="mono">%LOCALAPPDATA%\Vicaro\helper</span> (Windows) so a reinstall finds them. To remove the extension, open <span class="mono">chrome://extensions</span> and remove Vicaro.</p>
+            <p>Choose <strong>Uninstall Vicaro Hub</strong> from the macOS menu bar or Windows system tray. On Windows you can also use <strong>Settings → Installed apps</strong> or run <code>vicaro-helper uninstall</code> in PowerShell. Remove the extension separately at <code>chrome://extensions</code>. Uninstalling removes login startup and keeps your chats, memories and settings for a reinstall.</p>
           </details>
           <details id="faq-cost" name="faq" data-topic="pricing" data-sources="Install|#install">
             <summary>What does it cost?</summary>
-            <p>Vicaro is free to use. You bring your own model (local or API).</p>
+            <p>Vicaro is free to install and use with your own model. You can run a local model on your hardware. If you choose a hosted model, its provider may charge you for API usage.</p>
           </details>
           <details id="faq-open" name="faq" data-topic="pricing" data-sources="Privacy|privacy.html">
             <summary>Is it open source?</summary>
-            <p>No. Vicaro is closed-source software, and Vicaro Hub is self-hosted: it runs on your machine and keeps its data in a local database you can inspect or delete.</p>
+            <p>No. Vicaro is closed source. It runs on your computer and stores its data in a local database you can inspect or delete.</p>
           </details>
         </div>
       </details>
@@ -1207,7 +1207,7 @@ https://vicaro.tech/install.sh \
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Vicaro. Built by Creative Ducks.</span>
-      <span class="fine">Vicaro 1.6.0 &middot; macOS 13.5+ &amp; Windows 10/11 &middot; Chrome 116+</span>
+      <span class="fine">Vicaro 1.6.0 &middot; macOS 13.5+ &amp; Windows 10/11 &middot; Optional Chrome extension (116+)</span>
     </div>
   </div>
 </footer>

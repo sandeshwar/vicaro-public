@@ -3,141 +3,109 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Uninstalled: Vicaro</title>
-<meta name="description" content="Tell us why you uninstalled Vicaro so we can fix setup friction or bugs. Zero tracking, optional 1-click feedback.">
+<title>Extension removed | Vicaro</title>
+<meta name="description" content="How to uninstall Vicaro Hub and delete its local data after removing the Chrome extension.">
 <meta name="robots" content="noindex,nofollow">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="color-scheme" content="light dark">
-<meta name="author" content="Vicaro">
-<meta name="theme-color" content="#f4f1e9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#131410" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="site.css">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#090c0d">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face { font-family: "Commissioner"; src: url("/fonts/commissioner-400.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Crimson Pro"; src: url("/fonts/crimson-pro-600-italic.woff2") format("woff2"); font-style: italic; font-weight: 600; font-display: swap; }
+@font-face { font-family: "Spline Sans Mono"; src: url("/fonts/spline-sans-mono-400.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: #090c0d;
+  color: #f0f5f5;
+  font: 16px/1.6 "Commissioner", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: #2dd4bf; text-underline-offset: .22em; }
+a:hover { color: white; }
+:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 5px; }
+.brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 750; letter-spacing: -.025em; text-decoration: none; color: #f0f5f5; }
+.brand img { border-radius: 6px; outline: 1px solid #e8f2f238; outline-offset: -1px; }
+h1 { margin: 0; font-weight: 800; line-height: 1.03; letter-spacing: -.05em; text-wrap: balance; }
+h1 em { font: italic 600 1.06em/1 "Crimson Pro", Georgia, serif; letter-spacing: -.04em; color: #2dd4bf; }
+p { margin: 0; color: #bdc9cc; }
+body { padding: 0 clamp(18px, 4vw, 48px); }
+header, nav, footer { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; }
+header { justify-content: space-between; padding: 16px 0; }
+nav a, footer a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: #bdc9cc; }
+nav a { text-decoration: none; }
+main, footer { max-width: 736px; margin-inline: auto; }
+main { padding: clamp(28px, 5vw, 68px) 0 0; }
+h1 { font-size: clamp(39px, 8vw, 66px); }
+.lede { max-width: 62ch; margin-top: 16px; font-size: clamp(17px, 2vw, 19px); }
+section, details { border-top: 1px solid #283235; padding-top: 24px; margin-top: 28px; }
+h2 { margin: 0 0 8px; font-size: clamp(22px, 4vw, 26px); letter-spacing: -.035em; line-height: 1.25; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 12px 22px; margin: 16px 0; }
+dt, code { font: 400 14px/1.6 "Spline Sans Mono", monospace; }
+dt { color: #acc0c4; padding-top: 2px; }
+dd { margin: 0; overflow-wrap: anywhere; }
+code { padding: 2px 6px; background: #161e20; border-radius: 4px; }
+summary { cursor: pointer; font-weight: 600; font-size: 18px; padding-block: 10px; }
+summary::marker { color: #2dd4bf; }
+details { padding-top: 14px; }
+details p { margin-top: 10px; overflow-wrap: anywhere; }
+ul { padding-left: 22px; }
+li a { display: inline-block; padding-block: 6px; }
+footer { padding: 18px 0 40px; }
+@media (max-width: 600px) {
+  dl { grid-template-columns: 1fr; gap: 4px; }
+  dt:not(:first-child) { margin-top: 10px; }
+}
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="index.html">
-      <span class="mark"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14.4" fill="#2F6FD6"/><path d="M19.2 21.12 L32 42.24 L44.8 21.12" fill="none" stroke="#fff" stroke-width="10.24" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <span class="word">Vicaro</span>
-    </a>
-    <nav class="nav" aria-label="Primary">
-      <a href="index.html#ecosystem">Ecosystem</a>
-      <a href="index.html#autonomy">Autonomy</a>
-      <a href="index.html#models">Your model</a>
-      <a href="index.html#console">Console</a>
-      <a href="index.html#compare">Compare</a>
-      <a href="support.html">Support</a>
-    </nav>
-    <a class="btn small header-cta" href="https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok?utm_source=website&utm_medium=uninstall">Add to Chrome</a>
-    <details class="menu">
-      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
-      <div class="menu-panel">
-        <a href="index.html#ecosystem">Ecosystem</a>
-        <a href="index.html#autonomy">Autonomy</a>
-        <a href="index.html#models">Your model</a>
-        <a href="index.html#console">Console</a>
-        <a href="index.html#compare">Compare</a>
-        <a href="index.html#install">Install</a>
-        <a href="support.html">Support</a>
-        <a href="privacy.html">Privacy</a>
-        <a class="btn small" href="https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok?utm_source=website&utm_medium=uninstall">Add to Chrome</a>
-      </div>
-    </details>
-  </div>
-</header>
-
-<main id="main">
-  <section class="page-hero">
-    <div class="wrap">
-      <p class="eyebrow">Exit feedback <span class="sep">/</span> Vicaro</p>
-      <h1>Sorry to see you go.</h1>
-      <p class="lede">No tracking ran when you removed the extension. If something blocked setup or broke on a page, pick the closest reason below to send quick feedback &mdash; it helps us fix the sharpest edges fast.</p>
-    </div>
-  </section>
-
-  <div class="wrap legal-layout">
-    <aside class="toc" aria-label="On this page">
-      <b>Quick links</b>
-      <a href="#feedback">Pick a reason</a>
-      <a href="#cleanup">Remove Vicaro Hub</a>
-      <a href="#reinstall">Reinstall</a>
-    </aside>
-
-    <div class="legal">
-      <div class="summary-card" id="feedback">
-        <p><strong>1-click feedback (optional).</strong> Clicking a reason opens a pre-filled GitHub issue you can edit before submitting, or email <a href="mailto:hello@creativeducks.com?subject=Vicaro%20uninstall%20feedback">hello@creativeducks.com</a> directly.</p>
-      </div>
-
-      <h2>What got in the way?</h2>
+  <header>
+    <a class="brand" href="/"><img src="/favicon.svg" width="24" height="24" alt="">Vicaro</a>
+    <nav><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a></nav>
+  </header>
+  <main id="main">
+    <h1>Extension <em>removed.</em></h1>
+    <p class="lede">Removing the Chrome extension keeps Vicaro Hub and your data intact. You can still use the web console. Vicaro does not track extension removals.</p>
+    <section id="cleanup">
+      <h2>Remove Vicaro Hub</h2>
+      <p>Uninstalling the app stops it from starting at login. Your chats, memories, settings and account link stay on this computer.</p>
+      <dl>
+        <dt>macOS</dt>
+        <dd>From the Vicaro Hub menu bar icon, choose <strong>Uninstall Vicaro Hub</strong>.</dd>
+        <dt>Windows</dt>
+        <dd>Right-click the Vicaro Hub icon in the system tray and choose <strong>Uninstall Vicaro Hub…</strong>.</dd>
+      </dl>
+      <a href="/support.html#uninstall">More uninstall options</a>
+    </section>
+    <section id="data">
+      <h2>Delete local data</h2>
+      <p>Only delete this folder if you want to erase all Hub chats, tasks, memories, sign-ins and settings on this computer. First save what you need, keep any backup recovery code somewhere safe and uninstall the Hub. Deleting the folder is permanent. Separate backups remain.</p>
+      <dl>
+        <dt>macOS</dt>
+        <dd><code>~/Library/Application Support/Vicaro/helper</code></dd>
+        <dt>Windows</dt>
+        <dd><code>%LOCALAPPDATA%\Vicaro\helper</code></dd>
+      </dl>
+      <a href="/privacy.html#controls">Manage connected accounts and permissions</a>
+    </section>
+    <details id="feedback">
+      <summary>Share feedback (optional)</summary>
+      <p>Choose a reason to open a GitHub issue draft. GitHub receives the selected reason when you open it. The issue becomes public only when you submit it. Leave out private URLs, personal details and API keys.</p>
       <ul>
-        <li>
-          <strong><a href="https://github.com/sandeshwar/vicaro-public/issues/new?title=Uninstall+feedback%3A+Vicaro+Hub+setup+%2F+Terminal+install+friction&body=OS%3A%0AChrome+version%3A%0AWhat+happened+during+Vicaro+Hub+install+or+pairing%3A%0A">Vicaro Hub setup or Terminal install friction</a></strong> &mdash; expected an extension-only install or hit an issue installing/pairing Vicaro Hub. See <a href="support.html#install">Install support</a> if you want to retry.
-        </li>
-        <li>
-          <strong><a href="https://github.com/sandeshwar/vicaro-public/issues/new?title=Uninstall+feedback%3A+Connecting+a+local+or+cloud+AI+model&body=Provider+%28Ollama%2C+LM+Studio%2C+OpenAI%2C+etc.%29%3A%0AModel%3A%0AError+or+friction+seen%3A%0A">Connecting a local or cloud AI model</a></strong> &mdash; endpoint URL, preset, API key, or slow responses on a local model.
-        </li>
-        <li>
-          <strong><a href="https://github.com/sandeshwar/vicaro-public/issues/new?title=Uninstall+feedback%3A+Bug+or+broken+site+action&body=Site+URL%3A%0AWhat+you+asked+Vicaro+to+do%3A%0AWhat+went+wrong%3A%0A">Bug or broken site action</a></strong> &mdash; page capture, click/fill action, or side-panel error.
-        </li>
-        <li>
-          <strong><a href="https://github.com/sandeshwar/vicaro-public/issues/new?title=Uninstall+feedback%3A+Missing+feature+%2F+workflow+fit&body=What+workflow+you+wanted+to+automate%3A%0AWhat+was+missing%3A%0A">Missing feature or didn&rsquo;t fit workflow</a></strong> &mdash; tell us what job you wanted automated.
-        </li>
+        <li><a href="https://github.com/sandeshwar/vicaro-public/issues/new?title=Uninstall+feedback%3A+Vicaro+Hub+setup+%2F+Terminal+install+friction&amp;body=OS%3A%0AChrome+version%3A%0AWhat+happened+during+Vicaro+Hub+install+or+pairing%3A%0A">Installing or pairing the Hub</a></li>
+        <li><a href="https://github.com/sandeshwar/vicaro-public/issues/new?title=Uninstall+feedback%3A+Connecting+a+local+or+cloud+AI+model&amp;body=Provider+%28Ollama%2C+LM+Studio%2C+OpenAI%2C+etc.%29%3A%0AModel%3A%0AError+or+friction+seen%3A%0A">Connecting a model</a></li>
+        <li><a href="https://github.com/sandeshwar/vicaro-public/issues/new?title=Uninstall+feedback%3A+Bug+or+broken+site+action&amp;body=Site+URL%3A%0AWhat+you+asked+Vicaro+to+do%3A%0AWhat+went+wrong%3A%0A">Reporting a bug</a></li>
+        <li><a href="https://github.com/sandeshwar/vicaro-public/issues/new?title=Uninstall+feedback%3A+Missing+feature+%2F+workflow+fit&amp;body=What+workflow+you+wanted+to+automate%3A%0AWhat+was+missing%3A%0A">Requesting a feature</a></li>
       </ul>
-
-      <h2 id="cleanup">Also want to remove Vicaro Hub?</h2>
-      <p>Removing the Chrome extension leaves the local Vicaro Hub app installed on your computer so your local chats and settings are never wiped unexpectedly. If you want to uninstall Vicaro Hub too, follow the OS steps on <a href="support.html#uninstall">Support &rarr; Uninstall</a>.</p>
-
-      <h2 id="reinstall">Changed your mind?</h2>
-      <p>Your local model presets and chats stay intact if Vicaro Hub is still installed.</p>
-      <p><a class="btn arrow" href="https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok?utm_source=website&utm_medium=uninstall">Reinstall from Chrome Web Store</a></p>
-    </div>
-  </div>
-</main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="index.html">
-          <span class="mark"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14.4" fill="#2F6FD6"/><path d="M19.2 21.12 L32 42.24 L44.8 21.12" fill="none" stroke="#fff" stroke-width="10.24" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span class="word">Vicaro</span>
-        </a>
-        <p>One self-hosted personal assistant running on your own machine, with the model you choose.</p>
-      </div>
-      <div class="footer-col">
-        <h3>Product</h3>
-        <a href="index.html#ecosystem">Ecosystem</a>
-        <a href="index.html#autonomy">Autonomy</a>
-        <a href="index.html#models">Your model</a>
-        <a href="index.html#console">Console</a>
-        <a href="index.html#compare">Compare</a>
-        <a href="support.html">Support</a>
-      </div>
-      <div class="footer-col">
-        <h3>Resources</h3>
-        <a href="https://github.com/sandeshwar/vicaro-public/releases/latest">Releases</a>
-        <a href="https://github.com/sandeshwar/vicaro-public/issues">Report an issue</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="mailto:hello@creativeducks.com">Email</a>
-      </div>
-      <div class="footer-col">
-        <h3>Notes</h3>
-        <a href="index.html#safety">Best practices</a>
-        <a href="index.html#faq">FAQ</a>
-        <a href="privacy.html">Data handling</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>&copy; 2026 Vicaro. Built by Creative Ducks.</span>
-      <span class="fine">Vicaro 1.6.0 &middot; macOS 13.5+ &amp; Windows 10/11 &middot; Chrome 116+</span>
-    </div>
-  </div>
-</footer>
-
-<script src="site.js" defer></script>
+      <p>Or email us directly at <a href="mailto:hello@creativeducks.com?subject=Vicaro%20uninstall%20feedback">hello@creativeducks.com</a>.</p>
+    </details>
+  </main>
+  <footer id="reinstall">
+    <a href="https://chromewebstore.google.com/detail/vicaro-beta/inemnoeadlodgmheeijooeknmladelok?utm_source=website&amp;utm_medium=uninstall">Reinstall the Chrome extension</a>
+    <a href="/support.html#install">Get installation help</a>
+  </footer>
 </body>
 </html>

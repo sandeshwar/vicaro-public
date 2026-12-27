@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll } from "motion/react";
 import { ArrowDown, ArrowUp, ArrowUpRight, BookOpen, Grid, X } from "lucide-react";
 import { brand, landing, links } from "../content";
@@ -7,6 +7,12 @@ import { BrandMark } from "./ui";
 export default function HudFrame({ isSubpage = false }: { isSubpage?: boolean }) {
   const { hud, outro } = landing;
   const [open, setOpen] = useState(false);
+  const menu = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (open) menu.current?.showModal();
+    else menu.current?.close();
+  }, [open]);
+
   const [pct, setPct] = useState(0);
   const [scrolled, setScrolled] = useState(isSubpage);
   const [showTop, setShowTop] = useState(false);
@@ -21,15 +27,10 @@ export default function HudFrame({ isSubpage = false }: { isSubpage?: boolean })
       setShowTop(window.scrollY > 520);
     };
     onScroll();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("keydown", onKey);
     return () => {
       unsub();
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("keydown", onKey);
     };
   }, [isSubpage, scrollYProgress]);
 
@@ -40,9 +41,11 @@ export default function HudFrame({ isSubpage = false }: { isSubpage?: boolean })
     const target = document.getElementById(id);
     if (!target) return;
     e.preventDefault();
+    const chapter = target.closest<HTMLDetailsElement>("details.compact-section");
+    if (chapter) chapter.open = true;
     window.history.replaceState(null, "", `#${id}`);
     window.setTimeout(() => {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      target.scrollIntoView({ behavior: "auto", block: "start" });
     }, 50);
   };
 
@@ -100,62 +103,53 @@ export default function HudFrame({ isSubpage = false }: { isSubpage?: boolean })
         </div>
       </header>
 
-      {/* Full-Screen Solid Swiss Typographic Index Overlay */}
-      <AnimatePresence>
-        {open ? (
-          <motion.div
-            className="index-overlay"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Primary"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-          >
-            <div className="wrap index-inner">
-              <div className="index-top">
-                <span className="mono-stamp warm">{hud.overlayKicker}</span>
-                <button
-                  type="button"
-                  className="hud-index-btn is-overlay"
-                  onClick={() => setOpen(false)}
-                >
-                  <X size={16} aria-hidden="true" />
-                  <span>{hud.closeLabel}</span>
-                </button>
-              </div>
+      <dialog
+        ref={menu}
+        className="index-overlay"
+        aria-label={hud.indexLabel}
+        onClose={() => setOpen(false)}
+      >
+        <div className="wrap index-inner">
+          <div className="index-top">
+            <span className="mono-stamp warm">{hud.overlayKicker}</span>
+            <button
+              type="button"
+              className="hud-index-btn is-overlay"
+              onClick={() => setOpen(false)}
+            >
+              <X size={16} aria-hidden="true" />
+              <span>{hud.closeLabel}</span>
+            </button>
+          </div>
 
-              <nav className="index-list" aria-label="Primary">
-                {hud.chapters.map((ch) => (
-                  <a
-                    key={ch.href}
-                    href={ch.href}
-                    className="index-row"
-                    onClick={(e) => jumpTo(e, ch.href)}
-                  >
-                    <span className="index-num">{ch.num}</span>
-                    <span className="index-label">{ch.label}</span>
-                    <ArrowUpRight size={22} className="index-arrow" aria-hidden="true" />
-                  </a>
-                ))}
-              </nav>
+          <nav className="index-list" aria-label="Primary">
+            {hud.chapters.map((ch) => (
+              <a
+                key={ch.href}
+                href={ch.href}
+                className="index-row"
+                onClick={(e) => jumpTo(e, ch.href)}
+              >
+                <span className="index-num">{ch.num}</span>
+                <span className="index-label">{ch.label}</span>
+                <ArrowUpRight size={22} className="index-arrow" aria-hidden="true" />
+              </a>
+            ))}
+          </nav>
 
-              <div className="index-foot">
-                <p className="index-note">{hud.overlayNote}</p>
-                <div className="index-ext-links">
-                  <a href="/docs/">{hud.docsLink}</a>
-                  <a href="/support.html">{hud.supportLabel}</a>
-                  <a href="/privacy.html">{hud.privacyLabel}</a>
-                  <a href={links.githubReleasesLatest} target="_blank" rel="noopener noreferrer">
-                    {hud.releasesLabel}
-                  </a>
-                </div>
-              </div>
+          <div className="index-foot">
+            <p className="index-note">{hud.overlayNote}</p>
+            <div className="index-ext-links">
+              <a href="/docs/">{hud.docsLink}</a>
+              <a href="/support.html">{hud.supportLabel}</a>
+              <a href="/privacy.html">{hud.privacyLabel}</a>
+              <a href={links.githubReleasesLatest} target="_blank" rel="noopener noreferrer">
+                {hud.releasesLabel}
+              </a>
             </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+          </div>
+        </div>
+      </dialog>
 
       {/* Floating bottom-right Back to Top button (appears only after scrolling) */}
       <AnimatePresence>
@@ -163,7 +157,7 @@ export default function HudFrame({ isSubpage = false }: { isSubpage?: boolean })
           <motion.button
             type="button"
             className="floating-top-btn"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            onClick={() => window.scrollTo({ top: 0, behavior: "auto" })}
             aria-label={outro.backToTop}
             title={outro.backToTop}
             initial={{ opacity: 0, y: 12, scale: 0.92 }}

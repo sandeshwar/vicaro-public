@@ -44,7 +44,7 @@ ALLOWLIST = {
     "Skip to content": "skip-link fallback label mirrors global.skipToContent",
     # --- <noscript> fallback in landing/index.html (static shell, cannot
     # import en.json; wording mirrors landing.hero copy) ---
-    "Vicaro is a personal AI assistant that runs on your computer, works across your browser and files, and follows through on recurring work. You decide what it can do on its own. Mac and Windows with Chrome 116 or newer. See": "noscript fallback paragraph (static shell)",
+    "Vicaro is a personal AI assistant that runs on your computer, works across your browser and files, and follows through on recurring work. You decide what it can do on its own. Available on macOS and Windows. The optional browser extension requires Chrome 116 or newer. See": "noscript fallback paragraph (static shell)",
     "install steps": "noscript fallback link label (static shell)",
     "documentation": "noscript fallback docs link label (static shell)",
     # --- landing-only interactive showcase & FAQ bridge chrome ---

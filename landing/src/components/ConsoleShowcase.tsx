@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, Moon, Sun } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Maximize2, Moon, Sun, X } from "lucide-react";
 import { landing } from "../content";
 import { Reveal, Rich, useTabs } from "./ui";
 
@@ -10,6 +10,11 @@ export default function ConsoleShowcase() {
   const { showcase } = landing;
   const [activeIdx, setActiveIdx] = useState(0);
   const [theme, setTheme] = useState<ConsoleTheme>("dark");
+
+  const viewer = useRef<HTMLDialogElement>(null);
+  const step = (delta: number) => {
+    setActiveIdx((i) => (i + delta + showcase.items.length) % showcase.items.length);
+  };
 
   const active = showcase.items[activeIdx] ?? showcase.items[0];
   const imgSrc = `/showcase/${active.id}-${theme}.webp`;
@@ -84,7 +89,8 @@ export default function ConsoleShowcase() {
               <span className="showcase-live-badge">{showcase.liveBadge}</span>
             </div>
 
-            <div className="showcase-stage">
+            <button type="button" className="showcase-stage" aria-label={showcase.expand}
+              onClick={() => viewer.current?.showModal()}>
               <AnimatePresence mode="wait" initial={false}>
                 <motion.img
                   key={`${active.id}-${theme}`}
@@ -101,8 +107,31 @@ export default function ConsoleShowcase() {
                   transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                 />
               </AnimatePresence>
-            </div>
+              <Maximize2 size={34} aria-hidden="true" />
+            </button>
           </Reveal>
+
+          <div className="tour-controls">
+            <button type="button" aria-label={showcase.previous} onClick={() => step(-1)}>
+              <ChevronLeft size={18} />
+            </button>
+            <span aria-live="polite">{active.num} / {showcase.items.length} · {active.label}</span>
+            <button type="button" aria-label={showcase.next} onClick={() => step(1)}>
+              <ChevronRight size={18} />
+            </button>
+          </div>
+
+          <dialog ref={viewer} className="tour-viewer" aria-label={active.label}>
+            <div className="tour-controls">
+              <span>{active.label}</span>
+              <button type="button" onClick={() => viewer.current?.close()} aria-label={landing.hud.closeLabel}>
+                <X size={20} />
+              </button>
+            </div>
+            <div className="tour-pan" tabIndex={0}>
+              <img src={imgSrc} loading="lazy" alt={imgAlt} />
+            </div>
+          </dialog>
 
           <AnimatePresence mode="wait" initial={false}>
             <motion.div

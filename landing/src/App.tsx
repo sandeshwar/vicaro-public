@@ -1,5 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
-import { skipLabel } from "./content";
+import { PlatformProvider } from "./components/Platform";
+import Examples from "./components/Examples";
+import CompactSection from "./components/CompactSection";
+import { landing, skipLabel } from "./content";
 import CustomCursor from "./components/CustomCursor";
 import HudFrame from "./components/HudFrame";
 import Hero from "./components/Hero";
@@ -23,18 +26,27 @@ export default function App() {
       <HudFrame />
 
       <main id="main">
-        <Hero />
-        <ConsoleShowcase />
-        <KineticStage />
-        <ManifestoLedger />
-        <SovereigntyXRay />
-        <HonestyAndHorizon />
-        <InstallPlinth />
+        <PlatformProvider>
+          <Hero />
+          <Examples />
+          <ConsoleShowcase />
+          <SovereigntyXRay />
+          <CompactSection title={landing.shifts.eyebrow}>
+            <KineticStage />
+          </CompactSection>
+          <CompactSection title={landing.manifesto.eyebrow}>
+            <ManifestoLedger />
+          </CompactSection>
+          <CompactSection title={landing.honesty.eyebrow}>
+            <HonestyAndHorizon />
+          </CompactSection>
+          <InstallPlinth />
+        </PlatformProvider>
 
         <section className="section-daylight faq-bridge" aria-label="Frequently asked questions">
           <div className="wrap faq-bridge-inner">
             <div className="faq-bridge-copy">
-              <p className="mono-stamp accent">HONEST ANSWERS</p>
+              <p className="mono-stamp accent">{landing.faq.eyebrow}</p>
               <p className="faq-bridge-text">Questions about local models, privacy, safety modes, or setup?</p>
             </div>
             <a className="btn-vermilion faq-bridge-cta" href="/faq.html">

@@ -1,9 +1,6 @@
-import { useState } from "react";
-import { ArrowUpRight, Check, Copy } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import {
   cleanText,
-  copiedLabel,
-  copyLabel,
   docsData,
   skipLabel,
   type LegalBlock,
@@ -13,32 +10,7 @@ import CustomCursor from "../components/CustomCursor";
 import HudFrame from "../components/HudFrame";
 import SiteFooter from "../components/SiteFooter";
 import { Rich } from "../components/ui";
-
-function LegalCopyBtn({ code }: { code: string }) {
-  const [copied, setCopied] = useState(false);
-
-  const onCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-    } catch {
-      /* clipboard may be unavailable */
-    }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
-  };
-
-  return (
-    <button
-      type="button"
-      className={`plinth-copy${copied ? " is-copied" : ""}`}
-      onClick={onCopy}
-      aria-live="polite"
-    >
-      {copied ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
-      <span>{copied ? copiedLabel : copyLabel}</span>
-    </button>
-  );
-}
+import CodeBlock from "../components/CodeBlock";
 
 function normalizeHref(href: string): string {
   if (href.startsWith("index.html#")) return `/${href.slice("index.html".length)}`;
@@ -94,17 +66,7 @@ function RenderBlock({ block }: { block: LegalBlock }) {
         </ol>
       );
     case "code":
-      return (
-        <div className="docs-code-card">
-          <div className="docs-code-head">
-            <span />
-            <LegalCopyBtn code={block.code} />
-          </div>
-          <pre>
-            <code>{block.code}</code>
-          </pre>
-        </div>
-      );
+      return <CodeBlock label={block.label} code={block.code} id={block.id} />;
     case "cta": {
       const href = normalizeHref(block.href);
       const external = href.startsWith("http");
@@ -152,6 +114,42 @@ function RenderBlock({ block }: { block: LegalBlock }) {
   }
 }
 
+function Contents({ items }: { items: LegalPageData["toc"] }) {
+  const links = (
+    <ul className="legal-toc">
+      {items.map((item) => (
+        <li key={item.anchor}>
+          <a href={`#${item.anchor}`}>{cleanText(item.label)}</a>
+        </li>
+      ))}
+    </ul>
+  );
+
+  return (
+    <nav className="legal-nav" aria-label={docsData.onThisPage}>
+      <div className="docs-sidebar">
+        <p className="docs-cat-title">{docsData.onThisPage}</p>
+        {links}
+      </div>
+      <details
+        className="legal-picker"
+        onClick={(event) => {
+          if ((event.target as Element).closest("a")) event.currentTarget.open = false;
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            event.currentTarget.open = false;
+            event.currentTarget.querySelector("summary")?.focus();
+          }
+        }}
+      >
+        <summary>{docsData.onThisPage}<ChevronDown size={17} aria-hidden="true" /></summary>
+        {links}
+      </details>
+    </nav>
+  );
+}
+
 export default function LegalPage({ data }: { data: LegalPageData }) {
   return (
     <div className="app-monument">
@@ -176,16 +174,7 @@ export default function LegalPage({ data }: { data: LegalPageData }) {
 
         <section className="section-daylight docs-body-section">
           <div className="wrap legal-grid">
-            <aside className="docs-sidebar" aria-label={docsData.onThisPage}>
-              <p className="docs-cat-title">{docsData.onThisPage}</p>
-              <ul className="legal-toc">
-                {data.toc.map((item) => (
-                  <li key={item.anchor}>
-                    <a href={`#${item.anchor}`}>{cleanText(item.label)}</a>
-                  </li>
-                ))}
-              </ul>
-            </aside>
+            <Contents items={data.toc} />
 
             <article className="docs-article">
               {data.introSummaryHtml ? (
@@ -196,7 +185,7 @@ export default function LegalPage({ data }: { data: LegalPageData }) {
 
               <div className="docs-sections">
                 {data.sections.map((sec) => (
-                  <section className="docs-sec" key={sec.id} id={sec.id}>
+                  <section className="docs-sec" tabIndex={-1} key={sec.id} id={sec.id}>
                     {sec.heading ? <h2>{cleanText(sec.heading)}</h2> : null}
                     {sec.blocks.map((block, idx) => (
                       <RenderBlock key={`${sec.id}-${idx}`} block={block} />
