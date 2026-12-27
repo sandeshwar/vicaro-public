@@ -431,9 +431,9 @@ fi
 # other applications' config files. --mcp is accepted so older commands do not
 # fail; host setup now lives in the web console either way.
 if [ "$WANT_MCP" = "1" ]; then
-  echo "  AI tools: open the Vicaro Hub web UI -> Connections -> MCP hosts"
+  echo "  AI tools: open the Vicaro Hub web UI -> Apps & Tools -> AI apps that use Vicaro"
 else
-  echo "  AI tools: available in the Vicaro Hub web UI -> Connections -> MCP hosts"
+  echo "  AI tools: available in the Vicaro Hub web UI -> Apps & Tools -> AI apps that use Vicaro"
 fi
 
 echo

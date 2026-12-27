@@ -1,6 +1,6 @@
 # Vicaro
 
-> Self-hosted autonomous personal assistant and operational command center on macOS and Windows. Runs Missions, Watchers, isolated workspaces, briefings, local files, two-way MCP, phone PWA, and on-demand Chrome automation with Ollama, Claude, OpenAI, or any local model. Free. Zero Vicaro cloud.
+> Self-hosted autonomous personal assistant and operational command center on macOS and Windows. Runs Missions, Watchers, isolated workspaces, briefings, local files, two-way MCP, phone PWA, and on-demand Chrome automation with Ollama, Claude, OpenAI, or any local model. Free. Vicaro does not relay your chats or pages.
 
 ## Core Facts
 
@@ -9,7 +9,7 @@
 - Platforms: macOS 13.5+ (arm64, x86_64) and Windows 10/11 (x86_64, arm64). Linux packaging exists in repo; release tarballs pending.
 - Pricing: $0 (free to install). Bring your own model (local models via Ollama, LM Studio, mlx, or vLLM run free on your hardware; OpenAI-compatible cloud APIs bill directly through your chosen provider with zero Vicaro markup).
 - Licensing: Closed source, self-hosted.
-- Data Privacy: Zero Vicaro cloud relay for pages, files, or chats. Zero analytics or telemetry. Account sign-in (Google or passwordless email magic link via Firebase Authentication) verifies identity only to auto-pair local surfaces.
+- Data Privacy: Vicaro does not relay pages, files or chats. It collects no telemetry. Configured models and connected tools can receive task data. Firebase Authentication verifies Google or email sign-in. The optional Connect with Vicaro service handles sign-in and token exchange.
 - Honest Trade-offs: Runs locally while your computer is awake (does not run while laptop sleeps; logs exact sleep gaps and coalesces catch-up on wake). Uses explicit local policy and DOM-bound approvals rather than a trained vendor prompt-injection classifier.
 
 ## Install
@@ -22,16 +22,21 @@
 ## Documentation
 
 - [Documentation Hub](https://vicaro.tech/docs/): Full searchable operator manual.
-- [Architecture & Overview](https://vicaro.tech/docs/overview/): Vicaro is a self-hosted personal AI assistant and operational command center anchored by Vicaro Hub running locally in Rust on your machine. Every interface projects into that same hub.
-- [Quickstart & Installation](https://vicaro.tech/docs/quickstart/): Install Vicaro Hub in one command, open the local Command Center, connect your model, and pair optional surfaces.
-- [Models & QoS Scheduling](https://vicaro.tech/docs/models/): Bring any local model, Anthropic Claude, or hosted OpenAI-compatible endpoint with zero Vicaro markup, backed by P0 to P3 QoS scheduling so live chat never stalls.
-- [Workspaces, Memory & Charters](https://vicaro.tech/docs/workspaces/): Partition personal life, businesses, and clients behind hard boundaries with encrypted hybrid memory, Capture triage, and attenuated Charters.
-- [Watchers, Schedules & Briefings](https://vicaro.tech/docs/automation/): Durable Task DAGs, standing Watchers with honest sleep-gap coverage, and opt-in reconciled Daily Briefings.
-- [Autonomy, Needs You & Reversals](https://vicaro.tech/docs/governance/): Five explicit autonomy modes, three urgency lanes, DOM-bound exact-argument approvals, and evidence-backed connector reversals.
-- [Phone & Private-Network Access](https://vicaro.tech/docs/phone-access/): Install the Command Center as a PWA on your phone over private Wi-Fi or Tailscale HTTPS with zero Vicaro cloud relay and device-scoped approval authority.
-- [Two-Way MCP, Connectors & Skills](https://vicaro.tech/docs/mcp-skills/): Connect external MCP servers into Vicaro, expose Vicaro to 9 AI coding tools via vicaro-mcp, enforce workspace credential health, and install SHA-256 verified ClawHub skills.
-- [Audit Ledger, Traces & Health](https://vicaro.tech/docs/observability/): Verify what Vicaro actually did from recorded evidence: SHA-256 hash-chained decision audits, per-turn causal trace waterfalls, and a live subsystem health matrix.
-- [Optional Chrome Browser Surface](https://vicaro.tech/docs/chrome-surface/): Pair the Chrome extension whenever you want live browser perception and 75+ browser tools inside the Chrome profile you already use.
+- [Quickstart](https://vicaro.tech/docs/quickstart/): Install Vicaro Hub on Mac or Windows, sign in and choose a model. You can add the Chrome extension later.
+- [How Vicaro works](https://vicaro.tech/docs/overview/): The Hub runs on your computer. The web console, phone and optional Chrome extension all connect to it.
+- [Track a price drop](https://vicaro.tech/docs/track-prices/): Check a product page every morning and get an alert when the price falls below your budget.
+- [Compare vendors](https://vicaro.tech/docs/compare-vendors/): Turn three open tabs into a comparison table with prices, missing details and links to each source.
+- [Turn notes into tasks](https://vicaro.tech/docs/meeting-tasks/): Pull owners and deadlines from meeting notes, then review the proposed tasks before saving them.
+- [Models and scheduling](https://vicaro.tech/docs/models/): Connect a local or hosted model and see how Vicaro prioritizes chats and background tasks.
+- [Workspaces and memory](https://vicaro.tech/docs/workspaces/): Separate client projects, turn notes into tasks and control what Vicaro remembers.
+- [Automation](https://vicaro.tech/docs/automation/): Schedule a task, monitor changes with a Watcher or get a daily briefing.
+- [Approvals and undo](https://vicaro.tech/docs/governance/): Choose when Vicaro needs permission, review pending actions and check which changes you can reverse.
+- [Activity and audit logs](https://vicaro.tech/docs/observability/): Review what Vicaro did, follow a task through its steps and check the health of your Hub.
+- [Backups and recovery](https://vicaro.tech/docs/backups/): Keep encrypted daily backups in your own Google Drive or S3 storage, and restore them on this computer or a new one with your recovery code.
+- [Phone access](https://vicaro.tech/docs/phone-access/): Connect your phone over private Wi-Fi or Tailscale and decide which actions you can approve remotely.
+- [Chrome extension](https://vicaro.tech/docs/chrome-surface/): Add browser tools to your existing Chrome profile and grant access to individual sites.
+- [MCP and skills](https://vicaro.tech/docs/mcp-skills/): Use Vicaro from a coding assistant, connect other MCP servers and install skills.
+- [Plugins and services](https://vicaro.tech/docs/plugins/): Add plugins, themes and packs from the marketplace. Choose which parts of a connected account Vicaro can use.
 
 ## Complete Reference & Support
 

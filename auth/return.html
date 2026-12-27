@@ -2,30 +2,106 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-yiJ5hLqnx1CUZW19Sb8LNelJUYQXJnfYkzx+iNqnhos='; style-src 'sha256-IY+ylRD8OFha60fsTbkiGumhLNzTeNgklFx++p37m+8='; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; script-src 'sha256-LTH5rZEa9l56GLWnmDIbUrLFEl4ZiH7DW4614HdQNpU='; style-src 'sha256-qc0su7yn0+SimTmVu70q5eRWDFnuUBC8Z+aaUosBbDo='; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="no-referrer" />
   <meta name="robots" content="noindex,nofollow" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="color-scheme" content="light dark" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#090c0d" />
   <title>Back to Vicaro</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <style>
-    :root { --bg: #fafbf9; --surface: #fff; --ink: #192c38; --muted: #596c77; --line: #dce5e4; --btn: #244f78; --btn-ink: #fff; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #101a22; --surface: #182630; --ink: #eff4f2; --muted: #b0c0c5; --line: #31434a; --btn: #d7e8f3; --btn-ink: #19354b; }
+    @font-face {
+      font-family: Commissioner;
+      src: url("/fonts/commissioner-400.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
     }
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--bg); color: var(--ink); font: 15px/1.6 "Avenir Next", Avenir, "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif; }
-    main { width: 100%; max-width: 430px; padding: 32px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
-    h1 { margin: 0 0 8px; font-size: 22px; line-height: 1.25; }
-    p { margin: 0; color: var(--muted); }
-    a { display: inline-block; margin-top: 20px; padding: 10px 20px; border-radius: 8px; background: var(--btn); color: var(--btn-ink); font-weight: 650; text-decoration: none; }
-    a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-    [hidden] { display: none; }
+    :root {
+      color-scheme: dark;
+      --bg: #090c0d;
+      --ink: #f0f5f5;
+      --muted: #b6c4c5;
+      --line: #344144;
+      --accent: #2dd4bf;
+      --action: #0f766e;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: clamp(16px, 4vw, 36px);
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.5 Commissioner, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      width: min(100%, 460px);
+      min-width: 0;
+      padding: clamp(22px, 5vw, 36px);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #0f1416;
+      overflow-wrap: anywhere;
+    }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 19px;
+      font-weight: 750;
+      letter-spacing: -.04em;
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 5vw, 32px);
+      font-weight: 750;
+      line-height: 1.12;
+      letter-spacing: -.045em;
+    }
+    p { color: var(--muted); margin: 0; }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border: 1px solid #536568;
+      border-radius: 6px;
+      background: #161d20;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--accent); }
+    .btn.primary { color: white; background: var(--action); border-color: var(--action); }
+    .btn.primary:hover:not(:disabled) { background: #115e59; }
+    #go { margin-top: 24px; }
   </style>
 </head>
 <body>
   <main>
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true">
+        <rect x=".5" y=".5" width="31" height="31" rx="8.5" fill="#14191b" stroke="#44494b" />
+        <path d="M9 10.5 16 22.5 23 10.5" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      Vicaro
+    </a>
     <h1 id="title">Back to Vicaro</h1>
     <p id="text" role="status">This page needs JavaScript to finish your sign-in. Turn it on for this page and reload.</p>
     <a id="go" href="#" hidden>Continue to Vicaro</a>
@@ -44,8 +120,8 @@
       // The code doesn't stay in the address bar or the history.
       history.replaceState(null, "", location.pathname);
       if (port < 1 || port > 65535 || (!one("code") && !one("error")) || window.top !== window.self) {
-        title.textContent = "Nothing to finish here";
-        text.textContent = "This page only brings you back from a sign-in. Go back to Vicaro and start it again.";
+        title.textContent = "Start in Vicaro Hub";
+        text.textContent = "This link is incomplete or expired. Return to Vicaro Hub and reconnect your service.";
         return;
       }
       var answer = new URLSearchParams();
@@ -54,7 +130,9 @@
       });
       go.href = "http://localhost:" + port + "/oauth/service/callback?" + answer;
       go.hidden = false;
-      text.textContent = "Taking you back. If nothing happens, check that Vicaro Hub is running on this computer, then continue.";
+      text.textContent = one("error")
+        ? "The service could not complete sign-in. Return to Vicaro Hub to try again."
+        : "Returning to the app on this computer. If this page stays open, start Vicaro Hub and choose Continue to Vicaro.";
       location.replace(go.href);
     })();
   </script>
